@@ -1,4 +1,4 @@
-name: Deploy Portfolio to GitHub Pages
+name: Deploy Professional Portfolio to GitHub Pages
 
 on:
   workflow_dispatch:
@@ -21,8 +21,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Checkout
+      - name: Checkout professional portfolio source
         uses: actions/checkout@v6
+        with:
+          ref: professional-master
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -39,7 +41,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
+      - name: Build professional portfolio
         run: pnpm run build
 
       - name: Setup Pages
