@@ -78,7 +78,7 @@ export const projects = [
   {
     number: "05",
     title: "NrityaVidyanilaya",
-    coverImage: "/images/projects/nrityavidyanilaya-cover.png",
+    coverImage: "/images/projects/nrityavidyanilaya-cover.png?v=20261206-1",
     category: "ACADEMY MANAGEMENT",
     description:
       "A digital academy portal for a classical dance and cultural institution, connecting students, teachers and administrators across everyday learning and operations.",
