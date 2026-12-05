@@ -184,6 +184,12 @@ export default function App() {
             )}
           </div>
 
+          <figure className="hero-portrait">
+            <div className="portrait-frame">
+              <img src={profile.photo} alt="Portrait of Abhinandana Bhatta" />
+            </div>
+          </figure>
+
           <div className="hero-bottomline">
             <span>SOFTWARE · SECURITY · SYSTEMS</span>
             <a href="#about" aria-label="Scroll to profile">SCROLL TO EXPLORE ↓</a>
