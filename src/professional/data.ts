@@ -8,7 +8,7 @@ export const profile = {
   location: "Davangere, Karnataka, India",
   email: "abhivocopedia@gmail.com",
   phone: "+91 63639 41035",
-  photo: "/images/profile/abhinandana.webp",
+  photo: "/images/profile/image.jpeg",
   github: "https://github.com/Abhivocopedia",
   linkedin: "https://linkedin.com/in/abhinandana-bhatta",
   instagram: "https://instagram.com/abhivocopedia",
@@ -19,14 +19,15 @@ export const profile = {
     "A CSE undergraduate with a full-stack foundation and a growing focus on application security, secure systems and practical engineering.",
   currentEducation: "B.E. Computer Science & Engineering",
   currentInstitution: "Jain Institute of Technology, Davangere",
-  currentSemester: "3rd Semester",
-  expectedGraduation: "2029"
+  currentSemester: "3rd Semester"
 } as const;
 
 export const projects = [
   {
     number: "01",
     title: "TrustRadar",
+    symbol: "TR",
+    visual: "THREAT ANALYSIS",
     category: "SECURITY ANALYSIS",
     description:
       "A digital threat-awareness tool that helps inspect suspicious URLs, QR-code payloads and messages. It presents explainable risk indicators so users can understand why content may be unsafe.",
@@ -41,6 +42,8 @@ export const projects = [
   {
     number: "02",
     title: "VanishDrop",
+    symbol: "VD",
+    visual: "CONTROLLED SHARING",
     category: "SECURE FILE SHARING",
     description:
       "A temporary file-sharing application designed around controlled access, expiry and download limits rather than permanent public links.",
@@ -53,6 +56,8 @@ export const projects = [
   {
     number: "03",
     title: "FEELSAFE",
+    symbol: "FS",
+    visual: "ANONYMOUS FEEDBACK",
     category: "PRIVACY-FOCUSED PLATFORM",
     description:
       "An anonymous feedback and polling platform with configurable sessions, custom question types and protected administration workflows.",
@@ -65,6 +70,8 @@ export const projects = [
   {
     number: "04",
     title: "Weighnix",
+    symbol: "WX",
+    visual: "CONNECTED SYSTEMS",
     category: "IOT · HARDWARE + CLOUD",
     description:
       "A smart LPG-cylinder monitoring system built with an ESP32 and weight sensing to track cylinder usage and surface low-gas alerts.",

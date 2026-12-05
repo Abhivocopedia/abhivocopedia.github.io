@@ -12,12 +12,11 @@ import "./styles.css";
 
 const menuItems = [
   { href: "#about", label: "Profile", number: "01" },
-  { href: "#approach", label: "Approach", number: "02" },
-  { href: "#work", label: "Selected work", number: "03" },
-  { href: "#capabilities", label: "Capabilities", number: "04" },
-  { href: "#education", label: "Education", number: "05" },
-  { href: "#recognition", label: "Recognition", number: "06" },
-  { href: "#contact", label: "Contact", number: "07" }
+  { href: "#work", label: "Selected work", number: "02" },
+  { href: "#capabilities", label: "Capabilities", number: "03" },
+  { href: "#education", label: "Education", number: "04" },
+  { href: "#recognition", label: "Recognition", number: "05" },
+  { href: "#contact", label: "Contact", number: "06" }
 ];
 
 export default function App() {
@@ -185,46 +184,9 @@ export default function App() {
                   <strong>{profile.currentInstitution}</strong>
                 </div>
                 <div>
-                  <span>EXPECTED GRADUATION</span>
-                  <strong>{profile.expectedGraduation}</strong>
+                  <span>CURRENT STAGE</span>
+                  <strong>{profile.currentSemester}</strong>
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="approach-section" id="approach">
-          <div className="approach-inner">
-            <div className="approach-topline">
-              <span>02 / ENGINEERING MINDSET</span>
-              <span>BUILD · TEST · IMPROVE</span>
-            </div>
-            <div className="approach-main">
-              <p className="approach-kicker">MY CURRENT DIRECTION</p>
-              <h2>
-                Make it work.
-                <br />
-                Make it <em>resilient.</em>
-              </h2>
-              <p className="approach-description">
-                My full-stack background gives me a way to build applications end to end. I am now extending that foundation into application security: examining trust boundaries, access control, data handling and failure paths.
-              </p>
-            </div>
-            <div className="approach-steps">
-              <div>
-                <span>01</span>
-                <strong>Understand</strong>
-                <p>Start with the user, the system and the threat model.</p>
-              </div>
-              <div>
-                <span>02</span>
-                <strong>Engineer</strong>
-                <p>Build clear flows, sensible boundaries and reliable APIs.</p>
-              </div>
-              <div>
-                <span>03</span>
-                <strong>Verify</strong>
-                <p>Test assumptions, review edge cases and improve the result.</p>
               </div>
             </div>
           </div>
@@ -232,7 +194,7 @@ export default function App() {
 
         <section className="content-section work-section" id="work">
           <SectionHeading
-            number="03"
+            number="02"
             label="SELECTED ENGINEERING WORK"
             title="Things I've built."
             description="A selection of software, security and connected-system projects. Each one represents a problem explored through implementation."
@@ -243,28 +205,38 @@ export default function App() {
                 className={"project-card" + (project.featured ? " project-card-featured" : "")}
                 key={project.title}
               >
-                <div className="project-card-top">
-                  <span className="project-number">{project.number} / 04</span>
-                  <span className="project-category">{project.category}</span>
+                <div className={"project-visual project-visual-" + project.number} aria-hidden="true">
+                  <span className="project-visual-grid" />
+                  <span className="project-visual-ring project-visual-ring-one" />
+                  <span className="project-visual-ring project-visual-ring-two" />
+                  <span className="project-visual-symbol">{project.symbol}</span>
+                  <span className="project-visual-name">{project.visual}</span>
+                  <span className="project-visual-index">{project.number} / 04</span>
                 </div>
-                <h3>{project.title}<span>.</span></h3>
-                <p className="project-description">{project.description}</p>
-                <div className="project-detail">
-                  <span>IMPLEMENTATION NOTES</span>
-                  <p>{project.details}</p>
-                </div>
-                <div className="tag-list">
-                  {project.stack.map((item) => <span key={item}>{item}</span>)}
-                </div>
-                {project.links.length > 0 && (
-                  <div className="project-links">
-                    {project.links.map((link) => (
-                      <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                        {link.label} <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
+                <div className="project-card-body">
+                  <div className="project-card-top">
+                    <span className="project-category">{project.category}</span>
+                    <span className="project-index">PROJECT {project.number}</span>
                   </div>
-                )}
+                  <h3>{project.title}<span>.</span></h3>
+                  <p className="project-description">{project.description}</p>
+                  <div className="project-detail">
+                    <span>ENGINEERING NOTES</span>
+                    <p>{project.details}</p>
+                  </div>
+                  <div className="tag-list">
+                    {project.stack.map((item) => <span key={item}>{item}</span>)}
+                  </div>
+                  {project.links.length > 0 && (
+                    <div className="project-links">
+                      {project.links.map((link) => (
+                        <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                          {link.label} <span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </article>
             ))}
           </div>
@@ -275,7 +247,7 @@ export default function App() {
 
         <section className="content-section capabilities-section" id="capabilities">
           <SectionHeading
-            number="04"
+            number="03"
             label="TOOLS & TECHNICAL FOUNDATION"
             title="My working toolkit."
             description="Technologies and security concepts reflected in my current projects and hands-on development."
@@ -305,7 +277,7 @@ export default function App() {
 
         <section className="content-section education-section" id="education">
           <SectionHeading
-            number="05"
+            number="04"
             label="ACADEMIC BACKGROUND"
             title="The learning journey."
           />
@@ -327,7 +299,7 @@ export default function App() {
         <section className="recognition-section" id="recognition">
           <div className="recognition-inner">
             <div className="recognition-label">
-              <span>06 / TEAM RECOGNITION</span>
+              <span>05 / TEAM RECOGNITION</span>
               <span>DSU DEVHACK 2.0</span>
             </div>
             <div className="recognition-content">
@@ -348,7 +320,7 @@ export default function App() {
 
         <section className="content-section contact-section" id="contact">
           <SectionHeading
-            number="07"
+            number="06"
             label="CONTACT"
             title="Let's connect."
             description="For engineering conversations, collaborations and opportunities to build useful things."
@@ -379,6 +351,14 @@ export default function App() {
                   <span className="contact-action">{contact.action} ↗</span>
                 </a>
               ))}
+              <button className="developer-contact-trigger" type="button" data-developer-contact>
+                <span className="developer-contact-monogram">A.</span>
+                <span className="developer-contact-copy">
+                  <small>ONE CARD · ALL MY CONTACTS</small>
+                  <strong>Open my contact card</strong>
+                </span>
+                <span className="developer-contact-arrow" aria-hidden="true">↗</span>
+              </button>
             </div>
           </div>
         </section>
@@ -387,7 +367,7 @@ export default function App() {
       <footer className="site-footer">
         <div className="footer-top">
           <a href="#top" className="footer-wordmark">ABHIVOCOPEDIA<span>.</span></a>
-          <p>Thoughtful engineering.<br />Useful things in the world.</p>
+          <p>Make something.<br />Make it matter. Make money.</p>
           <a className="back-top" href="#top">BACK TO TOP ↑</a>
         </div>
         <div className="footer-bottom">

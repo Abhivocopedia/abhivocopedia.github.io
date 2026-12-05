@@ -30,6 +30,18 @@ Build the production site with the existing pnpm build command.
 - src/professional/styles.css — responsive visual system
 - src/professional/main.tsx — application entry point
 
+## Profile photo
+
+Upload the portrait image to:
+
+`public/images/profile/image.jpeg`
+
+The site references this exact path. Keep the filename and extension unchanged, or update `profile.photo` in `src/professional/data.ts`.
+
+## Contact Card
+
+The Contact section opens the shared Developer Connect card using the same embed script and selector pattern used by the Yaksha Lokada Masada Banna site. The source is tagged as `abhivocopedia`.
+
 ## Content integrity
 
 Project implementation details are based on the existing portfolio source and the current resume information. Learning priorities are labelled as areas in progress, not completed qualifications. The DSU DevHack 2.0 VULTR BEST BUILD recognition is credited to team TheAPIcalypse.
