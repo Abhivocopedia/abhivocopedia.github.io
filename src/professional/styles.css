@@ -3266,33 +3266,6 @@ html body *::-moz-selection {
   filter: drop-shadow(0 1px 1px rgba(0,0,0,.12));
 }
 
-.contact-direct-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-.contact-text-me {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 29px;
-  padding: 13px 2px;
-  color: #555;
-  font: 9px/1.4 var(--mono);
-  letter-spacing: .11em;
-  border-bottom: 1px solid #cfcfc8;
-  transition: color .2s ease, border-color .2s ease;
-}
-.contact-text-me b { font-size: 14px; font-weight: 400; }
-.contact-text-me:hover { color: #111; border-color: #a9ca16; }
-
-.contact-right-column {
-  display: grid;
-  align-content: start;
-  gap: 22px;
-  min-width: 0;
-}
 .portfolio-message-form {
   display: grid;
   gap: 15px;
@@ -3380,7 +3353,16 @@ html body *::-moz-selection {
   color: #8a3030;
   background: #fff7f7;
 }
-.contact-right-column .contact-card-mount { min-width: 0; }
+.contact-layout > .portfolio-message-form {
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+}
+.contact-layout > .contact-card-mount {
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+}
 
 .portfolio-admin-nav {
   display: flex;
@@ -3508,16 +3490,10 @@ html body *::-moz-selection {
     grid-template-columns: minmax(0,1fr);
     gap: 30px;
   }
-  .contact-right-column { width: 100%; }
-  .contact-direct-actions { gap: 15px; }
-  .contact-text-me { margin-top: 29px; }
   .portfolio-message-form { padding: 18px 15px; }
   .portfolio-message-submit-row { align-items: flex-start; flex-direction: column; }
   .portfolio-admin-nav { justify-content: flex-start; }
   .portfolio-admin-panel .cert-list-heading { align-items: flex-start; flex-direction: column; }
   .portfolio-inbox-message-head { flex-direction: column; }
   .portfolio-inbox-message-head time { text-align: left; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .contact-text-me { transition: none; }
 }

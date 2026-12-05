@@ -489,27 +489,12 @@ export default function App() {
             description="For engineering conversations, collaborations and opportunities to build useful things."
           />
           <div className="contact-layout">
-            <div className="contact-intro">
-              <p className="contact-script">Have a good problem?</p>
-              <h3>Let's make<br />something <em>matter.</em></h3>
-              <div className="contact-direct-actions">
-                <a className="button button-dark contact-email-button" href={"mailto:" + profile.email}>
-                  EMAIL ME <span aria-hidden="true">↗</span>
-                </a>
-                <a className="contact-text-me" href={profile.whatsapp} target="_blank" rel="noopener noreferrer">
-                  <span>TEXT ME</span><b aria-hidden="true">↗</b>
-                </a>
-              </div>
-              <p className="contact-location">{profile.location}</p>
-            </div>
-            <div className="contact-right-column">
-              <ContactMessageForm />
-              <div
-                className="contact-card-mount"
-                id="developer-contact-card"
-                aria-label="Developer Contact Card with live rating"
-              />
-            </div>
+            <ContactMessageForm />
+            <div
+              className="contact-card-mount"
+              id="developer-contact-card"
+              aria-label="Developer Contact Card with live rating"
+            />
           </div>
         </section>
         <GithubActivity />
