@@ -74,3 +74,5 @@ Methefit tables keep their existing methefit_* names. This feature uses portfoli
 ## Rebuild after adding GitHub secrets
 
 After saving `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` under repository Settings > Secrets and variables > Actions, trigger the Professional portfolio build workflow from the Actions tab using the `professional-master` branch. A normal push to `professional-master` also runs this build and triggers the Pages deployment after a successful build.
+
+The GitHub Pages deploy workflow is stored on the `main` branch. Its build step also receives the two public Supabase configuration secrets, so the published Vite bundle is configured as well as the source-branch validation build.
