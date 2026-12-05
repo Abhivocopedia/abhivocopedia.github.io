@@ -17,6 +17,8 @@ const menuItems = [
   { href: "#contact", label: "Contact", number: "05" }
 ];
 
+const RESUME_PDF_URL = "https://docs.google.com/document/d/1_iZ5cRBX9JE9RJJlkfmN2335GB3wQYIxC8C7lEIuvb8/export?format=pdf";
+
 const BOOT_SOURCE = `const engineer = {
   name: "Abhinandana Bhatta",
   focus: ["software", "security", "systems"],
@@ -148,6 +150,16 @@ export default function App() {
                 </a>
               ))}
             </nav>
+            <a
+              className="side-menu-resume"
+              href={RESUME_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download resume as PDF"
+            >
+              <span>DOWNLOAD RESUME</span>
+              <b aria-hidden="true">↓</b>
+            </a>
             <div className="side-menu-bottom">
               <span>DAVANGERE, INDIA</span>
               <a href={"mailto:" + profile.email}>LET'S TALK ↗</a>
@@ -428,6 +440,16 @@ export default function App() {
         <div className="footer-top">
           <a href="#top" className="footer-wordmark">ABHIVOCOPEDIA<span>.</span></a>
           <p>Make something.<br />Make it matter. Make money.</p>
+          <a
+            className="footer-resume-link"
+            href={RESUME_PDF_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download resume as PDF"
+          >
+            <span>DOWNLOAD RESUME</span>
+            <b aria-hidden="true">↓</b>
+          </a>
           <a className="back-top" href="#top">BACK TO TOP ↑</a>
         </div>
         <div className="footer-bottom">
