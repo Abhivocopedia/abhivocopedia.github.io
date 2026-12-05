@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BrandIcon } from "./BrandIcon";
+import { GithubActivity } from "./GithubActivity";
 import {
   contacts,
   education,
@@ -201,7 +202,7 @@ export default function App() {
           <div className="project-grid">
             {projects.map((project) => (
               <article
-                className={"project-card" + (project.featured ? " project-card-featured" : "")}
+                className="project-card"
                 key={project.title}
               >
                 <div className="project-preview">
@@ -280,7 +281,7 @@ export default function App() {
             ))}
           </div>
           <p className="project-footnote">
-            Live previews are embedded here when a public application URL is available. Some sites may restrict iframe embedding; use the open-application link to launch them separately.
+            FOUR BUILDS · FOUR LIVE DEPLOYMENTS · SCROLL HORIZONTALLY TO EXPLORE →
           </p>
         </section>
 
@@ -385,6 +386,7 @@ export default function App() {
             </div>
           </div>
         </section>
+        <GithubActivity />
       </main>
 
       <footer className="site-footer">
