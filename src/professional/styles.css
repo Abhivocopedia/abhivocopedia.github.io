@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Dancing+Script:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 
 :root {
   font-family: "Manrope", sans-serif;
@@ -3251,16 +3251,36 @@ html body *::-moz-selection {
   left: -14%;
   bottom: calc(-0.575em);
   width: 128%;
-  height: 1.25em;
+  height: 1.2em;
   display: block;
   pointer-events: none;
   text-align: center;
   white-space: nowrap;
-  font-family: "Caveat", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive !important;
-  font-size: clamp(23px, 2.65vw, 34px);
-  font-weight: 600;
-  line-height: 1.08;
+  font-family: "Kalam", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive !important;
+  font-size: clamp(27px, 3vw, 38px) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
   letter-spacing: -.025em;
+}
+.portrait-availability-top,
+.portrait-availability-bottom {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  paint-order: stroke fill;
+}
+.portrait-availability-top {
+  color: #FFFFFF !important;
+}
+.portrait-availability-bottom {
+  color: #D6FF38 !important;
 }
 .portrait-availability-top,
 .portrait-availability-bottom {
@@ -3503,8 +3523,8 @@ html body *::-moz-selection {
     left: -12%;
     bottom: calc(-0.575em);
     width: 124%;
-    height: 1.25em;
-    font-size: clamp(19px, 5.4vw, 25px);
+    height: 1.2em;
+    font-size: clamp(24px, 6.2vw, 31px) !important;
   }
   .contact-layout {
     grid-template-columns: minmax(0,1fr);
@@ -3516,4 +3536,36 @@ html body *::-moz-selection {
   .portfolio-admin-panel .cert-list-heading { align-items: flex-start; flex-direction: column; }
   .portfolio-inbox-message-head { flex-direction: column; }
   .portfolio-inbox-message-head time { text-align: left; }
+}
+
+
+/* Contact alignment: equal-width panels, equal outer dimensions on desktop. */
+@media (min-width: 701px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    justify-content: center;
+    gap: clamp(24px, 3.5vw, 48px) !important;
+    padding-left: clamp(28px, 5vw, 70px) !important;
+  }
+  .contact-layout > .portfolio-message-form,
+  .contact-layout > .contact-card-mount {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    justify-self: center;
+    align-self: stretch !important;
+  }
+  .contact-layout > .portfolio-message-form {
+    min-height: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .contact-card-mount developer-connect {
+    width: 100%;
+    max-width: 440px;
+  }
 }

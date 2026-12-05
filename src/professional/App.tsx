@@ -290,10 +290,30 @@ export default function App() {
             </div>
             {availability && availability.availability_status !== "hidden" && (
               <span className="portrait-availability" aria-label={"Availability: " + AVAILABILITY_LABELS[availability.availability_status]}>
-                <span className="portrait-availability-top" aria-hidden="true">
+                <span
+                  className="portrait-availability-top"
+                  aria-hidden="true"
+                  style={{
+                    fontFamily: '"Kalam", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive',
+                    fontWeight: 700,
+                    WebkitTextFillColor: "#FFFFFF",
+                    WebkitTextStroke: "0.55px #111111",
+                    clipPath: "inset(0 0 49% 0)"
+                  }}
+                >
                   {AVAILABILITY_LABELS[availability.availability_status]}
                 </span>
-                <span className="portrait-availability-bottom" aria-hidden="true">
+                <span
+                  className="portrait-availability-bottom"
+                  aria-hidden="true"
+                  style={{
+                    fontFamily: '"Kalam", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive',
+                    fontWeight: 700,
+                    WebkitTextFillColor: "#D6FF38",
+                    WebkitTextStroke: "0.55px #111111",
+                    clipPath: "inset(49% 0 0 0)"
+                  }}
+                >
                   {AVAILABILITY_LABELS[availability.availability_status]}
                 </span>
               </span>
