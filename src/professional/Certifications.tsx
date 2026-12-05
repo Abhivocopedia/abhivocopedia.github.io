@@ -49,7 +49,13 @@ function safeExternalUrl(value: string | null) {
   }
 }
 
-export function CertificationsSection() {
+type CertificationsSectionProps = {
+  onAvailabilityChange: (available: boolean) => void;
+};
+
+export function CertificationsSection({
+  onAvailabilityChange
+}: CertificationsSectionProps) {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [fileUrls, setFileUrls] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
@@ -57,6 +63,8 @@ export function CertificationsSection() {
 
   useEffect(() => {
     let active = true;
+    onAvailabilityChange(false);
+
     async function load() {
       if (!supabaseConfigured) {
         setLoading(false);
@@ -73,21 +81,39 @@ export function CertificationsSection() {
             }
           })
         );
+
         if (active) {
-          setCertificates(rows);
-          setFileUrls(Object.fromEntries(entries));
+          const availableUrls = Object.fromEntries(
+            entries.filter((entry) => Boolean(entry[1]))
+          );
+          const availableCertificates = rows.filter((row) => Boolean(availableUrls[row.id]));
+
+          setCertificates(availableCertificates);
+          setFileUrls(availableUrls);
+          setError("");
+          onAvailabilityChange(availableCertificates.length > 0);
         }
       } catch {
-        if (active) setError("Certificates are temporarily unavailable.");
+        if (active) {
+          setError("Certificates are temporarily unavailable.");
+          setCertificates([]);
+          setFileUrls({});
+          onAvailabilityChange(false);
+        }
       } finally {
         if (active) setLoading(false);
       }
     }
+
     void load();
     return () => {
       active = false;
     };
-  }, []);
+  }, [onAvailabilityChange]);
+
+  if (loading || error || certificates.length === 0) {
+    return null;
+  }
 
   return (
     <section className="content-section certificates-section" id="certifications">

@@ -32,6 +32,7 @@ launchPortfolio(engineer);`;
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hasPublishedCertificates, setHasPublishedCertificates] = useState(false);
   const [heroLaunched, setHeroLaunched] = useState(false);
   const [bootChars, setBootChars] = useState(0);
   const [dobVisible, setDobVisible] = useState(false);
@@ -174,7 +175,7 @@ export default function App() {
               </button>
             </div>
             <nav className="side-menu-links">
-              {menuItems.map((item) => (
+              {menuItems.filter((item) => item.href !== "#certifications" || hasPublishedCertificates).map((item) => (
                 <a key={item.href} href={item.href} onClick={closeMenu}>
                   <span>{item.number}</span>
                   <strong>{item.label}</strong>
@@ -426,7 +427,7 @@ export default function App() {
           </div>
         </section>
 
-        <CertificationsSection />
+        <CertificationsSection onAvailabilityChange={setHasPublishedCertificates} />
 
         <section className="content-section education-section" id="education">
           <SectionHeading
