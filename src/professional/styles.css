@@ -3249,7 +3249,7 @@ html body *::-moz-selection {
   position: absolute;
   z-index: 4;
   left: -14%;
-  bottom: -24px;
+  bottom: calc(-0.575em);
   width: 128%;
   pointer-events: none;
   text-align: center;
@@ -3500,7 +3500,7 @@ html body *::-moz-selection {
   .hero-portrait { margin-bottom: 12px; }
   .portrait-availability {
     left: -12%;
-    bottom: -22px;
+    bottom: calc(-0.575em);
     width: 124%;
     font-size: clamp(19px, 5.4vw, 25px);
   }
