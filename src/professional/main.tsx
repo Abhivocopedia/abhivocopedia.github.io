@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import { CertificationManager } from "./Certifications";
+import { PortfolioAdmin } from "./PortfolioAdmin";
 
 const redirectPath = window.sessionStorage.getItem("portfolio:github-pages-route");
 if (redirectPath) {
@@ -11,7 +12,11 @@ if (redirectPath) {
 
 const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
 const RootComponent =
-  normalizedPath === "/admin/certifications" ? CertificationManager : App;
+  normalizedPath === "/admin/certifications"
+    ? CertificationManager
+    : normalizedPath === "/admin/portfolio"
+      ? PortfolioAdmin
+      : App;
 
 const rootElement = document.getElementById("root");
 

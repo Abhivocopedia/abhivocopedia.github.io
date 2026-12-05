@@ -339,3 +339,110 @@ export async function removeCertificate(id: string) {
     { method: "DELETE" }
   );
 }
+
+
+export type AvailabilityStatus =
+  | "hidden"
+  | "open_to_work"
+  | "open_to_collaborations"
+  | "open_to_internships"
+  | "open_to_freelance"
+  | "currently_unavailable";
+
+export type PortfolioAvailability = {
+  id: number;
+  availability_status: AvailabilityStatus;
+  updated_at: string;
+};
+
+export type PortfolioMessageStatus = "new" | "read" | "archived";
+
+export type PortfolioMessage = {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  status: PortfolioMessageStatus;
+  created_at: string;
+  read_at: string | null;
+};
+
+export type NewPortfolioMessage = {
+  name: string;
+  email: string;
+  message: string;
+};
+
+export async function getPublicAvailability(): Promise<PortfolioAvailability | null> {
+  const rows = await publicRequest<PortfolioAvailability[]>(
+    "/rest/v1/portfolio_settings?select=id,availability_status,updated_at&id=eq.1&limit=1"
+  );
+  return rows[0] || null;
+}
+
+export async function submitPortfolioMessage(input: NewPortfolioMessage): Promise<void> {
+  await publicRequest<null>("/rest/v1/portfolio_contact_messages", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Prefer: "return=minimal"
+    },
+    body: JSON.stringify({
+      name: input.name.trim(),
+      email: input.email.trim(),
+      message: input.message.trim()
+    })
+  });
+}
+
+export async function listPortfolioMessages(): Promise<PortfolioMessage[]> {
+  return adminRequest<PortfolioMessage[]>(
+    "/rest/v1/portfolio_contact_messages?select=id,name,email,message,status,created_at,read_at&order=created_at.desc&limit=100"
+  );
+}
+
+export async function updatePortfolioMessageStatus(
+  id: string,
+  status: PortfolioMessageStatus
+): Promise<void> {
+  await adminRequest<null>(
+    "/rest/v1/portfolio_contact_messages?id=eq." + encodeURIComponent(id),
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Prefer: "return=minimal"
+      },
+      body: JSON.stringify({
+        status,
+        read_at: status === "new" ? null : new Date().toISOString()
+      })
+    }
+  );
+}
+
+export async function getAdminAvailability(): Promise<PortfolioAvailability> {
+  const rows = await adminRequest<PortfolioAvailability[]>(
+    "/rest/v1/portfolio_settings?select=id,availability_status,updated_at&id=eq.1&limit=1"
+  );
+  if (!rows[0]) throw new Error("Portfolio settings row is missing. Run the portfolio contact and availability SQL first.");
+  return rows[0];
+}
+
+export async function updateAdminAvailability(
+  availability_status: AvailabilityStatus
+): Promise<PortfolioAvailability> {
+  const rows = await adminRequest<PortfolioAvailability[]>(
+    "/rest/v1/portfolio_settings?id=eq.1",
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Prefer: "return=representation"
+      },
+      body: JSON.stringify({ availability_status })
+    }
+  );
+  if (!rows[0]) throw new Error("Could not update portfolio availability.");
+  return rows[0];
+}

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { GithubActivity } from "./GithubActivity";
 import { CertificationsSection } from "./Certifications";
+import { ContactMessageForm } from "./ContactMessageForm";
+import { getPublicAvailability, type PortfolioAvailability } from "./supabase";
 import {
   education,
   learningFocus,
@@ -19,6 +21,15 @@ const menuItems = [
   { href: "#contact", label: "Contact", number: "06" }
 ];
 
+const AVAILABILITY_LABELS: Record<PortfolioAvailability["availability_status"], string> = {
+  hidden: "",
+  open_to_work: "Open to work",
+  open_to_collaborations: "Open to collaborations",
+  open_to_internships: "Open to internships",
+  open_to_freelance: "Open to freelance",
+  currently_unavailable: "Currently unavailable"
+};
+
 const RESUME_PDF_URL = "https://docs.google.com/document/d/1_iZ5cRBX9JE9RJJlkfmN2335GB3wQYIxC8C7lEIuvb8/export?format=pdf";
 
 const BOOT_SOURCE = `const engineer = {
@@ -33,6 +44,7 @@ launchPortfolio(engineer);`;
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hasPublishedCertificates, setHasPublishedCertificates] = useState(false);
+  const [availability, setAvailability] = useState<PortfolioAvailability | null>(null);
   const [heroLaunched, setHeroLaunched] = useState(false);
   const [bootChars, setBootChars] = useState(0);
   const [dobVisible, setDobVisible] = useState(false);
@@ -66,6 +78,20 @@ export default function App() {
       document.removeEventListener("cut", blockClipboardAction, true);
       document.removeEventListener("contextmenu", blockContextMenu, true);
       document.removeEventListener("keydown", blockCopyShortcuts, true);
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    getPublicAvailability()
+      .then((value) => {
+        if (active) setAvailability(value);
+      })
+      .catch(() => {
+        if (active) setAvailability(null);
+      });
+    return () => {
+      active = false;
     };
   }, []);
 
@@ -262,6 +288,11 @@ export default function App() {
             <div className="portrait-frame">
               <img src={profile.photo} alt="Portrait of Abhinandana Bhatta" />
             </div>
+            {availability && availability.availability_status !== "hidden" && (
+              <span className="portrait-availability" aria-label={"Availability: " + AVAILABILITY_LABELS[availability.availability_status]}>
+                {AVAILABILITY_LABELS[availability.availability_status]}
+              </span>
+            )}
           </figure>
 
           <div className="hero-bottomline">
@@ -461,16 +492,24 @@ export default function App() {
             <div className="contact-intro">
               <p className="contact-script">Have a good problem?</p>
               <h3>Let's make<br />something <em>matter.</em></h3>
-              <a className="button button-dark contact-email-button" href={"mailto:" + profile.email}>
-                EMAIL ME <span aria-hidden="true">↗</span>
-              </a>
+              <div className="contact-direct-actions">
+                <a className="button button-dark contact-email-button" href={"mailto:" + profile.email}>
+                  EMAIL ME <span aria-hidden="true">↗</span>
+                </a>
+                <a className="contact-text-me" href={profile.whatsapp} target="_blank" rel="noopener noreferrer">
+                  <span>TEXT ME</span><b aria-hidden="true">↗</b>
+                </a>
+              </div>
               <p className="contact-location">{profile.location}</p>
             </div>
-            <div
-              className="contact-card-mount"
-              id="developer-contact-card"
-              aria-label="Developer Contact Card with live rating"
-            />
+            <div className="contact-right-column">
+              <ContactMessageForm />
+              <div
+                className="contact-card-mount"
+                id="developer-contact-card"
+                aria-label="Developer Contact Card with live rating"
+              />
+            </div>
           </div>
         </section>
         <GithubActivity />

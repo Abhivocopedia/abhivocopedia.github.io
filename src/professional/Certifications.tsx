@@ -504,7 +504,10 @@ export function CertificationManager() {
             <p className="eyebrow">PRIVATE AREA · {session.user.email || "ADMIN"}</p>
             <h1>Certification Manager<span>.</span></h1>
           </div>
-          <button className="cert-logout-button" onClick={handleLogout}>SIGN OUT</button>
+          <div className="portfolio-admin-nav">
+            <a className="cert-quiet-button" href="/admin/portfolio">PORTFOLIO INBOX & STATUS ↗</a>
+            <button className="cert-logout-button" onClick={handleLogout}>SIGN OUT</button>
+          </div>
         </header>
 
         <div className="cert-admin-toolbar">
