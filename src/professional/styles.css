@@ -938,86 +938,82 @@ img { display: block; max-width: 100%; }
 }
 
 
-/* Seamless chapter transitions: soften full-width section color changes. */
+
+/* Controlled full-width section fades — content stays on its original surfaces. */
 .profile-section,
 .capabilities-section,
 .education-section {
   border-top: 0;
+  background: transparent;
 }
 
+/* The lime project chapter fades in from paper and back to paper. */
 .work-section {
   background: linear-gradient(
     180deg,
     var(--paper) 0,
-    #d6ff38 96px
+    #d6ff38 76px,
+    #d6ff38 calc(100% - 76px),
+    var(--paper) 100%
   ) !important;
 }
 
-.capabilities-section {
-  background: linear-gradient(
-    180deg,
-    #d6ff38 0,
-    var(--paper) 96px
-  );
-}
-
-.recognition-section {
-  background: linear-gradient(
-    180deg,
-    var(--paper) 0,
-    #141414 84px
-  );
-}
-
-.recognition-label {
-  border-bottom-color: rgba(255,255,255,.22);
-  color: #c7c7c7;
-}
-
+/* Contact remains a clean paper surface; no dark gradient above its heading. */
 .contact-section {
-  background: linear-gradient(
-    180deg,
-    #141414 0,
-    var(--paper) 96px
-  );
+  background: var(--paper);
 }
 
+/* Fade only where the white contact area meets the dark activity chapter. */
 .github-activity-section {
   border-top: 0;
   background:
-    linear-gradient(180deg, var(--paper) 0, #0c0e0a 76px),
     radial-gradient(circle at 92% 12%, rgba(214,255,56,.09), transparent 28%),
-    linear-gradient(145deg, #15180f, #0c0e0a 72%);
+    linear-gradient(
+      180deg,
+      var(--paper) 0,
+      #0c0e0a 68px,
+      #0c0e0a 100%
+    );
 }
 
+/* Both footer and activity are dark; use a short, subtle tonal hand-off. */
 .site-footer {
   background: linear-gradient(
     180deg,
     #0c0e0a 0,
-    #141414 110px
+    #141414 58px,
+    #141414 100%
   );
 }
 
 @media (max-width: 700px) {
   .work-section {
-    background: linear-gradient(180deg, var(--paper) 0, #d6ff38 76px) !important;
+    background: linear-gradient(
+      180deg,
+      var(--paper) 0,
+      #d6ff38 64px,
+      #d6ff38 calc(100% - 64px),
+      var(--paper) 100%
+    ) !important;
   }
-  .capabilities-section {
-    background: linear-gradient(180deg, #d6ff38 0, var(--paper) 76px);
-  }
-  .recognition-section {
-    background: linear-gradient(180deg, var(--paper) 0, #141414 64px);
-  }
-  .contact-section {
-    background: linear-gradient(180deg, #141414 0, var(--paper) 76px);
-  }
+
   .github-activity-section {
     background:
-      linear-gradient(180deg, var(--paper) 0, #0c0e0a 64px),
       radial-gradient(circle at 92% 12%, rgba(214,255,56,.09), transparent 28%),
-      linear-gradient(145deg, #15180f, #0c0e0a 72%);
+      linear-gradient(
+        180deg,
+        var(--paper) 0,
+        #0c0e0a 58px,
+        #0c0e0a 100%
+      );
   }
+
   .site-footer {
-    background: linear-gradient(180deg, #0c0e0a 0, #141414 82px);
+    background: linear-gradient(
+      180deg,
+      #0c0e0a 0,
+      #141414 46px,
+      #141414 100%
+    );
   }
 }
