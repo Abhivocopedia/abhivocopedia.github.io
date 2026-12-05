@@ -786,7 +786,7 @@ html, body, .portfolio-shell, .portfolio-shell * {
 }
 
 
-/* Four equal-height live project cards in one horizontal track */
+/* Consistent-width project cards in one horizontally scrollable track */
 .project-grid {
   grid-template-columns: none;
   display: grid;
