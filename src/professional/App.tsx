@@ -401,6 +401,20 @@ export default function App() {
           <p>Make something.<br />Make it matter. Make money.</p>
           <a className="back-top" href="#top">BACK TO TOP ↑</a>
         </div>
+        <div className="footer-unscripted">
+          <div className="footer-unscripted-copy">
+            <span className="footer-unscripted-label">BEYOND THE BUILD</span>
+            <p>This is the engineering chapter. The rest is unscripted.</p>
+          </div>
+          <a
+            className="footer-unscripted-link"
+            href="https://abhivocopedia.github.io/Abhis_Unscripted-Photography/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Explore Abhi’s Unscripted <span aria-hidden="true">↗</span>
+          </a>
+        </div>
         <div className="footer-bottom">
           <span>© {year} ABHINANDANA BHATTA</span>
           <span>DESIGNED & BUILT WITH INTENT</span>

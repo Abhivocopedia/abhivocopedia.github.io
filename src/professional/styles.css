@@ -2302,3 +2302,54 @@ img { display: block; max-width: 100%; }
   .profile-dob-label { font-size: 8px; }
   .profile-dob-hint { font-size: 7px; }
 }
+
+
+/* A quiet bridge to the creative side of the portfolio. */
+.footer-unscripted {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 22px 0;
+  border-bottom: 1px solid #393939;
+}
+.footer-unscripted-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #a8b77a;
+  font: 9px/1.5 var(--mono);
+  letter-spacing: .13em;
+}
+.footer-unscripted-copy p {
+  margin: 0;
+  color: #c3c3c3;
+  font: italic 17px/1.35 var(--serif);
+}
+.footer-unscripted-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  color: var(--lime);
+  font: 10px/1.5 var(--mono);
+  letter-spacing: .025em;
+  transition: color .2s ease, transform .2s ease;
+}
+.footer-unscripted-link span { transition: transform .2s ease; }
+.footer-unscripted-link:hover { color: #fff; }
+.footer-unscripted-link:hover span { transform: translate(2px, -2px); }
+.footer-unscripted-link:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 5px;
+}
+@media (max-width: 700px) {
+  .footer-unscripted {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 0;
+  }
+  .footer-unscripted-copy p { font-size: 16px; }
+  .footer-unscripted-link { font-size: 9px; }
+}
