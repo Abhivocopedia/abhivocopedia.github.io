@@ -440,16 +440,6 @@ export default function App() {
         <div className="footer-top">
           <a href="#top" className="footer-wordmark">ABHIVOCOPEDIA<span>.</span></a>
           <p>Make something.<br />Make it matter. Make money.</p>
-          <a
-            className="footer-resume-link"
-            href={RESUME_PDF_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Download resume as PDF"
-          >
-            <span>DOWNLOAD RESUME</span>
-            <b aria-hidden="true">↓</b>
-          </a>
           <a className="back-top" href="#top">BACK TO TOP ↑</a>
         </div>
         <div className="footer-bottom">
