@@ -288,28 +288,62 @@ html, body, .portfolio-shell, .portfolio-shell * {
   inherits: false;
   initial-value: 0deg;
 }
+
+/* Soft neon bloom: wider outside the frame, with its inner edge tucked beneath the portrait. */
 .hero-portrait::before {
   content: "";
   position: absolute;
-  inset: -5px;
+  inset: -8px;
   z-index: 0;
-  padding: 1px;
+  padding: 12px;
   pointer-events: none;
-  opacity: .9;
+  opacity: .95;
   background: conic-gradient(
     from var(--portrait-runner-angle),
-    transparent 0deg 320deg,
-    rgba(166, 205, 18, .45) 337deg,
-    #d6ff38 348deg,
-    #f4ffad 353deg,
+    transparent 0deg 294deg,
+    rgba(214, 255, 0, .12) 312deg,
+    rgba(214, 255, 0, .55) 330deg,
+    #d6ff00 343deg,
+    #f4ff9b 350deg,
+    #ffffff 354deg,
+    #d6ff00 358deg,
     transparent 360deg
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
-  animation: portrait-runner-orbit 6.5s linear infinite;
+  filter: blur(11px);
+  animation: portrait-runner-orbit 3.8s linear infinite;
 }
+
+/* Crisp 4px runner sits on the photo edge: half is hidden under the image, half sits outside. */
+.hero-portrait::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 0;
+  padding: 4px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--portrait-runner-angle),
+    transparent 0deg 294deg,
+    rgba(214, 255, 0, .24) 312deg,
+    rgba(214, 255, 0, .78) 330deg,
+    #d6ff00 343deg,
+    #f4ff9b 350deg,
+    #ffffff 354deg,
+    #d6ff00 358deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 3px #d6ff00) drop-shadow(0 0 8px rgba(214, 255, 0, .95));
+  animation: portrait-runner-orbit 3.8s linear infinite;
+}
+
 @keyframes portrait-runner-orbit {
   to { --portrait-runner-angle: 360deg; }
 }
@@ -323,7 +357,8 @@ html, body, .portfolio-shell, .portfolio-shell * {
   border: 1px solid #dfdfdf;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-portrait::before { animation: none; }
+  .hero-portrait::before,
+  .hero-portrait::after { animation: none; }
 }
 .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 34%; filter: none; transition: transform .7s; }
 .portrait-frame:hover img { filter: none; transform: scale(1.025); }
