@@ -3251,21 +3251,38 @@ html body *::-moz-selection {
   left: -14%;
   bottom: calc(-0.575em);
   width: 128%;
+  height: 1.25em;
+  display: block;
   pointer-events: none;
   text-align: center;
   white-space: nowrap;
-  font-family: "Caveat", cursive;
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive !important;
   font-size: clamp(23px, 2.65vw, 34px);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -.025em;
-  color: transparent;
-  background: linear-gradient(180deg, #fff 0%, #fff 49%, #d6ff38 51%, #d6ff38 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-stroke: .45px #111;
+}
+.portrait-availability-top,
+.portrait-availability-bottom {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  -webkit-text-stroke: .55px #111;
   paint-order: stroke fill;
-  filter: none;
+}
+.portrait-availability-top {
+  color: #fff !important;
+  clip-path: inset(0 0 49% 0);
+}
+.portrait-availability-bottom {
+  color: #d6ff38 !important;
+  clip-path: inset(49% 0 0 0);
 }
 
 .portfolio-message-form {
@@ -3486,6 +3503,7 @@ html body *::-moz-selection {
     left: -12%;
     bottom: calc(-0.575em);
     width: 124%;
+    height: 1.25em;
     font-size: clamp(19px, 5.4vw, 25px);
   }
   .contact-layout {

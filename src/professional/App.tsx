@@ -290,7 +290,12 @@ export default function App() {
             </div>
             {availability && availability.availability_status !== "hidden" && (
               <span className="portrait-availability" aria-label={"Availability: " + AVAILABILITY_LABELS[availability.availability_status]}>
-                {AVAILABILITY_LABELS[availability.availability_status]}
+                <span className="portrait-availability-top" aria-hidden="true">
+                  {AVAILABILITY_LABELS[availability.availability_status]}
+                </span>
+                <span className="portrait-availability-bottom" aria-hidden="true">
+                  {AVAILABILITY_LABELS[availability.availability_status]}
+                </span>
               </span>
             )}
           </figure>
