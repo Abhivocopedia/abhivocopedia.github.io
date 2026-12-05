@@ -1436,3 +1436,265 @@ img { display: block; max-width: 100%; }
   .github-calendar-scroll { --calendar-cell: 14px; --calendar-day: 11px; --calendar-gap: 3px; }
   .github-weekdays { margin-top: 24px; }
 }
+
+
+/* Final mobile alignment normalization: remove desktop offsets and right-pulled content. */
+@media (max-width: 700px) {
+  html,
+  body,
+  #root,
+  .portfolio-shell,
+  main {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .topline {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-inline: 18px;
+  }
+
+  .hero {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-inline: 18px;
+  }
+  .hero-copy { width: 100%; max-width: 100%; min-width: 0; }
+  .hero-portrait {
+    justify-self: center;
+    width: min(76%, 250px);
+    max-width: 250px;
+    margin: 0 auto;
+  }
+  .hero-portrait figcaption {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .hero-bottomline {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .content-section {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding-inline: 18px;
+  }
+  .section-heading {
+    width: 100%;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 9px;
+  }
+  .section-heading-copy,
+  .section-heading h2,
+  .section-heading-description {
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .profile-grid {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile-details div,
+  .profile-details strong {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .work-section {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding-inline: 18px;
+    background: linear-gradient(
+      180deg,
+      var(--paper) 0,
+      #d6ff38 64px,
+      #d6ff38 calc(100% - 64px),
+      var(--paper) 100%
+    ) !important;
+  }
+  .project-grid {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 14px;
+    grid-auto-columns: min(86vw, 360px);
+    scroll-padding-inline: 0;
+  }
+  .project-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .project-card-top {
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .project-card-actions {
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .project-card-actions > a,
+  .project-card-action-note {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .capabilities-section,
+  .education-section,
+  .contact-section {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  .skills-grid,
+  .learning-panel {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+  }
+  .education-list {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  .education-row {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+  .education-main,
+  .education-main h3,
+  .education-main p {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .education-row time {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .contact-layout {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+  }
+  .contact-intro {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+  .contact-card-mount {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    justify-content: center;
+  }
+  .contact-card-mount developer-connect {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+  }
+
+  .github-activity-section {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding-inline: 18px;
+  }
+  .github-activity-heading,
+  .github-activity-heading > div,
+  .github-activity-panel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    text-align: left;
+  }
+  .github-profile-link {
+    align-self: flex-start;
+    margin-inline: 0 auto;
+  }
+  .github-calendar-legend {
+    justify-content: flex-start;
+  }
+
+  .site-footer {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding-inline: 18px;
+  }
+  .footer-top {
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    text-align: left;
+  }
+  .footer-top > * {
+    grid-column: 1 !important;
+    justify-self: start;
+    text-align: left;
+  }
+  .footer-top > p { grid-row: auto; }
+  .back-top { grid-row: auto; white-space: nowrap; }
+  .footer-bottom {
+    width: 100%;
+    max-width: 100%;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .footer-socials {
+    align-self: flex-start;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 390px) {
+  .topline,
+  .hero,
+  .content-section,
+  .work-section,
+  .github-activity-section,
+  .site-footer {
+    padding-inline: 16px;
+  }
+  .project-grid { grid-auto-columns: min(88vw, 340px); }
+  .section-heading { grid-template-columns: 20px minmax(0, 1fr); }
+  .section-heading h2 { font-size: clamp(29px, 8.8vw, 35px); }
+  .contact-intro h3 { font-size: clamp(31px, 9.4vw, 38px); }
+  .footer-wordmark { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 340px) {
+  .project-grid { grid-auto-columns: calc(100vw - 32px); }
+  .hero h1 { font-size: 39px; }
+  .hero-facts { grid-template-columns: minmax(0, 1fr); }
+}
