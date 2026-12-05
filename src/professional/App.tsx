@@ -36,6 +36,36 @@ export default function App() {
   const dobRevealTimer = useRef<number | null>(null);
   const year = new Date().getFullYear();
 
+  // Keep browser text selection available while discouraging copy/cut and context-menu actions.
+  useEffect(() => {
+    const blockClipboardAction = (event: ClipboardEvent) => {
+      event.preventDefault();
+    };
+
+    const blockContextMenu = (event: MouseEvent) => {
+      event.preventDefault();
+    };
+
+    const blockCopyShortcuts = (event: KeyboardEvent) => {
+      const key = event.key.toLowerCase();
+      if ((event.ctrlKey || event.metaKey) && (key === "c" || key === "x")) {
+        event.preventDefault();
+      }
+    };
+
+    document.addEventListener("copy", blockClipboardAction, true);
+    document.addEventListener("cut", blockClipboardAction, true);
+    document.addEventListener("contextmenu", blockContextMenu, true);
+    document.addEventListener("keydown", blockCopyShortcuts, true);
+
+    return () => {
+      document.removeEventListener("copy", blockClipboardAction, true);
+      document.removeEventListener("cut", blockClipboardAction, true);
+      document.removeEventListener("contextmenu", blockContextMenu, true);
+      document.removeEventListener("keydown", blockCopyShortcuts, true);
+    };
+  }, []);
+
   const revealDob = () => {
     setDobVisible(true);
     if (dobRevealTimer.current !== null) {

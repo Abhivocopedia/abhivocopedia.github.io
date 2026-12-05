@@ -26,7 +26,17 @@ body, button, a { font-family: "Manrope", sans-serif; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 img { display: block; max-width: 100%; }
-::selection { color: #111; background: var(--lime); }
+
+/* Text remains selectable and visibly highlighted; clipboard actions are handled in App. */
+html, body, .portfolio-shell, .portfolio-shell * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+::selection,
+::-moz-selection {
+  color: #111;
+  background: var(--lime);
+}
 
 .skip-link {
   position: fixed; top: 10px; left: 10px; z-index: 200;
