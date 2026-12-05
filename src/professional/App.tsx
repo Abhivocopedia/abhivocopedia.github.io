@@ -13,12 +13,13 @@ import {
 import "./styles.css";
 
 const menuItems = [
-  { href: "#about", label: "Profile", number: "01" },
-  { href: "#work", label: "Selected work", number: "02" },
-  { href: "#capabilities", label: "Capabilities", number: "03" },
-  { href: "#certifications", label: "Certifications", number: "04" },
-  { href: "#education", label: "Education", number: "05" },
-  { href: "#contact", label: "Contact", number: "06" }
+  { href: "#about", label: "About me", number: "01" },
+  { href: "#engineering", label: "Engineering", number: "02" },
+  { href: "#work", label: "Selected work", number: "03" },
+  { href: "#capabilities", label: "Capabilities", number: "04" },
+  { href: "#certifications", label: "Certifications", number: "05" },
+  { href: "#education", label: "Education", number: "06" },
+  { href: "#contact", label: "Contact", number: "07" }
 ];
 
 const AVAILABILITY_LABELS: Record<PortfolioAvailability["availability_status"], string> = {
@@ -301,8 +302,30 @@ export default function App() {
           </div>
         </section>
 
-        <section className="content-section profile-section" id="about">
-          <SectionHeading number="01" label="A LITTLE CONTEXT" title="Engineering with intent." />
+        <section className="content-section profile-section origin-section" id="about">
+          <SectionHeading
+            number="01"
+            label="THE PERSON BEHIND THE CODE"
+            title="Where it all began."
+          />
+          <div className="profile-grid origin-grid">
+            <div className="profile-lead-column">
+              <p className="profile-lead">{profile.originLead}</p>
+              <div className="origin-place">
+                <span>ROOTED IN</span>
+                <strong>KAMALASHILE · KUNDAPURA · UDUPI</strong>
+              </div>
+            </div>
+            <div className="profile-copy origin-copy">
+              {profile.originStory.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="content-section profile-section" id="engineering">
+          <SectionHeading number="02" label="HOW I APPROACH ENGINEERING" title="Engineering with intent." />
           <div className="profile-grid">
             <div className="profile-lead-column">
               <p className="profile-lead">
@@ -352,7 +375,7 @@ export default function App() {
 
         <section className="content-section work-section" id="work">
           <SectionHeading
-            number="02"
+            number="03"
             label="SELECTED ENGINEERING WORK"
             title="Things I've built."
             description="A selection of software, security and connected-system projects. Each one represents a problem explored through implementation."
@@ -430,7 +453,7 @@ export default function App() {
 
         <section className="content-section capabilities-section" id="capabilities">
           <SectionHeading
-            number="03"
+            number="04"
             label="TOOLS & TECHNICAL FOUNDATION"
             title="My working toolkit."
             description="Technologies and security concepts reflected in my current projects and hands-on development."
@@ -462,7 +485,7 @@ export default function App() {
 
         <section className="content-section education-section" id="education">
           <SectionHeading
-            number="05"
+            number="06"
             label="ACADEMIC BACKGROUND"
             title="The learning journey."
           />
@@ -483,7 +506,7 @@ export default function App() {
 
         <section className="content-section contact-section" id="contact">
           <SectionHeading
-            number="06"
+            number="07"
             label="CONTACT"
             title="Let's connect."
             description="For engineering conversations, collaborations and opportunities to build useful things."

@@ -118,7 +118,7 @@ export function CertificationsSection({
   return (
     <section className="content-section certificates-section" id="certifications">
       <div className="section-heading">
-        <div className="section-heading-number">04</div>
+        <div className="section-heading-number">05</div>
         <div className="section-heading-copy">
           <p className="eyebrow">PROFESSIONAL DEVELOPMENT</p>
           <h2>Credentials earned.</h2>

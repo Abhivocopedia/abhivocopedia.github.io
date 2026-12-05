@@ -3494,3 +3494,34 @@ html body *::-moz-selection {
   .portfolio-message-submit-row > span { font-size: 6.5px; }
 }
 
+
+
+/* Personal introduction — uses the existing editorial profile grid and spacing. */
+.origin-copy {
+  display: grid;
+  gap: 17px;
+  align-content: start;
+}
+.origin-place {
+  display: grid;
+  gap: 7px;
+  margin-top: 27px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+.origin-place span {
+  color: #999;
+  font: 8px/1.5 var(--mono);
+  letter-spacing: .13em;
+}
+.origin-place strong {
+  color: #555;
+  font: 9px/1.7 var(--mono);
+  font-weight: 500;
+  letter-spacing: .045em;
+}
+@media (max-width: 700px) {
+  .origin-copy { gap: 13px; }
+  .origin-place { margin-top: 20px; padding-top: 14px; }
+  .origin-place strong { font-size: 8px; }
+}

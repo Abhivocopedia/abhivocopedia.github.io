@@ -13,6 +13,13 @@ export const profile = {
   linkedin: "https://linkedin.com/in/abhinandana-bhatta",
   instagram: "https://instagram.com/abhivocopedia",
   whatsapp: "https://wa.me/916363941035",
+  originLead:
+    "I'm Abhi — from Kamalashile, a small village near Kundapura in Udupi district, Karnataka.",
+  originStory: [
+    "My curiosity about technology gradually grew into a strong interest in cybersecurity and ethical hacking. I'm drawn to understanding how digital systems work, where they can fail, and how they can be made safer.",
+    "Alongside security, I've built a hands-on foundation in full-stack development, working with interfaces, APIs, databases and the systems that connect them. I learn best by building, experimenting and solving practical problems.",
+    "I'm currently pursuing Computer Science and working towards a career in cybersecurity engineering, bringing the perspective of a software builder to the way I explore and secure systems."
+  ],
   about:
     "I build software to solve practical problems, then look closely at how that software behaves under pressure. My work spans full-stack products, security-focused tooling, cloud-backed applications and connected systems. I am currently developing deeper foundations in application security, API security and secure engineering.",
   shortAbout:
