@@ -905,3 +905,23 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .project-card, .github-profile-link { transition: none !important; }
 }
+
+
+/* The hosted Developer Contact Card is mounted inline in the Contact section. */
+.contact-card-mount {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+.contact-card-mount developer-connect {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .contact-card-mount { width: 100%; }
+  .contact-card-mount developer-connect { max-width: 100%; }
+}

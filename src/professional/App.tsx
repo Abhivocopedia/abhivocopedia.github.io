@@ -330,38 +330,11 @@ export default function App() {
               </a>
               <p className="contact-location">{profile.location}</p>
             </div>
-            <div className="contact-list">
-              {contacts.map((contact) => (
-                <a
-                  className="contact-row"
-                  href={contact.href}
-                  key={contact.label}
-                  target={contact.href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={contact.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                >
-                  <span className="contact-brand"><BrandIcon brand={contact.brand} size={24} /></span>
-                  <span className="contact-text">
-                    <small>{contact.label}</small>
-                    <strong>{contact.value}</strong>
-                  </span>
-                  <span className="contact-action">{contact.action} ↗</span>
-                </a>
-              ))}
-              <button
-                className="developer-contact-trigger"
-                type="button"
-                data-developer-contact
-                aria-label="Open Developer Contact Card with rating and support options"
-              >
-                <span className="developer-contact-monogram" aria-hidden="true">A.</span>
-                <span className="developer-contact-copy">
-                  <small>CONTACT · ANONYMOUS RATING · SUPPORT</small>
-                  <strong>Open my Developer Contact Card</strong>
-                  <span>Connect, leave a star rating or support the work.</span>
-                </span>
-                <span className="developer-contact-arrow" aria-hidden="true">↗</span>
-              </button>
-            </div>
+            <div
+              className="contact-card-mount"
+              id="developer-contact-card"
+              aria-label="Developer Contact Card with live rating"
+            />
           </div>
         </section>
         <GithubActivity />
