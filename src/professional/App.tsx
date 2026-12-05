@@ -33,13 +33,13 @@ export default function App() {
   const year = new Date().getFullYear();
 
   useEffect(() => {
-    if (heroLaunched) return;
-
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) {
       setBootChars(BOOT_SOURCE.length);
+      setHeroLaunched(true);
       return;
     }
+    if (heroLaunched) return;
 
     const timer = window.setInterval(() => {
       setBootChars((current) => {
@@ -53,6 +53,12 @@ export default function App() {
   }, [heroLaunched]);
 
   const bootComplete = bootChars >= BOOT_SOURCE.length;
+
+  useEffect(() => {
+    if (!bootComplete || heroLaunched) return;
+    const timer = window.setTimeout(() => setHeroLaunched(true), 850);
+    return () => window.clearTimeout(timer);
+  }, [bootComplete, heroLaunched]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -77,14 +83,6 @@ export default function App() {
   return (
     <div className="portfolio-shell">
       <a className="skip-link" href="#main-content">Skip to content</a>
-
-      <div className="topline">
-        <a className="wordmark" href="#top" aria-label="Abhivocopedia home">
-          <span className="wordmark-symbol">A.</span>
-          <span>ABHIVOCOPEDIA</span>
-        </a>
-        <span className="topline-note">ENGINEERING PORTFOLIO <i /> 2026</span>
-      </div>
 
       <button
         className={"menu-trigger" + (menuOpen ? " is-open" : "")}
@@ -134,33 +132,9 @@ export default function App() {
           <div className={"hero-copy" + (heroLaunched ? " hero-copy-launched" : " hero-copy-booting")}>
             {!heroLaunched ? (
               <div className="hero-boot" aria-label="Portfolio startup sequence">
-                <div className="hero-boot-toolbar">
-                  <span className="hero-boot-lights" aria-hidden="true"><i /><i /><i /></span>
-                  <span className="hero-boot-file">portfolio.ts</span>
-                  <span className="hero-boot-runtime">LOCAL ENVIRONMENT</span>
-                </div>
                 <div className="hero-boot-content">
                   <p className="hero-boot-command"><span>$</span> boot --profile --interactive</p>
                   <pre className="hero-boot-code"><code>{BOOT_SOURCE.slice(0, bootChars)}<span className="hero-boot-caret" aria-hidden="true" /></code></pre>
-                </div>
-                <div className="hero-boot-footer">
-                  <span className="hero-boot-progress">
-                    <i className={bootComplete ? "is-ready" : ""} />
-                    {bootComplete ? "SOURCE COMPILED · READY" : "WRITING PORTFOLIO SOURCE"}
-                  </span>
-                  {bootComplete && (
-                    <div className="hero-run-popup" role="status">
-                      <span className="hero-run-pulse" aria-hidden="true" />
-                      <span className="hero-run-label">Ready to execute</span>
-                      <button
-                        className="hero-run-button"
-                        type="button"
-                        onClick={() => setHeroLaunched(true)}
-                      >
-                        RUN <span aria-hidden="true">↗</span>
-                      </button>
-                    </div>
-                  )}
                 </div>
               </div>
             ) : (
@@ -209,17 +183,6 @@ export default function App() {
               </div>
             )}
           </div>
-
-          <figure className="hero-portrait">
-            <div className="portrait-frame">
-              <img src={profile.photo} alt="Portrait of Abhinandana Bhatta" />
-            </div>
-            <figcaption>
-              <span>ABHINANDANA BHATTA</span>
-              <span>01 / PROFILE</span>
-            </figcaption>
-            <span className="portrait-index" aria-hidden="true">AB—01</span>
-          </figure>
 
           <div className="hero-bottomline">
             <span>SOFTWARE · SECURITY · SYSTEMS</span>

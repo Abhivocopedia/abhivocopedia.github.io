@@ -2067,3 +2067,74 @@ img { display: block; max-width: 100%; }
   .hero-run-popup { gap: 6px; }
   .hero-run-label { font-size: 6px; }
 }
+
+
+/* Hero opening is now an unframed code reveal on the main paper surface. */
+.hero {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.hero-copy {
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+}
+.hero-copy-booting {
+  display: block;
+  align-self: center;
+}
+.hero-boot {
+  width: 100%;
+  max-width: 860px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+}
+.hero-boot-toolbar,
+.hero-boot-footer {
+  display: none !important;
+}
+.hero-boot-content {
+  min-height: 0;
+  padding: 20px 0;
+}
+.hero-boot-command {
+  margin: 0 0 17px;
+  color: #656b56;
+}
+.hero-boot-code {
+  min-height: 0;
+  color: #252820;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.hero-boot-caret { background: #a9cb12; }
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .hero-copy,
+  .hero-boot { max-width: 100%; }
+}
+@media (max-width: 700px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-top: 104px;
+  }
+  .hero-copy-booting { width: 100%; }
+  .hero-boot-content { padding: 14px 0; }
+  .hero-boot-command { font-size: 9px; }
+  .hero-boot-code {
+    font-size: clamp(9px, 2.55vw, 11px);
+    line-height: 1.85;
+  }
+  .hero-normal-content { width: 100%; }
+}
