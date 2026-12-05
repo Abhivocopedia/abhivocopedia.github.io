@@ -111,7 +111,6 @@ export default function App() {
           <aside className="side-menu" id="portfolio-menu" aria-label="Page navigation">
             <div className="side-menu-head">
               <span className="eyebrow">ON THIS PAGE</span>
-              <span className="side-menu-index">AB / 001</span>
             </div>
             <nav className="side-menu-links">
               {menuItems.map((item) => (
