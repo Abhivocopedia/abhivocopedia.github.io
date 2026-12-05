@@ -294,8 +294,8 @@ export default function App() {
                   className="portrait-availability-top"
                   aria-hidden="true"
                   style={{
-                    fontFamily: '"Kalam", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive',
-                    fontWeight: 700,
+                    fontFamily: '"Satisfy", "Brush Script MT", "Segoe Script", cursive',
+                    fontWeight: 400,
                     WebkitTextFillColor: "#FFFFFF",
                     WebkitTextStroke: "0.55px #111111",
                     clipPath: "inset(0 0 49% 0)"
@@ -307,8 +307,8 @@ export default function App() {
                   className="portrait-availability-bottom"
                   aria-hidden="true"
                   style={{
-                    fontFamily: '"Kalam", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive',
-                    fontWeight: 700,
+                    fontFamily: '"Satisfy", "Brush Script MT", "Segoe Script", cursive',
+                    fontWeight: 400,
                     WebkitTextFillColor: "#D6FF38",
                     WebkitTextStroke: "0.55px #111111",
                     clipPath: "inset(49% 0 0 0)"

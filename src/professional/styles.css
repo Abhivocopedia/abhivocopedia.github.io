@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Dancing+Script:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Satisfy&family=Dancing+Script:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 
 :root {
   font-family: "Manrope", sans-serif;
@@ -3256,9 +3256,9 @@ html body *::-moz-selection {
   pointer-events: none;
   text-align: center;
   white-space: nowrap;
-  font-family: "Kalam", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive !important;
-  font-size: clamp(27px, 3vw, 38px) !important;
-  font-weight: 700 !important;
+  font-family: "Satisfy", "Brush Script MT", "Segoe Script", cursive !important;
+  font-size: clamp(30px, 3.25vw, 41px) !important;
+  font-weight: 400 !important;
   line-height: 1.08 !important;
   letter-spacing: -.025em;
 }
@@ -3524,7 +3524,7 @@ html body *::-moz-selection {
     bottom: calc(-0.575em);
     width: 124%;
     height: 1.2em;
-    font-size: clamp(24px, 6.2vw, 31px) !important;
+    font-size: clamp(27px, 6.7vw, 34px) !important;
   }
   .contact-layout {
     grid-template-columns: minmax(0,1fr);
