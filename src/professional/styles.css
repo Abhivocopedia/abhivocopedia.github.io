@@ -1890,3 +1890,180 @@ img { display: block; max-width: 100%; }
   .hero-run-popup,
   .hero-copy-launched .hero-normal-content { animation: none; }
 }
+
+
+/* Render the boot sequence directly on the hero's paper canvas — no terminal card. */
+.hero-copy-booting {
+  display: block;
+  align-self: center;
+}
+.hero-boot {
+  width: 100%;
+  max-width: 710px;
+  min-height: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+}
+.hero-boot-toolbar {
+  height: 34px;
+  display: flex;
+  grid-template-columns: none;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 11px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid rgba(20,20,20,.12);
+  color: #888;
+  font: 9px var(--mono);
+}
+.hero-boot-lights { display: flex; align-items: center; gap: 5px; }
+.hero-boot-lights i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c9c9c2;
+}
+.hero-boot-lights i:first-child { background: #a4c900; }
+.hero-boot-lights i:nth-child(2) { background: #c9d88a; }
+.hero-boot-file { color: #555; }
+.hero-boot-runtime {
+  margin-left: auto;
+  color: #999;
+  font-size: 7px;
+  letter-spacing: .09em;
+}
+.hero-boot-content {
+  min-height: 0;
+  padding: 25px 0 22px;
+}
+.hero-boot-command {
+  margin: 0 0 18px;
+  color: #656b56;
+  font: 10px var(--mono);
+  letter-spacing: .015em;
+}
+.hero-boot-command span { margin-right: 8px; color: #8ba800; }
+.hero-boot-code {
+  min-height: 0;
+  margin: 0;
+  color: #252820;
+  font: 12px/1.9 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.hero-boot-code code { font: inherit; }
+.hero-boot-caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background: #a9cb12;
+  animation: hero-caret-blink .85s steps(2, start) infinite;
+}
+.hero-boot-footer {
+  position: relative;
+  min-height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 0 0;
+  border-top: 1px solid rgba(20,20,20,.12);
+}
+.hero-boot-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #858585;
+  font: 8px var(--mono);
+  letter-spacing: .08em;
+}
+.hero-boot-progress i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b4b9a3;
+  box-shadow: 0 0 0 4px rgba(164,201,0,.1);
+}
+.hero-boot-progress i.is-ready {
+  background: #91b400;
+  box-shadow: 0 0 0 4px rgba(164,201,0,.12);
+}
+.hero-run-popup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 7px 6px 10px;
+  border: 1px solid rgba(126,153,0,.24);
+  border-radius: 7px;
+  color: #30351f;
+  background: #f7fbe9;
+  box-shadow: 0 5px 16px rgba(40,50,10,.08);
+  animation: hero-run-appear .35s cubic-bezier(.2,.8,.2,1) both;
+}
+.hero-run-pulse {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #8ba800;
+  box-shadow: 0 0 0 4px rgba(139,168,0,.12);
+}
+.hero-run-label { color: #72785e; font: 8px var(--mono); white-space: nowrap; }
+.hero-run-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 5px;
+  color: #10130a;
+  background: var(--lime);
+  font: 600 9px var(--mono);
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease;
+}
+.hero-run-button:hover { transform: translateY(-1px); background: #c8f000; }
+
+@media (max-width: 900px) {
+  .hero-boot { max-width: 100%; }
+  .hero-boot-content { padding: 21px 0 18px; }
+  .hero-boot-code { font-size: 11px; }
+}
+@media (max-width: 700px) {
+  .hero-copy-booting { display: block; width: 100%; }
+  .hero-boot { width: 100%; max-width: none; }
+  .hero-boot-toolbar { height: 32px; padding-bottom: 10px; }
+  .hero-boot-content { padding: 19px 0 17px; }
+  .hero-boot-command { margin-bottom: 13px; font-size: 9px; }
+  .hero-boot-code {
+    min-height: 0;
+    font-size: clamp(9px, 2.55vw, 11px);
+    line-height: 1.85;
+  }
+  .hero-boot-footer {
+    min-height: 0;
+    justify-content: space-between;
+    padding-top: 12px;
+  }
+  .hero-boot-progress { font-size: 7px; }
+  .hero-run-popup { gap: 7px; padding: 5px 6px 5px 8px; }
+  .hero-run-label { font-size: 7px; }
+  .hero-run-button { min-height: 29px; padding-inline: 10px; }
+}
+@media (max-width: 390px) {
+  .hero-boot-runtime { display: none; }
+  .hero-boot-code { font-size: 9px; }
+  .hero-run-popup { gap: 6px; }
+  .hero-run-label { font-size: 6px; }
+}
