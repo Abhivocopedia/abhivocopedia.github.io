@@ -364,7 +364,7 @@ export default function App() {
             ))}
           </div>
           <p className="project-footnote">
-            FOUR BUILDS · FOUR LIVE DEPLOYMENTS · SCROLL HORIZONTALLY TO EXPLORE →
+            FIVE BUILDS · FIVE LIVE DEPLOYMENTS · SCROLL HORIZONTALLY TO EXPLORE →
           </p>
         <section className="unscripted-bridge" aria-labelledby="unscripted-title">
           <div className="unscripted-bridge-inner">
