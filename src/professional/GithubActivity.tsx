@@ -142,33 +142,17 @@ export function GithubActivity() {
     }
 
     void loadContributions();
-    return () => controller.abort();
-  }, []);
-
-  const weeks = useMemo(() => buildWeeks(activity.days), [activity.days]);
-  const stats = useMemo(() => getActivityStats(activity.days), [activity.days]);
-  const monthLabels = useMemo(
-    () =>
-      weeks.map((week) => {
-        const monthStart = week.find((day) => day?.date.endsWith("-01"));
-        return monthStart
-          ? parseLocalDate(monthStart.date).toLocaleDateString("en-US", { month: "short" })
-          : "";
-      }),
-    [weeks]
-  );
-
-  return (
-    <section className="github-activity-section" id="github-activity" aria-labelledby="github-activity-title">
+    return (
+    <section
+      className="github-activity-section"
+      id="github-activity"
+      aria-labelledby="github-activity-title"
+    >
       <div className="github-activity-inner">
-        <div className="github-activity-heading">
+        <header className="github-activity-heading">
           <div>
-            <p className="eyebrow">OPEN-SOURCE ACTIVITY · LIVE FROM GITHUB</p>
-            <h2 id="github-activity-title">The work leaves a trail<span>.</span></h2>
-            <p>
-              A rolling-year view of the contributions shown on my GitHub profile.
-              The latest available data is fetched when this page loads.
-            </p>
+            <p className="eyebrow">GITHUB ACTIVITY</p>
+            <h2 id="github-activity-title">Contribution history<span>.</span></h2>
           </div>
           <a
             className="github-profile-link"
@@ -176,32 +160,26 @@ export function GithubActivity() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            VIEW GITHUB PROFILE <span aria-hidden="true">↗</span>
+            VIEW PROFILE <span aria-hidden="true">↗</span>
           </a>
-        </div>
+        </header>
 
         <div className="github-activity-panel" aria-busy={activity.loading}>
-          <div className="github-activity-topline">
+          <div className="github-activity-topline" aria-live="polite">
             <strong>
               {activity.loading
-                ? "Loading contribution activity…"
+                ? "Loading activity…"
                 : activity.error
-                  ? "Contribution activity is unavailable"
-                  : `${stats.total.toLocaleString()} contributions in the last year`}
+                  ? "Activity unavailable"
+                  : `${stats.total.toLocaleString()} contributions`}
             </strong>
-            <span>ROLLING 12 MONTHS · DAILY ACTIVITY</span>
           </div>
-
-          {activity.loading && (
-            <p className="github-activity-state">Fetching the latest public contribution calendar…</p>
-          )}
 
           {activity.error && (
             <p className="github-activity-state">
-              The contribution source did not respond. The live profile is still available at{" "}
               <a href="https://github.com/Abhivocopedia" target="_blank" rel="noopener noreferrer">
-                github.com/Abhivocopedia
-              </a>.
+                View GitHub profile ↗
+              </a>
             </p>
           )}
 
@@ -256,33 +234,20 @@ export function GithubActivity() {
 
               <div className="github-activity-stats">
                 <div className="github-stat">
-                  <span>CONTRIBUTIONS</span>
-                  <strong>{stats.total.toLocaleString()}</strong>
-                  <small>Rolling 12 months</small>
-                </div>
-                <div className="github-stat">
                   <span>ACTIVE DAYS</span>
                   <strong>{stats.activeDays.toLocaleString()}</strong>
-                  <small>Days with activity</small>
                 </div>
                 <div className="github-stat">
                   <span>CURRENT STREAK</span>
                   <strong>{stats.currentStreak.toLocaleString()}</strong>
-                  <small>Consecutive days</small>
                 </div>
                 <div className="github-stat">
                   <span>LONGEST STREAK</span>
                   <strong>{stats.longestStreak.toLocaleString()}</strong>
-                  <small>Consecutive days</small>
                 </div>
               </div>
             </>
           )}
-
-          <p className="github-activity-note">
-            GitHub contributions include commits, pull requests, issues and code reviews.
-            Totals reflect the contribution calendar visible on the linked profile. The public data feed may be cached for up to an hour.
-          </p>
         </div>
       </div>
     </section>
