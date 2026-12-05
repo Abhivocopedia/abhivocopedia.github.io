@@ -368,6 +368,20 @@ export default function App() {
                   <span className="contact-action">{contact.action} ↗</span>
                 </a>
               ))}
+              <button
+                className="developer-contact-trigger"
+                type="button"
+                data-developer-contact
+                aria-label="Open Developer Contact Card with rating and support options"
+              >
+                <span className="developer-contact-monogram" aria-hidden="true">A.</span>
+                <span className="developer-contact-copy">
+                  <small>CONTACT · ANONYMOUS RATING · SUPPORT</small>
+                  <strong>Open my Developer Contact Card</strong>
+                  <span>Connect, leave a star rating or support the work.</span>
+                </span>
+                <span className="developer-contact-arrow" aria-hidden="true">↗</span>
+              </button>
             </div>
           </div>
         </section>
