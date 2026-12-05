@@ -1,10 +1,25 @@
-import { useEffect, useRef, useState } from "react";
-import { contacts, profile } from "./data";
+import { useEffect } from "react";
+import { profile } from "./data";
+
+declare global {
+  interface Window {
+    DeveloperConnect?: {
+      open: (options?: { source?: string }) => void;
+      close: () => void;
+    };
+  }
+}
 
 export function MaintenancePage() {
-  const [contactOpen, setContactOpen] = useState(false);
-  const contactTriggerRef = useRef<HTMLButtonElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  function openDeveloperConnect() {
+    // The portfolio embeds the real Developer Connect card in its contact section.
+    // Maintenance mode uses the same Vercel component in its modal (non-inline) mode.
+    const embedScript = document.querySelector<HTMLScriptElement>(
+      'script[src*="/developer-connect.js"]'
+    );
+    embedScript?.removeAttribute("data-inline-selector");
+    window.DeveloperConnect?.open({ source: "abhivocopedia" });
+  }
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -25,25 +40,6 @@ export function MaintenancePage() {
       }
     };
   }, []);
-
-  useEffect(() => {
-    if (!contactOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    const previousFocus = document.activeElement as HTMLElement | null;
-    document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setContactOpen(false);
-    };
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-      previousFocus?.focus();
-    };
-  }, [contactOpen]);
 
   return (
     <main className="maintenance-page">
@@ -69,10 +65,9 @@ export function MaintenancePage() {
           </p>
           <div className="maintenance-actions">
             <button
-              ref={contactTriggerRef}
               className="maintenance-contact-button"
               type="button"
-              onClick={() => setContactOpen(true)}
+              onClick={openDeveloperConnect}
             >
               CONTACT ABHI <span aria-hidden="true">↗</span>
             </button>
@@ -87,61 +82,6 @@ export function MaintenancePage() {
         </footer>
       </div>
 
-      {contactOpen && (
-        <div
-          className="maintenance-modal-backdrop"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setContactOpen(false);
-          }}
-        >
-          <section
-            className="maintenance-contact-card"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="maintenance-contact-title"
-          >
-            <div className="maintenance-card-topline">
-              <span>DEVELOPER CONNECT · CONTACT CARD</span>
-              <button
-                ref={closeButtonRef}
-                type="button"
-                className="maintenance-card-close"
-                aria-label="Close contact card"
-                onClick={() => setContactOpen(false)}
-              >
-                ×
-              </button>
-            </div>
-            <div className="maintenance-card-profile">
-              <div className="maintenance-card-monogram" aria-hidden="true">AB<span>.</span></div>
-              <div>
-                <p className="eyebrow">THE PERSON BEHIND THE CODE</p>
-                <h2 id="maintenance-contact-title">{profile.name}</h2>
-                <p>{profile.role} · Full-stack Developer</p>
-              </div>
-            </div>
-            <div className="maintenance-card-links">
-              {contacts.map((contact, index) => (
-                <a
-                  key={contact.brand}
-                  href={contact.href}
-                  target={contact.href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={contact.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                  aria-label={contact.action + " " + contact.label}
-                >
-                  <span className="maintenance-card-link-index">0{index + 1}</span>
-                  <span className="maintenance-card-link-copy">
-                    <strong>{contact.label}</strong>
-                    <small>{contact.value}</small>
-                  </span>
-                  <span className="maintenance-card-link-action">{contact.action} ↗</span>
-                </a>
-              ))}
-            </div>
-            <p className="maintenance-card-footnote">A DIRECT LINE TO ABHI · THANKS FOR REACHING OUT</p>
-          </section>
-        </div>
-      )}
     </main>
   );
 }
