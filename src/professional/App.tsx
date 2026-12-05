@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { GithubActivity } from "./GithubActivity";
 import { CertificationsSection } from "./Certifications";
 import { ContactMessageForm } from "./ContactMessageForm";
-import { getPublicAvailability, type PortfolioAvailability } from "./supabase";
+import { MaintenancePage } from "./MaintenancePage";
+import { getPublicAvailability, getPublicMaintenanceMode, supabaseConfigured, type PortfolioAvailability } from "./supabase";
 import {
   education,
   learningFocus,
@@ -46,6 +47,9 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hasPublishedCertificates, setHasPublishedCertificates] = useState(false);
   const [availability, setAvailability] = useState<PortfolioAvailability | null>(null);
+  const [maintenanceStatus, setMaintenanceStatus] = useState<"checking" | "active" | "inactive">(
+    supabaseConfigured ? "checking" : "inactive"
+  );
   const [heroLaunched, setHeroLaunched] = useState(false);
   const [bootChars, setBootChars] = useState(0);
   const [dobVisible, setDobVisible] = useState(false);
@@ -93,6 +97,36 @@ export default function App() {
       });
     return () => {
       active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!supabaseConfigured) {
+      setMaintenanceStatus("inactive");
+      return;
+    }
+
+    let active = true;
+    const refreshMaintenanceStatus = async () => {
+      try {
+        const enabled = await getPublicMaintenanceMode();
+        if (active) setMaintenanceStatus(enabled ? "active" : "inactive");
+      } catch {
+        // A missing/unavailable settings row must never accidentally take the public site offline.
+        if (active) {
+          setMaintenanceStatus((current) => current === "checking" ? "inactive" : current);
+        }
+      }
+    };
+
+    void refreshMaintenanceStatus();
+    const interval = window.setInterval(() => void refreshMaintenanceStatus(), 15000);
+    window.addEventListener("focus", refreshMaintenanceStatus);
+
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+      window.removeEventListener("focus", refreshMaintenanceStatus);
     };
   }, []);
 
@@ -162,6 +196,19 @@ export default function App() {
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
+
+  if (maintenanceStatus === "checking") {
+    return (
+      <main className="maintenance-checking" aria-live="polite">
+        <span>ABHIVOCOPEDIA<span>.</span></span>
+        <p>CHECKING SYSTEM STATUS…</p>
+      </main>
+    );
+  }
+
+  if (maintenanceStatus === "active") {
+    return <MaintenancePage />;
+  }
 
   return (
     <div className="portfolio-shell">

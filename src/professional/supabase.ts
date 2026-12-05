@@ -373,6 +373,49 @@ export type NewPortfolioMessage = {
   message: string;
 };
 
+export type PortfolioMaintenanceSettings = {
+  id: number;
+  maintenance_mode: boolean;
+  updated_at: string;
+};
+
+export async function getPublicMaintenanceMode(): Promise<boolean> {
+  const rows = await publicRequest<PortfolioMaintenanceSettings[]>(
+    "/rest/v1/portfolio_settings?select=id,maintenance_mode&id=eq.1&limit=1"
+  );
+  return Boolean(rows[0]?.maintenance_mode);
+}
+
+export async function getAdminMaintenanceMode(): Promise<boolean> {
+  const rows = await adminRequest<PortfolioMaintenanceSettings[]>(
+    "/rest/v1/portfolio_settings?select=id,maintenance_mode,updated_at&id=eq.1&limit=1"
+  );
+  if (!rows[0]) {
+    throw new Error("Maintenance settings are missing. Run supabase/migrations/202612060003_portfolio_maintenance_mode.sql in Supabase.");
+  }
+  return Boolean(rows[0].maintenance_mode);
+}
+
+export async function updateAdminMaintenanceMode(
+  maintenance_mode: boolean
+): Promise<boolean> {
+  const rows = await adminRequest<PortfolioMaintenanceSettings[]>(
+    "/rest/v1/portfolio_settings?id=eq.1",
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Prefer: "return=representation"
+      },
+      body: JSON.stringify({ maintenance_mode })
+    }
+  );
+  if (!rows[0]) {
+    throw new Error("Could not update maintenance mode. Check that the maintenance migration has been applied.");
+  }
+  return Boolean(rows[0].maintenance_mode);
+}
+
 export async function getPublicAvailability(): Promise<PortfolioAvailability | null> {
   const rows = await publicRequest<PortfolioAvailability[]>(
     "/rest/v1/portfolio_settings?select=id,availability_status,updated_at&id=eq.1&limit=1"

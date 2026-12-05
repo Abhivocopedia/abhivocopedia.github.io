@@ -5,6 +5,7 @@ import {
   createCertificateSignedUrl,
   deleteCertificateFile,
   getCurrentAdminSession,
+  getAdminMaintenanceMode,
   isPortfolioAdmin,
   listAdminCertificates,
   listPublishedCertificates,
@@ -13,6 +14,7 @@ import {
   signOut,
   supabaseConfigured,
   updateCertificate,
+  updateAdminMaintenanceMode,
   uploadCertificateFile,
   type AdminSession,
   type Certificate,
@@ -207,6 +209,11 @@ export function CertificationManager() {
   const [formOpen, setFormOpen] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [form, setForm] = useState(EMPTY_FORM);
+  const [maintenanceMode, setMaintenanceMode] = useState(false);
+  const [maintenanceLoading, setMaintenanceLoading] = useState(true);
+  const [maintenanceSaving, setMaintenanceSaving] = useState(false);
+  const [maintenanceError, setMaintenanceError] = useState("");
+
 
   async function refreshCertificates() {
     setLoading(true);
@@ -216,6 +223,48 @@ export function CertificationManager() {
       setError(caught instanceof Error ? caught.message : "Could not load certificates.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function refreshMaintenanceMode() {
+    setMaintenanceLoading(true);
+    setMaintenanceError("");
+    try {
+      setMaintenanceMode(await getAdminMaintenanceMode());
+    } catch (caught) {
+      setMaintenanceError(
+        caught instanceof Error
+          ? caught.message
+          : "Could not load website maintenance settings."
+      );
+    } finally {
+      setMaintenanceLoading(false);
+    }
+  }
+
+  async function toggleMaintenanceMode() {
+    if (maintenanceLoading || maintenanceSaving) return;
+    const nextValue = !maintenanceMode;
+    setMaintenanceSaving(true);
+    setMaintenanceError("");
+    setError("");
+    setNotice("");
+    try {
+      const savedValue = await updateAdminMaintenanceMode(nextValue);
+      setMaintenanceMode(savedValue);
+      setNotice(
+        savedValue
+          ? "Maintenance mode is ON. Visitors will now see the maintenance page."
+          : "Maintenance mode is OFF. Your portfolio is live again."
+      );
+    } catch (caught) {
+      setMaintenanceError(
+        caught instanceof Error
+          ? caught.message
+          : "Could not update website maintenance mode."
+      );
+    } finally {
+      setMaintenanceSaving(false);
     }
   }
 
@@ -234,7 +283,7 @@ export function CertificationManager() {
         if (allowed) {
           setSession(current);
           setAuthorized(true);
-          await refreshCertificates();
+          await Promise.all([refreshCertificates(), refreshMaintenanceMode()]);
         } else {
           await signOut();
           setError("This account is not authorized to manage portfolio certificates.");
@@ -266,7 +315,7 @@ export function CertificationManager() {
       setSession(nextSession);
       setAuthorized(true);
       setPassword("");
-      await refreshCertificates();
+      await Promise.all([refreshCertificates(), refreshMaintenanceMode()]);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Sign-in failed.");
     } finally {
@@ -509,6 +558,54 @@ export function CertificationManager() {
             <button className="cert-logout-button" onClick={handleLogout}>SIGN OUT</button>
           </div>
         </header>
+
+        <section className="cert-maintenance-panel" aria-labelledby="cert-maintenance-title">
+          <div className="cert-maintenance-copy">
+            <p className="eyebrow">PUBLIC WEBSITE CONTROL</p>
+            <h2 id="cert-maintenance-title">Maintenance mode</h2>
+            <p>
+              Take the public portfolio offline while you work on it. Visitors will see
+              a branded maintenance page; your admin routes remain available so you can
+              bring the site back whenever you are ready.
+            </p>
+            <div className={"cert-maintenance-state" + (maintenanceMode ? " is-down" : " is-live")}>
+              <span aria-hidden="true" />
+              {maintenanceLoading
+                ? "CHECKING WEBSITE STATUS"
+                : maintenanceMode
+                  ? "MAINTENANCE MODE · ON"
+                  : "WEBSITE · LIVE"}
+            </div>
+            {maintenanceError && (
+              <p className="cert-maintenance-error" role="alert">
+                {maintenanceError} Make sure the latest maintenance migration has been run in Supabase.
+              </p>
+            )}
+          </div>
+          <div className="cert-maintenance-action">
+            <span className="cert-maintenance-action-label">
+              {maintenanceMode ? "Visitors see the maintenance page" : "Visitors see your portfolio"}
+            </span>
+            <button
+              className={"cert-maintenance-switch" + (maintenanceMode ? " is-on" : "")}
+              type="button"
+              role="switch"
+              aria-checked={maintenanceMode}
+              aria-label="Turn website maintenance mode on or off"
+              disabled={maintenanceLoading || maintenanceSaving || Boolean(maintenanceError)}
+              onClick={() => void toggleMaintenanceMode()}
+            >
+              <span />
+            </button>
+            <span className="cert-maintenance-switch-caption">
+              {maintenanceSaving
+                ? "UPDATING…"
+                : maintenanceMode
+                  ? "TURN WEBSITE BACK ON"
+                  : "TAKE WEBSITE DOWN"}
+            </span>
+          </div>
+        </section>
 
         <div className="cert-admin-toolbar">
           <div>
