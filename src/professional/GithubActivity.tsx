@@ -124,7 +124,7 @@ export function GithubActivity() {
 
         const today = dateKey(new Date());
         const days = payload.contributions
-          .filter((day) => /^\\d{4}-\\d{2}-\\d{2}$/.test(day.date) && day.date <= today)
+          .filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day.date) && day.date <= today)
           .map((day) => ({
             date: day.date,
             count: Math.max(0, Number(day.count) || 0),
@@ -192,11 +192,7 @@ export function GithubActivity() {
           </div>
 
           {activity.error && (
-            <p className="github-activity-state">
-              <a href="https://github.com/Abhivocopedia" target="_blank" rel="noopener noreferrer">
-                View GitHub profile ↗
-              </a>
-            </p>
+            <p className="github-activity-state">Live activity is temporarily unavailable.</p>
           )}
 
           {!activity.loading && !activity.error && (

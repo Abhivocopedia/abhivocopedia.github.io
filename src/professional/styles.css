@@ -2709,3 +2709,41 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .github-profile-link { transition: none !important; }
 }
+
+
+/* Smooth white-to-charcoal hand-off from the activity area into the footer. */
+.github-activity-section {
+  padding-bottom: 112px;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffffff 72%,
+    #f2f2ef 83%,
+    #d8d8d1 91%,
+    #8a8b82 97%,
+    #141414 100%
+  ) !important;
+}
+.github-activity-state {
+  color: #777;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.site-footer {
+  background:
+    radial-gradient(ellipse at 76% 0%, rgba(214,255,56,.07), transparent 42%),
+    linear-gradient(135deg, #171717 0%, #0d0f0b 100%) !important;
+}
+@media (max-width: 700px) {
+  .github-activity-section {
+    padding-bottom: 88px;
+    background: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #ffffff 72%,
+      #f0f0ec 84%,
+      #ccccc4 92%,
+      #141414 100%
+    ) !important;
+  }
+}
