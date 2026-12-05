@@ -3,13 +3,6 @@ name: Deploy Professional Portfolio to GitHub Pages
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows:
-      - Professional portfolio build
-    types:
-      - completed
-    branches:
-      - professional-master
 
 permissions:
   contents: read
@@ -22,7 +15,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
 
     environment:
@@ -33,7 +25,7 @@ jobs:
       - name: Checkout professional portfolio source
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || 'professional-master' }}
+          ref: professional-master
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
