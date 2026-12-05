@@ -275,8 +275,56 @@ html, body, .portfolio-shell, .portfolio-shell * {
 .hero-facts div { display: grid; gap: 5px; }
 .hero-facts span { color: #999; font-size: 9px; }
 .hero-facts strong { font: 600 10px var(--mono); letter-spacing: .03em; }
-.hero-portrait { position: relative; justify-self: end; width: 100%; max-width: 330px; margin: 0; }
-.portrait-frame { position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 5; background: #e5e5e2; border: 1px solid #dfdfdf; }
+.hero-portrait {
+  position: relative;
+  isolation: isolate;
+  justify-self: end;
+  width: 100%;
+  max-width: 330px;
+  margin: 0;
+}
+@property --portrait-runner-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.hero-portrait::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: 0;
+  padding: 1px;
+  pointer-events: none;
+  opacity: .9;
+  background: conic-gradient(
+    from var(--portrait-runner-angle),
+    transparent 0deg 320deg,
+    rgba(166, 205, 18, .45) 337deg,
+    #d6ff38 348deg,
+    #f4ffad 353deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: portrait-runner-orbit 6.5s linear infinite;
+}
+@keyframes portrait-runner-orbit {
+  to { --portrait-runner-angle: 360deg; }
+}
+.portrait-frame {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #e5e5e2;
+  border: 1px solid #dfdfdf;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait::before { animation: none; }
+}
 .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 34%; filter: none; transition: transform .7s; }
 .portrait-frame:hover img { filter: none; transform: scale(1.025); }
 .hero-portrait figcaption { display: flex; justify-content: space-between; gap: 10px; padding-top: 12px; color: #777; font: 9px var(--mono); letter-spacing: .08em; }
