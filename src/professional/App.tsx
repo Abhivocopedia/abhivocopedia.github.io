@@ -580,6 +580,36 @@ export default function App() {
         <div className="footer-bottom">
           <span>© {year} ABHINANDANA BHATTA</span>
           <span>DESIGNED & BUILT WITH INTENT</span>
+          <nav className="footer-socials" aria-label="Social profiles">
+            <a
+              href="https://github.com/Abhivocopedia"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub — Abhivocopedia"
+              title="GitHub"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path
+                  fill="#181717"
+                  d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.74 2.03 3.28 1.42.1-.73.39-1.23.7-1.51-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://x.com/Abhinandan43024"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X — Abhinandan43024"
+              title="X"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path
+                  fill="#181717"
+                  d="M18.901 1.153h3.68l-8.04 9.189L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zm-1.293 19.49h2.039L6.486 3.24H4.298z"
+                />
+              </svg>
+            </a>
+          </nav>
         </div>
       </footer>
     </div>
