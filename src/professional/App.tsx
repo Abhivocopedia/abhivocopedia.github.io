@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { BrandIcon } from "./BrandIcon";
 import { GithubActivity } from "./GithubActivity";
 import {
-  contacts,
   education,
   learningFocus,
   profile,
@@ -398,19 +396,6 @@ export default function App() {
         <div className="footer-bottom">
           <span>© {year} ABHINANDANA BHATTA</span>
           <span>DESIGNED & BUILT WITH INTENT</span>
-          <div className="footer-socials">
-            {contacts.map((contact) => (
-              <a
-                href={contact.href}
-                key={contact.label}
-                aria-label={contact.label}
-                target={contact.href.startsWith("mailto:") ? undefined : "_blank"}
-                rel={contact.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-              >
-                <BrandIcon brand={contact.brand} size={18} />
-              </a>
-            ))}
-          </div>
         </div>
       </footer>
     </div>
