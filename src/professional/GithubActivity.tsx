@@ -62,38 +62,8 @@ function buildWeeks(days: ContributionDay[]) {
   return weeks;
 }
 
-function getActivityStats(days: ContributionDay[]) {
-  const total = days.reduce((sum, day) => sum + day.count, 0);
-  const activeDays = days.filter((day) => day.count > 0).length;
-
-  let longestStreak = 0;
-  let streak = 0;
-
-  for (const day of days) {
-    if (day.count > 0) {
-      streak += 1;
-      longestStreak = Math.max(longestStreak, streak);
-    } else {
-      streak = 0;
-    }
-  }
-
-  const today = dateKey(new Date());
-  let index = days.length - 1;
-
-  while (index >= 0 && days[index].date > today) index -= 1;
-
-  if (index >= 0 && days[index].date === today && days[index].count === 0) {
-    index -= 1;
-  }
-
-  let currentStreak = 0;
-  while (index >= 0 && days[index].count > 0) {
-    currentStreak += 1;
-    index -= 1;
-  }
-
-  return { total, activeDays, currentStreak, longestStreak };
+function getContributionTotal(days: ContributionDay[]) {
+  return days.reduce((sum, day) => sum + day.count, 0);
 }
 
 export function GithubActivity() {
@@ -146,7 +116,7 @@ export function GithubActivity() {
   }, []);
 
   const weeks = useMemo(() => buildWeeks(activity.days), [activity.days]);
-  const stats = useMemo(() => getActivityStats(activity.days), [activity.days]);
+  const totalContributions = useMemo(() => getContributionTotal(activity.days), [activity.days]);
   const monthLabels = useMemo(
     () =>
       weeks.map((week) => {
@@ -187,7 +157,7 @@ export function GithubActivity() {
                 ? "Loading activity…"
                 : activity.error
                   ? "Activity unavailable"
-                  : `${stats.total.toLocaleString()} contributions`}
+                  : `${totalContributions.toLocaleString()} contributions`}
             </strong>
           </div>
 
@@ -244,11 +214,7 @@ export function GithubActivity() {
                 <span>More</span>
               </div>
 
-              <div className="github-activity-stats">
-                <div className="github-stat">
-                  <span>ACTIVE DAYS</span>
-                  <strong>{stats.activeDays.toLocaleString()}</strong>
-                </div>
+
                 <div className="github-stat">
                   <span>CURRENT STREAK</span>
                   <strong>{stats.currentStreak.toLocaleString()}</strong>

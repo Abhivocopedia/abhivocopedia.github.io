@@ -1152,23 +1152,6 @@ html, body, .portfolio-shell, .portfolio-shell * {
   font: 8px var(--mono);
 }
 .github-calendar-legend .github-day { width: 10px; height: 10px; }
-.github-activity-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0,1fr));
-  gap: 10px;
-  margin-top: 22px;
-}
-.github-stat {
-  display: grid;
-  gap: 6px;
-  padding: 13px 14px;
-  border: 1px solid rgba(255,255,255,.095);
-  border-radius: 8px;
-  background: rgba(0,0,0,.16);
-}
-.github-stat span { color: #99a18e; font: 7px var(--mono); letter-spacing: .09em; }
-.github-stat strong { color: #f5f7ec; font-size: 22px; line-height: 1; letter-spacing: -.05em; }
-.github-stat small { color: #77816c; font-size: 8px; }
 .github-activity-note, .github-activity-state {
   margin: 14px 0 0;
   color: #818a75;
@@ -1181,7 +1164,6 @@ html, body, .portfolio-shell, .portfolio-shell * {
   .github-activity-section { padding: 65px 21px 70px; }
   .github-activity-heading { align-items: start; flex-direction: column; gap: 18px; }
   .github-activity-panel { padding: 17px 14px 15px; }
-  .github-activity-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .github-activity-heading h2 { font-size: 40px; }
   .github-calendar-layout { grid-template-columns: 25px minmax(0,1fr); gap: 6px; }
   .github-months { grid-auto-columns: 11px; gap: 3px; }
