@@ -69,3 +69,8 @@ There is intentionally no admin link in the navigation, public portfolio, or foo
 ## Same-project isolation
 
 Methefit tables keep their existing methefit_* names. This feature uses portfolio_* names and its own Storage bucket. Developer Connect's developer_ratings and developer_donations tables are untouched. Its README recommends a dedicated Supabase project for the rating backend; this migration does not change that backend.
+
+
+## Rebuild after adding GitHub secrets
+
+After saving `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` under repository Settings > Secrets and variables > Actions, trigger the Professional portfolio build workflow from the Actions tab using the `professional-master` branch. A normal push to `professional-master` also runs this build and triggers the Pages deployment after a successful build.
