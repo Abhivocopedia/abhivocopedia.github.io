@@ -1,9 +1,9 @@
-name: Deploy Portfolio to GitHub Pages
+name: Deploy Professional Portfolio to GitHub Pages
 
 on:
   push:
     branches:
-      - main
+      - professional-master
   workflow_dispatch:
 
 permissions:
