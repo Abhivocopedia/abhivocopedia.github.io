@@ -1,4 +1,5 @@
 name: Deploy Professional Portfolio to GitHub Pages
+# Builds the professional-master branch; main only carries this Pages workflow.
 
 on:
   push:
