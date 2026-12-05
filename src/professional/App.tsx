@@ -341,7 +341,12 @@ export default function App() {
 
                 <div className="project-card-body">
                   <div className="project-card-top">
-                    <span className="project-category">{project.category}</span>
+                    <div className="project-card-top-meta">
+                      <span className="project-category">{project.category}</span>
+                      <span className={"project-type-tag project-type-" + project.projectType.toLowerCase()}>
+                        {project.projectType === "COLLABORATIVE" ? "COLLABORATIVE PROJECT" : "INDEPENDENT PROJECT"}
+                      </span>
+                    </div>
                     <span className="project-index">PROJECT {project.number}</span>
                   </div>
                   <h3>{project.title}<span>.</span></h3>
