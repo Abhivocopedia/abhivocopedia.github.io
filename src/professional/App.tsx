@@ -15,7 +15,7 @@ import "./styles.css";
 const menuItems = [
   { href: "#about", label: "About me", number: "01" },
   { href: "#engineering", label: "Engineering", number: "02" },
-  { href: "#work", label: "Selected work", number: "03" },
+  { href: "#work", label: "Curiosities", number: "03" },
   { href: "#capabilities", label: "Capabilities", number: "04" },
   { href: "#certifications", label: "Certifications", number: "05" },
   { href: "#education", label: "Education", number: "06" },
@@ -376,9 +376,9 @@ export default function App() {
         <section className="content-section work-section" id="work">
           <SectionHeading
             number="03"
-            label="SELECTED ENGINEERING WORK"
-            title="Things I've built."
-            description="A selection of software, security and connected-system projects. Each one represents a problem explored through implementation."
+            label="A FEW THINGS I TRIED"
+            title="Curiosity took the wheel."
+            description="Tried building something different. A few ideas made it into the real world. Take a look around."
           />
           <div className="project-grid">
             {projects.map((project) => (
