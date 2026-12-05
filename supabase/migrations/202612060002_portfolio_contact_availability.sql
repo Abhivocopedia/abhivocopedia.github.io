@@ -7,6 +7,9 @@ create table if not exists public.portfolio_admins (
   created_at timestamptz not null default now()
 );
 
+alter table public.portfolio_admins enable row level security;
+revoke all on public.portfolio_admins from anon, authenticated;
+
 create or replace function public.portfolio_is_admin()
 returns boolean
 language sql
