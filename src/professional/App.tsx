@@ -206,32 +206,13 @@ export default function App() {
                 key={project.title}
               >
                 <div className="project-preview">
-                  <div className="project-browser">
-                    <div className="project-browser-bar">
-                      <span className="project-browser-dots" aria-hidden="true">
-                        <i /><i /><i />
-                      </span>
-                      <span className="project-browser-address">
-                        <span aria-hidden="true">↗</span>
-                        {project.previewAddress}
-                      </span>
-                      <a
-                        className="project-preview-open"
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        OPEN <span aria-hidden="true">↗</span>
-                      </a>
-                    </div>
-                    <iframe
-                      src={project.liveUrl}
-                      title={project.title + " live website preview"}
-                      loading="lazy"
-                      allow="clipboard-read; clipboard-write; fullscreen"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                    />
-                  </div>
+                  <img
+                    className="project-cover-image"
+                    src={project.coverImage}
+                    alt={project.title + " project cover"}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
 
                 <div className="project-card-body">

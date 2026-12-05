@@ -26,6 +26,7 @@ export const projects = [
   {
     number: "01",
     title: "TrustRadar",
+    coverImage: "/images/projects/trustradar-cover.png",
     category: "SECURITY ANALYSIS",
     description:
       "A digital threat-awareness tool that helps inspect suspicious URLs, QR-code payloads and messages. It presents explainable risk indicators so users can understand why content may be unsafe.",
@@ -38,6 +39,7 @@ export const projects = [
   {
     number: "02",
     title: "VanishDrop",
+    coverImage: "/images/projects/vanishdrop-cover.png",
     category: "SECURE FILE SHARING",
     description:
       "A temporary file-sharing application designed around controlled access, expiry and download limits rather than permanent public links.",
@@ -50,6 +52,7 @@ export const projects = [
   {
     number: "03",
     title: "FEELSAFE",
+    coverImage: "/images/projects/feelsafe-cover.png",
     category: "ANONYMOUS FEEDBACK",
     description:
       "An anonymous feedback and polling platform with configurable sessions, custom question types and protected administration workflows.",
@@ -62,6 +65,7 @@ export const projects = [
   {
     number: "04",
     title: "Genesis Lab",
+    coverImage: "/images/projects/genesis-lab-cover.png",
     category: "PERSONAL ENGINEERING LAB",
     description:
       "A personal engineering laboratory for documenting experiments, systems, software, electronics and ideas built from scratch.",
