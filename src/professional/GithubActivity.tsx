@@ -208,9 +208,6 @@ export function GithubActivity() {
           {!activity.loading && !activity.error && (
             <>
               <div className="github-calendar-layout">
-                <div className="github-months" aria-hidden="true">
-                  {monthLabels.map((label, index) => <span key={index}>{label}</span>)}
-                </div>
                 <div className="github-weekdays" aria-hidden="true">
                   <span />
                   <span>Mon</span>
@@ -220,27 +217,32 @@ export function GithubActivity() {
                   <span>Fri</span>
                   <span />
                 </div>
-                <div
-                  className="github-calendar-grid"
-                  role="img"
-                  aria-label="GitHub contribution calendar for the last twelve months"
-                >
-                  {weeks.map((week, weekIndex) => (
-                    <div className="github-week" key={weekIndex}>
-                      {week.map((day, dayIndex) =>
-                        day ? (
-                          <span
-                            className="github-day"
-                            data-level={day.level}
-                            key={day.date}
-                            title={`${day.count} contributions on ${day.date}`}
-                          />
-                        ) : (
-                          <span className="github-day-empty" key={`empty-${weekIndex}-${dayIndex}`} />
-                        )
-                      )}
-                    </div>
-                  ))}
+                <div className="github-calendar-scroll">
+                  <div className="github-months" aria-hidden="true">
+                    {monthLabels.map((label, index) => <span key={index}>{label}</span>)}
+                  </div>
+                  <div
+                    className="github-calendar-grid"
+                    role="img"
+                    aria-label="GitHub contribution calendar for the last twelve months"
+                  >
+                    {weeks.map((week, weekIndex) => (
+                      <div className="github-week" key={weekIndex}>
+                        {week.map((day, dayIndex) =>
+                          day ? (
+                            <span
+                              className="github-day"
+                              data-level={day.level}
+                              key={day.date}
+                              title={`${day.count} contributions on ${day.date}`}
+                            />
+                          ) : (
+                            <span className="github-day-empty" key={`empty-${weekIndex}-${dayIndex}`} />
+                          )
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
