@@ -936,3 +936,88 @@ img { display: block; max-width: 100%; }
   .contact-card-mount { width: 100%; }
   .contact-card-mount developer-connect { max-width: 100%; }
 }
+
+
+/* Seamless chapter transitions: soften full-width section color changes. */
+.profile-section,
+.capabilities-section,
+.education-section {
+  border-top: 0;
+}
+
+.work-section {
+  background: linear-gradient(
+    180deg,
+    var(--paper) 0,
+    #d6ff38 96px
+  ) !important;
+}
+
+.capabilities-section {
+  background: linear-gradient(
+    180deg,
+    #d6ff38 0,
+    var(--paper) 96px
+  );
+}
+
+.recognition-section {
+  background: linear-gradient(
+    180deg,
+    var(--paper) 0,
+    #141414 84px
+  );
+}
+
+.recognition-label {
+  border-bottom-color: rgba(255,255,255,.22);
+  color: #c7c7c7;
+}
+
+.contact-section {
+  background: linear-gradient(
+    180deg,
+    #141414 0,
+    var(--paper) 96px
+  );
+}
+
+.github-activity-section {
+  border-top: 0;
+  background:
+    linear-gradient(180deg, var(--paper) 0, #0c0e0a 76px),
+    radial-gradient(circle at 92% 12%, rgba(214,255,56,.09), transparent 28%),
+    linear-gradient(145deg, #15180f, #0c0e0a 72%);
+}
+
+.site-footer {
+  background: linear-gradient(
+    180deg,
+    #0c0e0a 0,
+    #141414 110px
+  );
+}
+
+@media (max-width: 700px) {
+  .work-section {
+    background: linear-gradient(180deg, var(--paper) 0, #d6ff38 76px) !important;
+  }
+  .capabilities-section {
+    background: linear-gradient(180deg, #d6ff38 0, var(--paper) 76px);
+  }
+  .recognition-section {
+    background: linear-gradient(180deg, var(--paper) 0, #141414 64px);
+  }
+  .contact-section {
+    background: linear-gradient(180deg, #141414 0, var(--paper) 76px);
+  }
+  .github-activity-section {
+    background:
+      linear-gradient(180deg, var(--paper) 0, #0c0e0a 64px),
+      radial-gradient(circle at 92% 12%, rgba(214,255,56,.09), transparent 28%),
+      linear-gradient(145deg, #15180f, #0c0e0a 72%);
+  }
+  .site-footer {
+    background: linear-gradient(180deg, #0c0e0a 0, #141414 82px);
+  }
+}
