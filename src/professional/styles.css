@@ -2797,3 +2797,21 @@ html, body, .portfolio-shell, .portfolio-shell * {
     font-size: clamp(56px, 14.5vw, 66px) !important;
   }
 }
+
+/* Force the requested electric-lime selection across every selectable element. */
+html body ::selection,
+html body *::selection {
+  background: #D6FF38 !important;
+  background-color: #D6FF38 !important;
+  color: #171717 !important;
+  -webkit-text-fill-color: #171717 !important;
+  text-shadow: none !important;
+}
+
+html body ::-moz-selection,
+html body *::-moz-selection {
+  background: #D6FF38 !important;
+  background-color: #D6FF38 !important;
+  color: #171717 !important;
+  text-shadow: none !important;
+}
