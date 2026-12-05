@@ -74,6 +74,19 @@ export const projects = [
     stack: ["React", "TypeScript", "Vite", "Node.js", "Express", "Tailwind CSS"],
     liveUrl: "https://genesis-lab-nu.vercel.app/",
     previewAddress: "genesis-lab-nu.vercel.app"
+  },
+  {
+    number: "05",
+    title: "NrityaVidyanilaya",
+    coverImage: "/images/projects/nrityavidyanilaya-cover.webp",
+    category: "ACADEMY MANAGEMENT",
+    description:
+      "A digital academy portal for a classical dance and cultural institution, connecting students, teachers and administrators across everyday learning and operations.",
+    details:
+      "Role-based workspaces · batch and student management · daily attendance · timetables · UPI and admin-confirmed cash payments · assessments, polls and notifications",
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    liveUrl: "https://nrityadvg.vercel.app",
+    previewAddress: "nrityadvg.vercel.app"
   }
 ] as const;
 
