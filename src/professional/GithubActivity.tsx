@@ -167,7 +167,7 @@ export function GithubActivity() {
             <h2 id="github-activity-title">The work leaves a trail<span>.</span></h2>
             <p>
               A rolling-year view of the contributions shown on my GitHub profile.
-              The calendar refreshes when this page loads.
+              The latest available data is fetched when this page loads.
             </p>
           </div>
           <a
@@ -279,7 +279,7 @@ export function GithubActivity() {
 
           <p className="github-activity-note">
             GitHub contributions include commits, pull requests, issues and code reviews.
-            Totals reflect the contribution calendar visible on the linked profile.
+            Totals reflect the contribution calendar visible on the linked profile. The public data feed may be cached for up to an hour.
           </p>
         </div>
       </div>
