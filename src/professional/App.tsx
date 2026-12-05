@@ -185,7 +185,7 @@ export default function App() {
                   <code>std::string cybersecurity = "bloodstream";</code>
                 </p>
 
-                <h1 id="hero-title">
+                <h1 id="hero-title" className="hero-title-script">
                   Abhinandana
                   <span className="hero-surname">Bhatta<span className="name-period">.</span></span>
                 </h1>

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 
 :root {
   font-family: "Manrope", sans-serif;
@@ -2745,5 +2745,41 @@ img { display: block; max-width: 100%; }
       #ccccc4 92%,
       #141414 100%
     ) !important;
+  }
+}
+
+
+/* Script signature treatment for the hero name. */
+.hero-title-script {
+  font-family: "Dancing Script", cursive !important;
+  font-size: clamp(76px, 8.7vw, 112px) !important;
+  font-weight: 600 !important;
+  line-height: .98 !important;
+  letter-spacing: -.035em !important;
+  margin-top: 26px !important;
+  margin-bottom: 20px !important;
+  color: #141414;
+}
+.hero-title-script .hero-surname {
+  display: block;
+  font-family: inherit;
+  font-weight: 600;
+}
+.hero-title-script .name-period {
+  color: #a5c900;
+  font-family: inherit;
+}
+@media (max-width: 700px) {
+  .hero-title-script {
+    font-size: clamp(62px, 13.5vw, 82px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.03em !important;
+    margin-top: 24px !important;
+    margin-bottom: 18px !important;
+  }
+}
+@media (max-width: 390px) {
+  .hero-title-script {
+    font-size: clamp(56px, 14.5vw, 66px) !important;
   }
 }
