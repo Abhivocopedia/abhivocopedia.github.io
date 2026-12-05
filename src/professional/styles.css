@@ -32,7 +32,11 @@ html, body, .portfolio-shell, .portfolio-shell * {
   -webkit-user-select: text;
   user-select: text;
 }
-::selection,
+::selection {
+  color: #111;
+  background: var(--lime);
+}
+
 ::-moz-selection {
   color: #111;
   background: var(--lime);
