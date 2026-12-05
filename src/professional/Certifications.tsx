@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   clearAdminSession,
   createCertificate,
@@ -62,54 +62,97 @@ export function CertificationsSection({
   const [fileUrls, setFileUrls] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const signedUrlCache = useRef<Record<string, {
+    filePath: string;
+    url: string;
+    createdAt: number;
+  }>>({});
 
   useEffect(() => {
     let active = true;
-    onAvailabilityChange(false);
+    let refreshInFlight = false;
+    let hasLoaded = false;
+    const signedUrlRefreshAfterMs = 50 * 60 * 1000;
 
-    async function load() {
-      if (!supabaseConfigured) {
-        setLoading(false);
-        return;
-      }
+    const refreshCertificates = async () => {
+      if (!active || refreshInFlight || document.visibilityState === "hidden") return;
+      refreshInFlight = true;
+      const initialLoad = !hasLoaded;
+      if (initialLoad) setLoading(true);
+
       try {
+        if (!supabaseConfigured) {
+          if (active) onAvailabilityChange(false);
+          return;
+        }
+
         const rows = await listPublishedCertificates();
+        const now = Date.now();
         const entries = await Promise.all(
           rows.map(async (row) => {
+            const cached = signedUrlCache.current[row.id];
+            if (
+              cached &&
+              cached.filePath === row.file_path &&
+              cached.url &&
+              now - cached.createdAt < signedUrlRefreshAfterMs
+            ) {
+              return [row.id, cached] as const;
+            }
+
             try {
-              return [row.id, await createCertificateSignedUrl(row.file_path)] as const;
+              const url = await createCertificateSignedUrl(row.file_path);
+              return [row.id, { filePath: row.file_path, url, createdAt: Date.now() }] as const;
             } catch {
-              return [row.id, ""] as const;
+              return [row.id, { filePath: row.file_path, url: "", createdAt: now }] as const;
             }
           })
         );
 
-        if (active) {
-          const availableUrls = Object.fromEntries(
-            entries.filter((entry) => Boolean(entry[1]))
-          );
-          const availableCertificates = rows.filter((row) => Boolean(availableUrls[row.id]));
+        if (!active) return;
 
-          setCertificates(availableCertificates);
-          setFileUrls(availableUrls);
-          setError("");
-          onAvailabilityChange(availableCertificates.length > 0);
-        }
+        signedUrlCache.current = Object.fromEntries(entries);
+        const availableUrls = Object.fromEntries(
+          entries
+            .filter((entry) => Boolean(entry[1].url))
+            .map(([id, entry]) => [id, entry.url])
+        );
+        const availableCertificates = rows.filter((row) => Boolean(availableUrls[row.id]));
+
+        setCertificates(availableCertificates);
+        setFileUrls(availableUrls);
+        setError("");
+        onAvailabilityChange(availableCertificates.length > 0);
       } catch {
-        if (active) {
+        // Preserve the last good public list while the network is temporarily unavailable.
+        if (active && !hasLoaded) {
           setError("Certificates are temporarily unavailable.");
           setCertificates([]);
           setFileUrls({});
           onAvailabilityChange(false);
         }
       } finally {
-        if (active) setLoading(false);
+        hasLoaded = true;
+        if (active && initialLoad) setLoading(false);
+        refreshInFlight = false;
       }
-    }
+    };
 
-    void load();
+    void refreshCertificates();
+    const interval = window.setInterval(() => void refreshCertificates(), 10000);
+    const handleFocus = () => void refreshCertificates();
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") void refreshCertificates();
+    };
+
+    window.addEventListener("focus", handleFocus);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
       active = false;
+      window.clearInterval(interval);
+      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [onAvailabilityChange]);
 

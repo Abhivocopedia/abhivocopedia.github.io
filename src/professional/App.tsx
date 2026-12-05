@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GithubActivity } from "./GithubActivity";
 import { CertificationsSection } from "./Certifications";
 import { ContactMessageForm } from "./ContactMessageForm";
@@ -56,6 +56,10 @@ export default function App() {
   const dobRevealTimer = useRef<number | null>(null);
   const year = new Date().getFullYear();
 
+  const handleCertificateAvailabilityChange = useCallback((available: boolean) => {
+    setHasPublishedCertificates(available);
+  }, []);
+
   // Keep browser text selection available while discouraging copy/cut and context-menu actions.
   useEffect(() => {
     const blockClipboardAction = (event: ClipboardEvent) => {
@@ -87,46 +91,60 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    let active = true;
-    getPublicAvailability()
-      .then((value) => {
-        if (active) setAvailability(value);
-      })
-      .catch(() => {
-        if (active) setAvailability(null);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
     if (!supabaseConfigured) {
       setMaintenanceStatus("inactive");
       return;
     }
 
     let active = true;
-    const refreshMaintenanceStatus = async () => {
+    let refreshInFlight = false;
+
+    const refreshPublicSettings = async () => {
+      if (!active || refreshInFlight || document.visibilityState === "hidden") return;
+      refreshInFlight = true;
+
       try {
-        const enabled = await getPublicMaintenanceMode();
-        if (active) setMaintenanceStatus(enabled ? "active" : "inactive");
-      } catch {
-        // A missing/unavailable settings row must never accidentally take the public site offline.
-        if (active) {
+        const [availabilityResult, maintenanceResult] = await Promise.all([
+          getPublicAvailability()
+            .then((value) => ({ value }))
+            .catch(() => ({ failed: true as const })),
+          getPublicMaintenanceMode()
+            .then((enabled) => ({ enabled }))
+            .catch(() => ({ failed: true as const }))
+        ]);
+
+        if (!active) return;
+
+        // Keep the last good values during brief network failures.
+        if ("value" in availabilityResult) {
+          setAvailability(availabilityResult.value);
+        }
+        if ("enabled" in maintenanceResult) {
+          setMaintenanceStatus(maintenanceResult.enabled ? "active" : "inactive");
+        } else {
+          // A missing/unavailable settings row must never accidentally take the public site offline.
           setMaintenanceStatus((current) => current === "checking" ? "inactive" : current);
         }
+      } finally {
+        refreshInFlight = false;
       }
     };
 
-    void refreshMaintenanceStatus();
-    const interval = window.setInterval(() => void refreshMaintenanceStatus(), 15000);
-    window.addEventListener("focus", refreshMaintenanceStatus);
+    void refreshPublicSettings();
+    const interval = window.setInterval(() => void refreshPublicSettings(), 10000);
+    const handleFocus = () => void refreshPublicSettings();
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") void refreshPublicSettings();
+    };
+
+    window.addEventListener("focus", handleFocus);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       active = false;
       window.clearInterval(interval);
-      window.removeEventListener("focus", refreshMaintenanceStatus);
+      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 
@@ -529,7 +547,7 @@ export default function App() {
           </div>
         </section>
 
-        <CertificationsSection onAvailabilityChange={setHasPublishedCertificates} />
+        <CertificationsSection onAvailabilityChange={handleCertificateAvailabilityChange} />
 
         <section className="content-section education-section" id="education">
           <SectionHeading
