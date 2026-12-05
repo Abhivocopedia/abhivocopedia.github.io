@@ -316,8 +316,6 @@ export default function App() {
           <p className="project-footnote">
             FOUR BUILDS · FOUR LIVE DEPLOYMENTS · SCROLL HORIZONTALLY TO EXPLORE →
           </p>
-        </section>
-
         <section className="unscripted-bridge" aria-labelledby="unscripted-title">
           <div className="unscripted-bridge-inner">
             <div className="unscripted-bridge-copy">
@@ -337,6 +335,9 @@ export default function App() {
             <span className="unscripted-bridge-index" aria-hidden="true">AB / ELSEWHERE</span>
           </div>
         </section>
+        </section>
+
+
 
         <section className="content-section capabilities-section" id="capabilities">
           <SectionHeading

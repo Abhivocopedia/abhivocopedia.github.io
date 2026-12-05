@@ -2304,28 +2304,30 @@ img { display: block; max-width: 100%; }
 }
 
 
-/* Featured bridge placed directly after selected projects. */
+/* The Unscripted bridge now sits inside Selected Projects, directly below the project cards. */
 .unscripted-bridge {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  padding: clamp(54px, 8vw, 92px) max(34px, calc((100vw - var(--page)) / 2 + 34px));
+  width: calc(100% + 68px);
+  margin: 76px -34px -115px;
+  padding: clamp(54px, 7vw, 82px) 34px 50px;
   color: #f7f7f2;
   background: #141414;
 }
 .unscripted-bridge::before {
   content: "UNSCRIPTED";
   position: absolute;
+  z-index: -1;
   right: -2vw;
   bottom: -0.34em;
-  color: rgba(255,255,255,.035);
+  color: rgba(255,255,255,.04);
   font: 900 clamp(100px, 18vw, 250px)/.8 var(--serif);
   letter-spacing: -.065em;
   pointer-events: none;
   white-space: nowrap;
 }
 .unscripted-bridge-inner {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
@@ -2394,7 +2396,11 @@ img { display: block; max-width: 100%; }
   letter-spacing: .14em;
 }
 @media (max-width: 700px) {
-  .unscripted-bridge { padding: 52px 20px 45px; }
+  .unscripted-bridge {
+    width: calc(100% + 36px);
+    margin: 52px -18px -64px;
+    padding: 48px 20px 40px;
+  }
   .unscripted-bridge-inner { grid-template-columns: minmax(0,1fr); gap: 25px; }
   .unscripted-bridge-label { margin-bottom: 17px; font-size: 8px; }
   .unscripted-bridge h2 { font-size: clamp(39px, 10vw, 56px); }
