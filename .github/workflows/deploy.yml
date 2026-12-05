@@ -2,13 +2,6 @@ name: Deploy Professional Portfolio to GitHub Pages
 # Main owns deployment permissions; professional-master owns the website source.
 
 on:
-  workflow_run:
-    workflows:
-      - Professional portfolio build
-    types:
-      - completed
-    branches:
-      - professional-master
   workflow_dispatch:
 
 permissions:
@@ -21,8 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+  deploy:
     runs-on: ubuntu-latest
 
     environment:
