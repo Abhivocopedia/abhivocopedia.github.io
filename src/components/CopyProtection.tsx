@@ -32,23 +32,15 @@ export function CopyProtection() {
       }
     }
 
-    const handleSelectStart = (e: Event) => {
-      const target = e.target as HTMLElement
-      if (!target.closest('.code-block')) {
-        e.preventDefault()
-      }
-    }
 
     document.addEventListener('contextmenu', handleContextMenu)
     document.addEventListener('keydown', handleKeyDown)
     document.addEventListener('dragstart', handleDragStart)
-    document.addEventListener('selectstart', handleSelectStart)
 
     return () => {
       document.removeEventListener('contextmenu', handleContextMenu)
       document.removeEventListener('keydown', handleKeyDown)
       document.removeEventListener('dragstart', handleDragStart)
-      document.removeEventListener('selectstart', handleSelectStart)
     }
   }, [])
 
