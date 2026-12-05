@@ -128,54 +128,46 @@ export function CertificationsSection({
         </div>
       </div>
 
-      {loading ? (
-        <p className="certificates-state">Loading credentials…</p>
-      ) : error ? (
-        <p className="certificates-state">{error}</p>
-      ) : certificates.length === 0 ? (
-        <p className="certificates-state">New credentials will appear here.</p>
-      ) : (
-        <div className="certificates-grid">
-          {certificates.map((certificate) => {
-            const verificationUrl = safeExternalUrl(certificate.verification_url);
-            return (
-              <article className="certificate-card" key={certificate.id}>
-                <div className="certificate-card-top">
-                  <span className="certificate-category">{certificate.category}</span>
-                  <span className="certificate-date">
-                    {readableDate(certificate.issue_date)}
-                  </span>
-                </div>
-                <h3>{certificate.title}</h3>
-                <p className="certificate-issuer">{certificate.issuer}</p>
-                {certificate.description && (
-                  <p className="certificate-description">{certificate.description}</p>
+      <div className="certificates-grid">
+        {certificates.map((certificate) => {
+          const verificationUrl = safeExternalUrl(certificate.verification_url);
+          return (
+            <article className="certificate-card" key={certificate.id}>
+              <div className="certificate-card-top">
+                <span className="certificate-category">{certificate.category}</span>
+                <span className="certificate-date">
+                  {readableDate(certificate.issue_date)}
+                </span>
+              </div>
+              <h3>{certificate.title}</h3>
+              <p className="certificate-issuer">{certificate.issuer}</p>
+              {certificate.description && (
+                <p className="certificate-description">{certificate.description}</p>
+              )}
+              <div className="certificate-actions">
+                {fileUrls[certificate.id] && (
+                  <a
+                    href={fileUrls[certificate.id]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    VIEW CERTIFICATE <span aria-hidden="true">↗</span>
+                  </a>
                 )}
-                <div className="certificate-actions">
-                  {fileUrls[certificate.id] && (
-                    <a
-                      href={fileUrls[certificate.id]}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      VIEW CERTIFICATE <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                  {verificationUrl && (
-                    <a
-                      href={verificationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      VERIFY <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
+                {verificationUrl && (
+                  <a
+                    href={verificationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    VERIFY <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 }
