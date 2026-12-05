@@ -155,6 +155,25 @@ export function CertificationsSection() {
 }
 
 export function CertificationManager() {
+  useEffect(() => {
+    const previousTitle = document.title;
+    const existingRobots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    const previousRobots = existingRobots?.content;
+    const robots = existingRobots || document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex, nofollow";
+    if (!existingRobots) document.head.appendChild(robots);
+    document.title = "Certification Manager | Private Admin";
+
+    return () => {
+      document.title = previousTitle;
+      if (existingRobots && previousRobots !== undefined) {
+        existingRobots.content = previousRobots;
+      } else {
+        robots.remove();
+      }
+    };
+  }, []);
   const [session, setSession] = useState<AdminSession | null>(null);
   const [authorized, setAuthorized] = useState(false);
   const [checking, setChecking] = useState(true);
