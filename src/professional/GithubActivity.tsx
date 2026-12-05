@@ -215,16 +215,7 @@ export function GithubActivity() {
               </div>
 
 
-                <div className="github-stat">
-                  <span>CURRENT STREAK</span>
-                  <strong>{stats.currentStreak.toLocaleString()}</strong>
-                </div>
-                <div className="github-stat">
-                  <span>LONGEST STREAK</span>
-                  <strong>{stats.longestStreak.toLocaleString()}</strong>
-                </div>
-              </div>
-            </>
+              </>
           )}
         </div>
       </div>
