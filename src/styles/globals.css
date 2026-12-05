@@ -88,6 +88,20 @@ body {
   overflow-x: hidden;
 }
 
+/* Electric-lime highlight for selectable text. */
+::selection {
+  background-color: #D6FF38;
+  color: #171717;
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background-color: #D6FF38;
+  color: #171717;
+  text-shadow: none;
+}
+
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-weight: 700;
