@@ -620,6 +620,7 @@ img { display: block; max-width: 100%; }
 
 /* Four equal-height live project cards in one horizontal track */
 .project-grid {
+  grid-template-columns: none;
   display: grid;
   grid-template-rows: minmax(560px, 1fr);
   grid-auto-flow: column;
@@ -702,6 +703,7 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 700px) {
   .project-grid {
+    grid-template-columns: none;
     grid-template-rows: minmax(540px, 1fr);
     grid-auto-columns: minmax(275px, 82vw);
     gap: 13px;
