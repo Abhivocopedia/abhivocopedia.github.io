@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Returning to portfolio…</title>
+  </head>
+  <body>
+    <p>Returning to the portfolio…</p>
+    <script>
+      (function () {
+        var requested = window.location.pathname + window.location.search + window.location.hash;
+        try {
+          window.sessionStorage.setItem("portfolio:github-pages-route", requested);
+        } catch (error) {
+          // The main portfolio remains available even if session storage is disabled.
+        }
+        window.location.replace("/");
+      })();
+    </script>
+  </body>
+</html>

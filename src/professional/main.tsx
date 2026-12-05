@@ -1,6 +1,17 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { CertificationManager } from "./Certifications";
+
+const redirectPath = window.sessionStorage.getItem("portfolio:github-pages-route");
+if (redirectPath) {
+  window.sessionStorage.removeItem("portfolio:github-pages-route");
+  window.history.replaceState(null, "", redirectPath);
+}
+
+const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
+const RootComponent =
+  normalizedPath === "/admin/certifications" ? CertificationManager : App;
 
 const rootElement = document.getElementById("root");
 
@@ -10,6 +21,6 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <RootComponent />
   </StrictMode>
 );

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { GithubActivity } from "./GithubActivity";
+import { CertificationsSection } from "./Certifications";
 import {
   education,
   learningFocus,
@@ -13,8 +14,9 @@ const menuItems = [
   { href: "#about", label: "Profile", number: "01" },
   { href: "#work", label: "Selected work", number: "02" },
   { href: "#capabilities", label: "Capabilities", number: "03" },
-  { href: "#education", label: "Education", number: "04" },
-  { href: "#contact", label: "Contact", number: "05" }
+  { href: "#certifications", label: "Certifications", number: "04" },
+  { href: "#education", label: "Education", number: "05" },
+  { href: "#contact", label: "Contact", number: "06" }
 ];
 
 const RESUME_PDF_URL = "https://docs.google.com/document/d/1_iZ5cRBX9JE9RJJlkfmN2335GB3wQYIxC8C7lEIuvb8/export?format=pdf";
@@ -424,9 +426,11 @@ export default function App() {
           </div>
         </section>
 
+        <CertificationsSection />
+
         <section className="content-section education-section" id="education">
           <SectionHeading
-            number="04"
+            number="05"
             label="ACADEMIC BACKGROUND"
             title="The learning journey."
           />
@@ -447,7 +451,7 @@ export default function App() {
 
         <section className="content-section contact-section" id="contact">
           <SectionHeading
-            number="05"
+            number="06"
             label="CONTACT"
             title="Let's connect."
             description="For engineering conversations, collaborations and opportunities to build useful things."

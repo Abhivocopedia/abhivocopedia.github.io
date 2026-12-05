@@ -1,9 +1,7 @@
-name: Deploy Portfolio to GitHub Pages
+name: Deploy Professional Portfolio to GitHub Pages
+# Main owns deployment permissions; professional-master owns the website source.
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
@@ -16,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
 
     environment:
@@ -24,8 +22,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Checkout
+      - name: Checkout professional portfolio source
         uses: actions/checkout@v6
+        with:
+          ref: professional-master
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -42,7 +42,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
+      - name: Build professional portfolio
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: pnpm run build
 
       - name: Setup Pages
