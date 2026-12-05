@@ -140,8 +140,8 @@ export default function App() {
             ) : (
               <div className="hero-normal-content">
                 <p className="eyebrow hero-eyebrow">
-                  <span className="status-dot" />
-                  {profile.role.toUpperCase()}
+                  <span aria-hidden="true">☠️</span>
+                  CYBERSECURITY IN MY BLOODSTREAM
                 </p>
 
                 <h1 id="hero-title">
