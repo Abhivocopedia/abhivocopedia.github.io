@@ -124,7 +124,7 @@ export function GithubActivity() {
 
         const today = dateKey(new Date());
         const days = payload.contributions
-          .filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day.date) && day.date <= today)
+          .filter((day) => /^\\d{4}-\\d{2}-\\d{2}$/.test(day.date) && day.date <= today)
           .map((day) => ({
             date: day.date,
             count: Math.max(0, Number(day.count) || 0),
@@ -142,7 +142,23 @@ export function GithubActivity() {
     }
 
     void loadContributions();
-    return (
+    return () => controller.abort();
+  }, []);
+
+  const weeks = useMemo(() => buildWeeks(activity.days), [activity.days]);
+  const stats = useMemo(() => getActivityStats(activity.days), [activity.days]);
+  const monthLabels = useMemo(
+    () =>
+      weeks.map((week) => {
+        const monthStart = week.find((day) => day?.date.endsWith("-01"));
+        return monthStart
+          ? parseLocalDate(monthStart.date).toLocaleDateString("en-US", { month: "short" })
+          : "";
+      }),
+    [weeks]
+  );
+
+  return (
     <section
       className="github-activity-section"
       id="github-activity"
