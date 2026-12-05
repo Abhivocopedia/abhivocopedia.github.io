@@ -141,11 +141,12 @@ export async function getCurrentAdminSession(): Promise<AdminSession | null> {
 async function requestWithToken<T>(
   path: string,
   init: RequestInit,
-  token: string
+  token?: string
 ): Promise<T> {
   const headers = new Headers(init.headers || {});
   headers.set("apikey", SUPABASE_KEY);
-  headers.set("Authorization", "Bearer " + token);
+  if (token) headers.set("Authorization", "Bearer " + token);
+  else headers.delete("Authorization");
   const response = await fetch(SUPABASE_URL + path, {
     ...init,
     headers,
@@ -159,7 +160,7 @@ async function publicRequest<T>(
   init: RequestInit = {}
 ): Promise<T> {
   requireConfig();
-  return requestWithToken<T>(path, init, SUPABASE_KEY);
+  return requestWithToken<T>(path, init);
 }
 
 async function adminRequest<T>(

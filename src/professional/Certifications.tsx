@@ -292,6 +292,7 @@ export function CertificationManager() {
 
     setSaving(true);
     let uploadedPath = "";
+    let databaseSaved = false;
     try {
       if (!session) throw new Error("Please sign in again.");
       let filePath = editing?.file_path || "";
@@ -324,6 +325,7 @@ export function CertificationManager() {
 
       if (editing) {
         await updateCertificate(editing.id, payload);
+        databaseSaved = true;
         if (uploadedPath && editing.file_path !== uploadedPath) {
           try {
             await deleteCertificateFile(editing.file_path);
@@ -333,6 +335,7 @@ export function CertificationManager() {
         }
       } else {
         await createCertificate(payload);
+        databaseSaved = true;
       }
 
       setNotice(form.status === "published" ? "Certificate published." : "Draft saved.");
@@ -341,7 +344,7 @@ export function CertificationManager() {
       setFile(null);
       await refreshCertificates();
     } catch (caught) {
-      if (uploadedPath) {
+      if (uploadedPath && !databaseSaved) {
         try {
           await deleteCertificateFile(uploadedPath);
         } catch {

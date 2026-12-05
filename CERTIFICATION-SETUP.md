@@ -29,12 +29,14 @@ Then return to SQL Editor and run the bootstrap statement at the bottom of the m
 
 In Supabase Dashboard, open Project Settings > API. Copy:
 - Project URL
-- anon/public API key (or the publishable key)
+- publishable API key (recommended; begins with sb_publishable_)
+
+For older projects that only have the legacy anon/public key, the app also supports that key.
 
 Locally, create .env.local in the portfolio repository root:
 
 VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-VITE_SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_OR_PUBLISHABLE_KEY
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 
 Do not use the service_role key, secret API key, database password, or access token here.
 
@@ -44,9 +46,9 @@ In the portfolio repository, open Settings > Secrets and variables > Actions > N
 
 Create these two repository secrets with the same values:
 - VITE_SUPABASE_URL
-- VITE_SUPABASE_ANON_KEY
+- VITE_SUPABASE_PUBLISHABLE_KEY
 
-Both the professional build workflow and Pages deployment workflow read these secrets. Vite embeds the public key in the client bundle; it is designed for browser use and is safe only because the SQL migration enforces RLS. Never add a service-role/secret key as a VITE_ variable.
+Both the professional build workflow and Pages deployment workflow read these secrets. Vite embeds the public key in the client bundle; it is designed for browser use and is safe only because the SQL migration enforces RLS. Never add a service-role/secret key as a VITE_ variable. If you are still using only the legacy anon key, set the optional VITE_SUPABASE_ANON_KEY environment variable instead.
 
 ## 5. Open the private manager
 
