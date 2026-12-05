@@ -2233,7 +2233,7 @@ img { display: block; max-width: 100%; }
 }
 
 
-/* Small personal easter egg: C++ eyebrow and timed DOB decoding. */
+/* Small personal easter egg: C++ eyebrow and inline, timed DOB decoding. */
 .hero-eyebrow { gap: 9px; }
 .hero-eyebrow > span:first-child { font-size: 11px; line-height: 1; }
 .hero-eyebrow code {
@@ -2244,34 +2244,37 @@ img { display: block; max-width: 100%; }
 }
 .profile-lead-column { min-width: 0; }
 .profile-dob {
-  display: inline-grid;
-  justify-items: start;
-  gap: 7px;
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px 12px;
   max-width: 100%;
-  margin-top: 29px;
-  padding: 11px 13px;
-  border: 1px solid rgba(20,20,20,.12);
-  border-radius: 7px;
+  margin-top: 17px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   color: #45483d;
-  background: rgba(255,255,255,.48);
+  background: transparent;
   text-align: left;
   cursor: pointer;
-  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  vertical-align: top;
+  transition: color .2s ease;
 }
 .profile-dob:hover,
 .profile-dob:focus-visible {
-  border-color: rgba(126,153,0,.42);
-  background: #fff;
+  color: #667f00;
   outline: none;
 }
-.profile-dob:focus-visible {
-  box-shadow: 0 0 0 3px rgba(214,255,56,.32);
+.profile-dob:focus-visible code {
+  outline: 2px solid rgba(164,201,0,.5);
+  outline-offset: 4px;
 }
 .profile-dob-label,
 .profile-dob-hint {
   color: #96988d;
-  font: 8px/1.4 var(--mono);
-  letter-spacing: .1em;
+  font: 8px/1.5 var(--mono);
+  letter-spacing: .09em;
 }
 .profile-dob code {
   color: #252820;
@@ -2280,6 +2283,8 @@ img { display: block; max-width: 100%; }
   white-space: nowrap;
 }
 .profile-dob-hint { color: #a2a58f; }
+.profile-dob:hover .profile-dob-hint,
+.profile-dob:focus-visible .profile-dob-hint { color: #718900; }
 @media (max-width: 700px) {
   .hero-eyebrow { align-items: flex-start; }
   .hero-eyebrow code {
@@ -2287,10 +2292,10 @@ img { display: block; max-width: 100%; }
     overflow-wrap: anywhere;
     font-size: 8px;
   }
-  .profile-dob { margin-top: 22px; }
+  .profile-dob { margin-top: 14px; gap: 6px 9px; }
   .profile-dob code { font-size: clamp(8px, 2.4vw, 10px); }
 }
 @media (max-width: 390px) {
-  .profile-dob { max-width: 100%; padding: 10px 11px; }
+  .profile-dob { max-width: 100%; }
   .profile-dob code { font-size: 8px; letter-spacing: 0; }
 }
