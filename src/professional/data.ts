@@ -26,6 +26,7 @@ export const projects = [
   {
     number: "01",
     title: "TrustRadar",
+    projectType: "COLLABORATIVE",
     coverImage: "/images/projects/trustradar-cover.png",
     category: "SECURITY ANALYSIS",
     description:
@@ -39,6 +40,7 @@ export const projects = [
   {
     number: "02",
     title: "VanishDrop",
+    projectType: "INDEPENDENT",
     coverImage: "/images/projects/vanishdrop-cover.png",
     category: "SECURE FILE SHARING",
     description:
@@ -52,6 +54,7 @@ export const projects = [
   {
     number: "03",
     title: "FEELSAFE",
+    projectType: "INDEPENDENT",
     coverImage: "/images/projects/feelsafe-cover.png",
     category: "ANONYMOUS FEEDBACK",
     description:
@@ -65,6 +68,7 @@ export const projects = [
   {
     number: "04",
     title: "Genesis Lab",
+    projectType: "INDEPENDENT",
     coverImage: "/images/projects/genesis-lab-cover.png",
     category: "PERSONAL ENGINEERING LAB",
     description:
@@ -78,6 +82,7 @@ export const projects = [
   {
     number: "05",
     title: "NrityaVidyanilaya",
+    projectType: "INDEPENDENT",
     coverImage: "/images/projects/nrityavidyanilaya-cover.png?v=20261206-1",
     category: "ACADEMY MANAGEMENT",
     description:
