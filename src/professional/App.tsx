@@ -318,6 +318,26 @@ export default function App() {
           </p>
         </section>
 
+        <section className="unscripted-bridge" aria-labelledby="unscripted-title">
+          <div className="unscripted-bridge-inner">
+            <div className="unscripted-bridge-copy">
+              <span className="unscripted-bridge-label">OFF THE SCREEN · THE OTHER SIDE</span>
+              <h2 id="unscripted-title">There’s more to me<br /><em>than what I build.</em></h2>
+              <p>The projects show what I create. AbhiUnscripted is where you get to see a little more of the person behind them.</p>
+            </div>
+            <a
+              className="unscripted-bridge-link"
+              href="https://abhivocopedia.github.io/Abhis_Unscripted-Photography/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>EXPLORE ABHIUNSCRIPTED</span>
+              <b aria-hidden="true">↗</b>
+            </a>
+            <span className="unscripted-bridge-index" aria-hidden="true">AB / ELSEWHERE</span>
+          </div>
+        </section>
+
         <section className="content-section capabilities-section" id="capabilities">
           <SectionHeading
             number="03"
@@ -400,20 +420,6 @@ export default function App() {
           <a href="#top" className="footer-wordmark">ABHIVOCOPEDIA<span>.</span></a>
           <p>Make something.<br />Make it matter. Make money.</p>
           <a className="back-top" href="#top">BACK TO TOP ↑</a>
-        </div>
-        <div className="footer-unscripted">
-          <div className="footer-unscripted-copy">
-            <span className="footer-unscripted-label">BEYOND THE BUILD</span>
-            <p>This is the engineering chapter. The rest is unscripted.</p>
-          </div>
-          <a
-            className="footer-unscripted-link"
-            href="https://abhivocopedia.github.io/Abhis_Unscripted-Photography/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Explore Abhi’s Unscripted <span aria-hidden="true">↗</span>
-          </a>
         </div>
         <div className="footer-bottom">
           <span>© {year} ABHINANDANA BHATTA</span>
