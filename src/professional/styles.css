@@ -3694,21 +3694,20 @@ html body *::-moz-selection {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
-  to { opacity: 1; }
-}
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
 @media (max-width: 650px) {
   .maintenance-page { padding: 22px 20px 18px; }
   .maintenance-content { min-height: calc(100svh - 40px); }
   .maintenance-wash {
-    background:
-      linear-gradient(180deg, rgba(250,250,247,.82), rgba(250,250,247,.95) 48%, rgba(250,250,247,.98)),
-      linear-gradient(90deg, rgba(250,250,247,.9), rgba(250,250,247,.76));
+    background: linear-gradient(
+      180deg,
+      rgba(250,250,247,.34) 0%,
+      rgba(250,250,247,.48) 55%,
+      rgba(250,250,247,.62) 100%
+    );
   }
   .maintenance-photo {
     object-position: 58% center;
-    opacity: .13;
+    opacity: .30;
   }
   .maintenance-orbit {
     width: 100vw;
