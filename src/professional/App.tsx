@@ -206,48 +206,32 @@ export default function App() {
                 key={project.title}
               >
                 <div className="project-preview">
-                  {project.liveUrl ? (
-                    <div className="project-browser">
-                      <div className="project-browser-bar">
-                        <span className="project-browser-dots" aria-hidden="true">
-                          <i /><i /><i />
-                        </span>
-                        <span className="project-browser-address">
-                          <span aria-hidden="true">↗</span>
-                          {project.previewAddress}
-                        </span>
-                        <a
-                          className="project-preview-open"
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          OPEN <span aria-hidden="true">↗</span>
-                        </a>
-                      </div>
-                      <iframe
-                        src={project.liveUrl}
-                        title={project.title + " live website preview"}
-                        loading="lazy"
-                        allow="clipboard-read; clipboard-write; fullscreen"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                      />
+                  <div className="project-browser">
+                    <div className="project-browser-bar">
+                      <span className="project-browser-dots" aria-hidden="true">
+                        <i /><i /><i />
+                      </span>
+                      <span className="project-browser-address">
+                        <span aria-hidden="true">↗</span>
+                        {project.previewAddress}
+                      </span>
+                      <a
+                        className="project-preview-open"
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        OPEN <span aria-hidden="true">↗</span>
+                      </a>
                     </div>
-                  ) : (
-                    <div className="project-private-preview">
-                      <span className="private-preview-label">PRIVATE DEPLOYMENT</span>
-                      <div className="private-preview-copy">
-                        <span className="private-preview-monogram" aria-hidden="true">VD</span>
-                        <div>
-                          <h4>{project.title}</h4>
-                          <p>{project.previewNote}</p>
-                        </div>
-                      </div>
-                      <div className="private-preview-facts">
-                        {project.previewFacts.map((fact) => <span key={fact}>{fact}</span>)}
-                      </div>
-                    </div>
-                  )}
+                    <iframe
+                      src={project.liveUrl}
+                      title={project.title + " live website preview"}
+                      loading="lazy"
+                      allow="clipboard-read; clipboard-write; fullscreen"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
+                  </div>
                 </div>
 
                 <div className="project-card-body">
@@ -265,16 +249,10 @@ export default function App() {
                     {project.stack.map((item) => <span key={item}>{item}</span>)}
                   </div>
                   <div className="project-card-actions">
-                    {project.liveUrl ? (
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                        Open live application <span aria-hidden="true">↗</span>
-                      </a>
-                    ) : (
-                      <span className="project-private-status">Private deployment · link not public</span>
-                    )}
-                    <span className="project-card-action-note">
-                      {project.liveUrl ? "LIVE PREVIEW" : "SOURCE PRIVATE"}
-                    </span>
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                      Open live application <span aria-hidden="true">↗</span>
+                    </a>
+                    <span className="project-card-action-note">LIVE DEPLOYMENT</span>
                   </div>
                 </div>
               </article>
