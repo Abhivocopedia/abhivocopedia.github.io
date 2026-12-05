@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Satisfy&family=Dancing+Script:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Dancing+Script:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 
 :root {
   font-family: "Manrope", sans-serif;
@@ -3244,23 +3244,28 @@ html body *::-moz-selection {
 }
 
 
-/* Portfolio availability signature: straddles the portrait edge in the existing script font. */
+/* Handwritten availability signature, sweeping diagonally over the portrait. */
 .portrait-availability {
   position: absolute;
-  z-index: 4;
-  left: -14%;
-  bottom: calc(-0.575em);
-  width: 128%;
-  height: 1.2em;
+  z-index: 5;
+  left: -258px;
+  top: -28px;
+  bottom: auto;
+  width: 590px;
+  height: 1.45em;
   display: block;
   pointer-events: none;
   text-align: center;
   white-space: nowrap;
-  font-family: "Satisfy", "Brush Script MT", "Segoe Script", cursive !important;
-  font-size: clamp(30px, 3.25vw, 41px) !important;
+  font-family: "La Belle Aurore", "Segoe Script", cursive !important;
+  font-size: clamp(48px, 5.1vw, 66px) !important;
   font-weight: 400 !important;
-  line-height: 1.08 !important;
-  letter-spacing: -.025em;
+  line-height: 1.12 !important;
+  letter-spacing: -.035em;
+  transform: rotate(-20deg);
+  transform-origin: 62% 50%;
+  clip-path: inset(-18% 100% -18% 0);
+  animation: portrait-handwrite-reveal 2.6s cubic-bezier(.55,.05,.2,1) .35s forwards;
 }
 .portrait-availability-top,
 .portrait-availability-bottom {
@@ -3268,276 +3273,50 @@ html body *::-moz-selection {
   inset: 0;
   display: block;
   width: 100%;
-  font-size: inherit;
-  font-weight: 700;
-  line-height: inherit;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: 400 !important;
+  line-height: inherit !important;
   letter-spacing: inherit;
   text-align: inherit;
   white-space: inherit;
+  -webkit-text-stroke: .5px #111;
   paint-order: stroke fill;
 }
 .portrait-availability-top {
   color: #FFFFFF !important;
-}
-.portrait-availability-bottom {
-  color: #D6FF38 !important;
-}
-.portrait-availability-top,
-.portrait-availability-bottom {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  font: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  text-align: inherit;
-  white-space: inherit;
-  -webkit-text-stroke: .55px #111;
-  paint-order: stroke fill;
-}
-.portrait-availability-top {
-  color: #fff !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   clip-path: inset(0 0 49% 0);
 }
 .portrait-availability-bottom {
-  color: #d6ff38 !important;
+  color: #D6FF38 !important;
+  -webkit-text-fill-color: #D6FF38 !important;
   clip-path: inset(49% 0 0 0);
 }
-
-.portfolio-message-form {
-  display: grid;
-  gap: 15px;
-  min-width: 0;
-  padding: clamp(18px, 2.5vw, 26px);
-  border: 1px solid #e5e5df;
-  background: #fff;
-}
-.portfolio-message-form-heading { margin-bottom: 2px; }
-.portfolio-message-form-heading .eyebrow { margin: 0 0 9px; color: #85877b; }
-.portfolio-message-form-heading h3 {
-  margin: 0;
-  color: #171717;
-  font-size: clamp(24px, 2.8vw, 32px);
-  letter-spacing: -.06em;
-}
-.portfolio-message-form-heading p {
-  margin: 9px 0 0;
-  color: #77796f;
-  font-size: 11px;
-  line-height: 1.7;
-}
-.portfolio-message-form label {
-  display: grid;
-  gap: 7px;
-  color: #77796f;
-  font: 8px/1.5 var(--mono);
-  letter-spacing: .1em;
-}
-.portfolio-message-form input,
-.portfolio-message-form textarea {
-  width: 100%;
-  min-width: 0;
-  padding: 11px 12px;
-  border: 1px solid #e3e3dd;
-  border-radius: 2px;
-  outline: none;
-  color: #171717;
-  background: #fbfbf9;
-  font: 11px/1.6 "Manrope", sans-serif;
-  letter-spacing: 0;
-  transition: border-color .18s ease, background .18s ease;
-}
-.portfolio-message-form input:focus,
-.portfolio-message-form textarea:focus {
-  border-color: #a7c71a;
-  background: #fff;
-}
-.portfolio-message-form textarea { resize: vertical; min-height: 112px; }
-.portfolio-message-form input::placeholder,
-.portfolio-message-form textarea::placeholder { color: #a2a39b; }
-.portfolio-message-honeypot {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  overflow: hidden !important;
-  clip: rect(0,0,0,0) !important;
-  white-space: nowrap !important;
-}
-.portfolio-message-submit-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.portfolio-message-submit-row .button { min-height: 42px; }
-.portfolio-message-submit-row > span {
-  color: #999a91;
-  font: 7px/1.5 var(--mono);
-  letter-spacing: .07em;
-}
-.portfolio-message-submit-row button:disabled { opacity: .55; cursor: wait; }
-.portfolio-message-feedback {
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid #dce7b6;
-  color: #526b1a;
-  background: #f7faed;
-  font-size: 10px;
-  line-height: 1.65;
-}
-.portfolio-message-feedback.is-error {
-  border-color: #ead0d0;
-  color: #8a3030;
-  background: #fff7f7;
-}
-.contact-layout > .portfolio-message-form {
-  align-self: start;
-  width: 100%;
-  min-width: 0;
-}
-.contact-layout > .contact-card-mount {
-  align-self: start;
-  width: 100%;
-  min-width: 0;
-}
-
-.portfolio-admin-nav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
-}
-.portfolio-admin-shell .cert-admin-intro { margin: 10px 0 0; }
-.portfolio-admin-panel {
-  margin-top: 26px;
-  padding: clamp(18px, 3vw, 28px);
-  border: 1px solid #e1e1db;
-  background: #fff;
-}
-.portfolio-admin-panel .cert-list-heading { align-items: center; }
-.portfolio-admin-panel .cert-list-heading h2 { margin-top: 5px; }
-.portfolio-admin-panel .cert-list-heading h2 span {
-  color: #88897f;
-  font: 10px var(--mono);
-  letter-spacing: 0;
-}
-.portfolio-admin-current-status {
-  padding: 7px 9px;
-  color: #53671a;
-  background: #f1f5df;
-  font: 8px/1.5 var(--mono);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-.portfolio-availability-form {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.portfolio-availability-form label {
-  display: grid;
-  gap: 7px;
-  flex: 1 1 260px;
-  color: #77796f;
-  font: 8px/1.5 var(--mono);
-  letter-spacing: .09em;
-}
-.portfolio-availability-form select {
-  width: 100%;
-  min-height: 42px;
-  padding: 0 12px;
-  border: 1px solid #deded8;
-  color: #171717;
-  background: #fbfbf9;
-  font: 11px "Manrope", sans-serif;
-}
-.portfolio-admin-hint {
-  margin: 13px 0 0;
-  color: #88897f;
-  font-size: 10px;
-  line-height: 1.7;
-}
-.portfolio-inbox-panel { margin-top: 20px; }
-.portfolio-inbox-list { display: grid; }
-.portfolio-inbox-message {
-  padding: 19px 0;
-  border-top: 1px solid #e5e5df;
-}
-.portfolio-inbox-message.is-archived { opacity: .68; }
-.portfolio-inbox-message-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-.portfolio-inbox-message-head h3 {
-  margin: 9px 0 4px;
-  color: #171717;
-  font-size: 16px;
-  letter-spacing: -.035em;
-}
-.portfolio-inbox-message-head a {
-  color: #74766d;
-  font-size: 10px;
-  overflow-wrap: anywhere;
-}
-.portfolio-inbox-message-head a:hover { color: #171717; text-decoration: underline; }
-.portfolio-inbox-message-head time {
-  color: #929389;
-  font: 8px/1.6 var(--mono);
-  text-align: right;
-  white-space: nowrap;
-}
-.portfolio-message-status-new { color: #526b1a; background: #edf4d7; }
-.portfolio-message-status-read { color: #60615a; background: #f0f0ed; }
-.portfolio-message-status-archived { color: #777; background: #f5f5f2; }
-.portfolio-inbox-message-body {
-  margin: 13px 0;
-  color: #41423e;
-  font-size: 12px;
-  line-height: 1.8;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.portfolio-inbox-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.portfolio-inbox-actions .cert-quiet-button {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-}
-@media (max-width: 900px) {
-  .contact-layout { gap: 30px; }
+@keyframes portrait-handwrite-reveal {
+  from { clip-path: inset(-18% 100% -18% 0); }
+  to { clip-path: inset(-18% -1% -18% 0); }
 }
 @media (max-width: 700px) {
-  .hero-portrait { margin-bottom: 12px; }
   .portrait-availability {
-    left: -12%;
-    bottom: calc(-0.575em);
-    width: 124%;
-    height: 1.2em;
-    font-size: clamp(27px, 6.7vw, 34px) !important;
+    left: 50%;
+    top: -44px;
+    bottom: auto;
+    width: max-content;
+    min-width: 0;
+    max-width: calc(100vw - 28px);
+    height: 1.4em;
+    font-size: clamp(35px, 9vw, 48px) !important;
+    transform: translateX(-50%) rotate(-17deg);
+    transform-origin: center center;
   }
-  .contact-layout {
-    grid-template-columns: minmax(0,1fr);
-    gap: 30px;
-  }
-  .portfolio-message-form { padding: 18px 15px; }
-  .portfolio-message-submit-row { align-items: flex-start; flex-direction: column; }
-  .portfolio-admin-nav { justify-content: flex-start; }
-  .portfolio-admin-panel .cert-list-heading { align-items: flex-start; flex-direction: column; }
-  .portfolio-inbox-message-head { flex-direction: column; }
-  .portfolio-inbox-message-head time { text-align: left; }
 }
-
+@media (prefers-reduced-motion: reduce) {
+  .portrait-availability {
+    clip-path: inset(-18% -1% -18% 0);
+    animation: none;
+  }
+}
 
 /* Contact alignment: equal-width panels, equal outer dimensions on desktop. */
 @media (min-width: 701px) {
