@@ -260,7 +260,7 @@ export default function App() {
 
                 <div className="hero-actions">
                   <a className="button button-dark" href="#work">
-                    EXPLORE SELECTED WORK <span aria-hidden="true">↘</span>
+                    FOLLOW THE THREAD <span aria-hidden="true">↘</span>
                   </a>
                   <a className="text-link" href="#contact">
                     GET IN TOUCH <span aria-hidden="true">↗</span>
@@ -315,22 +315,6 @@ export default function App() {
                 <span>ROOTED IN</span>
                 <strong>KAMALASHILE · KUNDAPURA · UDUPI</strong>
               </div>
-            </div>
-            <div className="profile-copy origin-copy">
-              {profile.originStory.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="content-section profile-section" id="engineering">
-          <SectionHeading number="02" label="HOW I APPROACH ENGINEERING" title="Engineering with intent." />
-          <div className="profile-grid">
-            <div className="profile-lead-column">
-              <p className="profile-lead">
-                I enjoy turning ideas into working products — and understanding the engineering decisions that make them dependable.
-              </p>
               <button
                 className="profile-dob"
                 type="button"
@@ -348,6 +332,23 @@ export default function App() {
                 </code>
                 <span className="profile-dob-hint">{dobVisible ? "IDENTIFIED" : "HOVER / TAP TO DECODE"}</span>
               </button>
+            </div>
+            <div className="profile-copy origin-copy">
+              {profile.originStory.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="content-section profile-section" id="engineering">
+          <SectionHeading number="02" label="HOW I APPROACH ENGINEERING" title="Engineering with intent." />
+          <div className="profile-grid">
+            <div className="profile-lead-column">
+              <p className="profile-lead">
+                I enjoy turning ideas into working products — and understanding the engineering decisions that make them dependable.
+              </p>
+
             </div>
             <div className="profile-copy">
               <p>{profile.about}</p>
@@ -378,7 +379,7 @@ export default function App() {
             number="03"
             label="A FEW THINGS I TRIED"
             title="Curiosity took the wheel."
-            description="Tried building something different. A few ideas made it into the real world. Take a look around."
+            description="I set out to build things a little differently. Some made it into the real world. Take a look around."
           />
           <div className="project-grid">
             {projects.map((project) => (
