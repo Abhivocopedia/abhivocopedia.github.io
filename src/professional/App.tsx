@@ -15,8 +15,7 @@ const menuItems = [
   { href: "#work", label: "Selected work", number: "02" },
   { href: "#capabilities", label: "Capabilities", number: "03" },
   { href: "#education", label: "Education", number: "04" },
-  { href: "#recognition", label: "Recognition", number: "05" },
-  { href: "#contact", label: "Contact", number: "06" }
+  { href: "#contact", label: "Contact", number: "05" }
 ];
 
 export default function App() {
@@ -205,14 +204,51 @@ export default function App() {
                 className={"project-card" + (project.featured ? " project-card-featured" : "")}
                 key={project.title}
               >
-                <div className={"project-visual project-visual-" + project.number} aria-hidden="true">
-                  <span className="project-visual-grid" />
-                  <span className="project-visual-ring project-visual-ring-one" />
-                  <span className="project-visual-ring project-visual-ring-two" />
-                  <span className="project-visual-symbol">{project.symbol}</span>
-                  <span className="project-visual-name">{project.visual}</span>
-                  <span className="project-visual-index">{project.number} / 04</span>
+                <div className="project-preview">
+                  {project.liveUrl ? (
+                    <div className="project-browser">
+                      <div className="project-browser-bar">
+                        <span className="project-browser-dots" aria-hidden="true">
+                          <i /><i /><i />
+                        </span>
+                        <span className="project-browser-address">
+                          <span aria-hidden="true">↗</span>
+                          {project.previewAddress}
+                        </span>
+                        <a
+                          className="project-preview-open"
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          OPEN <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                      <iframe
+                        src={project.liveUrl}
+                        title={project.title + " live website preview"}
+                        loading="lazy"
+                        allow="clipboard-read; clipboard-write; fullscreen"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                      />
+                    </div>
+                  ) : (
+                    <div className="project-private-preview">
+                      <span className="private-preview-label">PRIVATE DEPLOYMENT</span>
+                      <div className="private-preview-copy">
+                        <span className="private-preview-monogram" aria-hidden="true">VD</span>
+                        <div>
+                          <h4>{project.title}</h4>
+                          <p>{project.previewNote}</p>
+                        </div>
+                      </div>
+                      <div className="private-preview-facts">
+                        {project.previewFacts.map((fact) => <span key={fact}>{fact}</span>)}
+                      </div>
+                    </div>
+                  )}
                 </div>
+
                 <div className="project-card-body">
                   <div className="project-card-top">
                     <span className="project-category">{project.category}</span>
@@ -227,21 +263,24 @@ export default function App() {
                   <div className="tag-list">
                     {project.stack.map((item) => <span key={item}>{item}</span>)}
                   </div>
-                  {project.links.length > 0 && (
-                    <div className="project-links">
-                      {project.links.map((link) => (
-                        <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                          {link.label} <span aria-hidden="true">↗</span>
-                        </a>
-                      ))}
-                    </div>
-                  )}
+                  <div className="project-card-actions">
+                    {project.liveUrl ? (
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                        Open live application <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span className="project-private-status">Private deployment · link not public</span>
+                    )}
+                    <span className="project-card-action-note">
+                      {project.liveUrl ? "LIVE PREVIEW" : "SOURCE PRIVATE"}
+                    </span>
+                  </div>
                 </div>
               </article>
             ))}
           </div>
           <p className="project-footnote">
-            Some projects are in active development or have private source repositories. Public links are included where available.
+            Live previews are embedded here when a public application URL is available. Some sites may restrict iframe embedding; use the open-application link to launch them separately.
           </p>
         </section>
 
@@ -296,31 +335,9 @@ export default function App() {
           </div>
         </section>
 
-        <section className="recognition-section" id="recognition">
-          <div className="recognition-inner">
-            <div className="recognition-label">
-              <span>05 / TEAM RECOGNITION</span>
-              <span>DSU DEVHACK 2.0</span>
-            </div>
-            <div className="recognition-content">
-              <div className="award-mark" aria-hidden="true">✳</div>
-              <div>
-                <p className="eyebrow">VULTR BEST BUILD</p>
-                <h2>Built together.<br /><em>Recognised together.</em></h2>
-                <p className="recognition-description">
-                  Team TheAPIcalypse received VULTR BEST BUILD recognition at DSU DevHack 2.0 for Weighnix, a smart LPG-cylinder monitoring system. My contribution focused on hardware development and cloud assistance.
-                </p>
-                <a className="recognition-link" href="https://github.com/Abhivocopedia/Weighnix-DSUDEVHACK2.0" target="_blank" rel="noopener noreferrer">
-                  EXPLORE WEIGHNIX <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="content-section contact-section" id="contact">
           <SectionHeading
-            number="06"
+            number="05"
             label="CONTACT"
             title="Let's connect."
             description="For engineering conversations, collaborations and opportunities to build useful things."
@@ -351,14 +368,6 @@ export default function App() {
                   <span className="contact-action">{contact.action} ↗</span>
                 </a>
               ))}
-              <button className="developer-contact-trigger" type="button" data-developer-contact>
-                <span className="developer-contact-monogram">A.</span>
-                <span className="developer-contact-copy">
-                  <small>ONE CARD · ALL MY CONTACTS</small>
-                  <strong>Open my contact card</strong>
-                </span>
-                <span className="developer-contact-arrow" aria-hidden="true">↗</span>
-              </button>
             </div>
           </div>
         </section>
