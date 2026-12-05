@@ -19,9 +19,42 @@ const menuItems = [
   { href: "#contact", label: "Contact", number: "05" }
 ];
 
+const BOOT_SOURCE = `const engineer = {
+  name: "Abhinandana Bhatta",
+  focus: ["software", "security", "systems"],
+  location: "Davangere, India",
+  status: "ready"
+};
+
+launchPortfolio(engineer);`;
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [heroLaunched, setHeroLaunched] = useState(false);
+  const [bootChars, setBootChars] = useState(0);
   const year = new Date().getFullYear();
+
+  useEffect(() => {
+    if (heroLaunched) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      setBootChars(BOOT_SOURCE.length);
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setBootChars((current) => {
+        const next = Math.min(current + 1, BOOT_SOURCE.length);
+        if (next >= BOOT_SOURCE.length) window.clearInterval(timer);
+        return next;
+      });
+    }, 18);
+
+    return () => window.clearInterval(timer);
+  }, [heroLaunched]);
+
+  const bootComplete = bootChars >= BOOT_SOURCE.length;
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -101,48 +134,83 @@ export default function App() {
 
       <main id="main-content">
         <section className="hero" id="top" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow hero-eyebrow">
-              <span className="status-dot" />
-              {profile.role.toUpperCase()}
-            </p>
-
-            <h1 id="hero-title">
-              Abhinandana
-              <span className="hero-surname">Bhatta<span className="name-period">.</span></span>
-            </h1>
-
-            <p className="hero-statement">
-              Building useful software.
-              <br />
-              <em>Thinking about what can go wrong.</em>
-            </p>
-
-            <p className="hero-description">{profile.shortAbout}</p>
-
-            <div className="hero-actions">
-              <a className="button button-dark" href="#work">
-                EXPLORE SELECTED WORK <span aria-hidden="true">↘</span>
-              </a>
-              <a className="text-link" href="#contact">
-                GET IN TOUCH <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-
-            <div className="hero-facts">
-              <div>
-                <span>BASED IN</span>
-                <strong>DAVANGERE, INDIA</strong>
+          <div className={"hero-copy" + (heroLaunched ? " hero-copy-launched" : " hero-copy-booting")}>
+            {!heroLaunched ? (
+              <div className="hero-boot" aria-label="Portfolio startup sequence">
+                <div className="hero-boot-toolbar">
+                  <span className="hero-boot-lights" aria-hidden="true"><i /><i /><i /></span>
+                  <span className="hero-boot-file">portfolio.ts</span>
+                  <span className="hero-boot-runtime">LOCAL ENVIRONMENT</span>
+                </div>
+                <div className="hero-boot-content">
+                  <p className="hero-boot-command"><span>$</span> boot --profile --interactive</p>
+                  <pre className="hero-boot-code"><code>{BOOT_SOURCE.slice(0, bootChars)}<span className="hero-boot-caret" aria-hidden="true" /></code></pre>
+                </div>
+                <div className="hero-boot-footer">
+                  <span className="hero-boot-progress">
+                    <i className={bootComplete ? "is-ready" : ""} />
+                    {bootComplete ? "SOURCE COMPILED · READY" : "WRITING PORTFOLIO SOURCE"}
+                  </span>
+                  {bootComplete && (
+                    <div className="hero-run-popup" role="status">
+                      <span className="hero-run-pulse" aria-hidden="true" />
+                      <span className="hero-run-label">Ready to execute</span>
+                      <button
+                        className="hero-run-button"
+                        type="button"
+                        onClick={() => setHeroLaunched(true)}
+                      >
+                        RUN <span aria-hidden="true">↗</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
-              <div>
-                <span>STUDYING</span>
-                <strong>COMPUTER SCIENCE</strong>
+            ) : (
+              <div className="hero-normal-content">
+                <p className="eyebrow hero-eyebrow">
+                  <span className="status-dot" />
+                  {profile.role.toUpperCase()}
+                </p>
+
+                <h1 id="hero-title">
+                  Abhinandana
+                  <span className="hero-surname">Bhatta<span className="name-period">.</span></span>
+                </h1>
+
+                <p className="hero-statement">
+                  Building useful software.
+                  <br />
+                  <em>Thinking about what can go wrong.</em>
+                </p>
+
+                <p className="hero-description">{profile.shortAbout}</p>
+
+                <div className="hero-actions">
+                  <a className="button button-dark" href="#work">
+                    EXPLORE SELECTED WORK <span aria-hidden="true">↘</span>
+                  </a>
+                  <a className="text-link" href="#contact">
+                    GET IN TOUCH <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+
+                <div className="hero-facts">
+                  <div>
+                    <span>BASED IN</span>
+                    <strong>DAVANGERE, INDIA</strong>
+                  </div>
+                  <div>
+                    <span>STUDYING</span>
+                    <strong>COMPUTER SCIENCE</strong>
+                  </div>
+                  <div>
+                    <span>CURRENTLY</span>
+                    <strong>3RD SEMESTER</strong>
+                  </div>
+                </div>
               </div>
-              <div>
-                <span>CURRENTLY</span>
-                <strong>3RD SEMESTER</strong>
-              </div>
-            </div>
+            )}
           </div>
 
           <figure className="hero-portrait">
