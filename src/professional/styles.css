@@ -2231,3 +2231,66 @@ img { display: block; max-width: 100%; }
     object-position: center 34%;
   }
 }
+
+
+/* Small personal easter egg: C++ eyebrow and timed DOB decoding. */
+.hero-eyebrow { gap: 9px; }
+.hero-eyebrow > span:first-child { font-size: 11px; line-height: 1; }
+.hero-eyebrow code {
+  color: #666b58;
+  font: 9px/1.6 var(--mono);
+  letter-spacing: .015em;
+  white-space: nowrap;
+}
+.profile-lead-column { min-width: 0; }
+.profile-dob {
+  display: inline-grid;
+  justify-items: start;
+  gap: 7px;
+  max-width: 100%;
+  margin-top: 29px;
+  padding: 11px 13px;
+  border: 1px solid rgba(20,20,20,.12);
+  border-radius: 7px;
+  color: #45483d;
+  background: rgba(255,255,255,.48);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.profile-dob:hover,
+.profile-dob:focus-visible {
+  border-color: rgba(126,153,0,.42);
+  background: #fff;
+  outline: none;
+}
+.profile-dob:focus-visible {
+  box-shadow: 0 0 0 3px rgba(214,255,56,.32);
+}
+.profile-dob-label,
+.profile-dob-hint {
+  color: #96988d;
+  font: 8px/1.4 var(--mono);
+  letter-spacing: .1em;
+}
+.profile-dob code {
+  color: #252820;
+  font: 10px/1.5 var(--mono);
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+.profile-dob-hint { color: #a2a58f; }
+@media (max-width: 700px) {
+  .hero-eyebrow { align-items: flex-start; }
+  .hero-eyebrow code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 8px;
+  }
+  .profile-dob { margin-top: 22px; }
+  .profile-dob code { font-size: clamp(8px, 2.4vw, 10px); }
+}
+@media (max-width: 390px) {
+  .profile-dob { max-width: 100%; padding: 10px 11px; }
+  .profile-dob code { font-size: 8px; letter-spacing: 0; }
+}

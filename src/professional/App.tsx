@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GithubActivity } from "./GithubActivity";
 import {
   education,
@@ -30,7 +30,28 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [heroLaunched, setHeroLaunched] = useState(false);
   const [bootChars, setBootChars] = useState(0);
+  const [dobVisible, setDobVisible] = useState(false);
+  const dobRevealTimer = useRef<number | null>(null);
   const year = new Date().getFullYear();
+
+  const revealDob = () => {
+    setDobVisible(true);
+    if (dobRevealTimer.current !== null) {
+      window.clearTimeout(dobRevealTimer.current);
+    }
+    dobRevealTimer.current = window.setTimeout(() => {
+      setDobVisible(false);
+      dobRevealTimer.current = null;
+    }, 3000);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (dobRevealTimer.current !== null) {
+        window.clearTimeout(dobRevealTimer.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -141,7 +162,7 @@ export default function App() {
               <div className="hero-normal-content">
                 <p className="eyebrow hero-eyebrow">
                   <span aria-hidden="true">☠️</span>
-                  CYBERSECURITY IN MY BLOODSTREAM
+                  <code>std::string cybersecurity = "bloodstream";</code>
                 </p>
 
                 <h1 id="hero-title">
@@ -199,9 +220,28 @@ export default function App() {
         <section className="content-section profile-section" id="about">
           <SectionHeading number="01" label="A LITTLE CONTEXT" title="Engineering with intent." />
           <div className="profile-grid">
-            <p className="profile-lead">
-              I enjoy turning ideas into working products — and understanding the engineering decisions that make them dependable.
-            </p>
+            <div className="profile-lead-column">
+              <p className="profile-lead">
+                I enjoy turning ideas into working products — and understanding the engineering decisions that make them dependable.
+              </p>
+              <button
+                className="profile-dob"
+                type="button"
+                onMouseEnter={revealDob}
+                onFocus={revealDob}
+                onClick={revealDob}
+                aria-label={dobVisible ? "Date of birth: 03-11-2007" : "Hover or tap to reveal date of birth"}
+                title="Hover or tap to reveal for 3 seconds"
+              >
+                <span className="profile-dob-label">DOB // ENCODED</span>
+                <code aria-live="polite">
+                  {dobVisible
+                    ? "03-11-2007"
+                    : "00000011-00001011-0000011111010111"}
+                </code>
+                <span className="profile-dob-hint">{dobVisible ? "IDENTIFIED" : "HOVER / TAP TO DECODE"}</span>
+              </button>
+            </div>
             <div className="profile-copy">
               <p>{profile.about}</p>
               <div className="profile-details">
