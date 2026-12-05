@@ -2408,3 +2408,32 @@ img { display: block; max-width: 100%; }
   .unscripted-bridge-link { width: 100%; min-width: 0; padding: 16px; }
   .unscripted-bridge-index { grid-column: 1; justify-self: start; }
 }
+
+
+/* Dedicated close control inside the open navigation drawer. */
+.side-menu-close {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  margin: -7px -7px -7px 14px;
+  padding: 0;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  color: #171717;
+  background: #f7f7f5;
+  font: 400 25px/1 var(--mono);
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.side-menu-close:hover {
+  color: #fff;
+  background: #171717;
+  border-color: #171717;
+  transform: rotate(90deg);
+}
+.side-menu-close:focus-visible {
+  outline: 2px solid #a8c900;
+  outline-offset: 3px;
+}

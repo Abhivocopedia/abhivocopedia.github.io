@@ -130,6 +130,14 @@ export default function App() {
           <aside className="side-menu" id="portfolio-menu" aria-label="Page navigation">
             <div className="side-menu-head">
               <span className="eyebrow">ON THIS PAGE</span>
+              <button
+                className="side-menu-close"
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={closeMenu}
+              >
+                <span aria-hidden="true">×</span>
+              </button>
             </div>
             <nav className="side-menu-links">
               {menuItems.map((item) => (
