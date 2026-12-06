@@ -353,8 +353,10 @@ export default function App() {
           </div>
 
           <figure className="hero-portrait">
-            <div className="portrait-frame">
-              <img src={profile.photo} alt="Portrait of Abhinandana Bhatta" />
+            <div className="portrait-visual">
+              <div className="portrait-frame">
+                <img src={profile.photo} alt="Portrait of Abhinandana Bhatta" />
+              </div>
             </div>
             <PersonalityTicker />
             {availability && availability.availability_status !== "hidden" && (
