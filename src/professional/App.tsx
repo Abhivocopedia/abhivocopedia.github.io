@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { GithubActivity } from "./GithubActivity";
 import { CertificationsSection } from "./Certifications";
 import { ContactMessageForm } from "./ContactMessageForm";
+import { PrivacyPolicyButton } from "./PrivacyPolicy";
 import { MaintenancePage } from "./MaintenancePage";
 import { getPublicAvailability, getPublicMaintenanceMode, supabaseConfigured, type PortfolioAvailability } from "./supabase";
 import {
@@ -598,6 +599,7 @@ export default function App() {
         <div className="footer-bottom">
           <span>© {year} ABHINANDANA BHATTA</span>
           <span>DESIGNED & BUILT WITH INTENT</span>
+          <PrivacyPolicyButton />
           <nav className="footer-socials" aria-label="Social profiles">
             <a
               href="https://github.com/Abhivocopedia"
