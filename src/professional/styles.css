@@ -4447,27 +4447,6 @@ html body *::-moz-selection {
   outline-offset: 4px;
 }
 
-  display: grid;
-  gap: 7px;
-  margin-top: 23px;
-  padding-top: 17px;
-  border-top: 1px solid rgba(255,255,255,.16);
-}
-  color: #aaa;
-  font: 8px/1.5 var(--mono);
-  letter-spacing: .12em;
-}
-  color: #f0f0ea;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.75;
-}
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  align-items: center;
-}
-
 @media (max-width: 700px) {
   .case-study-dialog {
     width: calc(100vw - 16px);
