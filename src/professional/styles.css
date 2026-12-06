@@ -3665,11 +3665,22 @@ html body *::-moz-selection {
   line-height: 1.85;
 }
 .maintenance-actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: max-content minmax(120px, 150px);
   align-items: center;
-  flex-wrap: wrap;
-  gap: 26px;
+  justify-content: start;
+  column-gap: clamp(18px, 3vw, 34px);
+  row-gap: 0;
   margin-top: 32px;
+}
+.maintenance-action-primary {
+  min-width: 0;
+  align-self: center;
+}
+.maintenance-player {
+  width: 100%;
+  min-width: 0;
+  align-self: center;
 }
 .maintenance-action-primary {
   display: grid;
@@ -4601,11 +4612,17 @@ html body *::-moz-selection {
 }
 @media (max-width: 650px) {
   .maintenance-actions {
-    align-items: flex-start;
-    gap: 20px;
+    grid-template-columns: minmax(0, max-content) minmax(105px, 130px);
+    align-items: center;
+    column-gap: clamp(12px, 4vw, 20px);
+    width: 100%;
+  }
+  .maintenance-action-primary {
+    align-self: center;
   }
   .maintenance-player {
-    width: 130px;
+    width: 100%;
+    align-self: center;
   }
   .maintenance-music-visualizer {
     min-height: 25px;
