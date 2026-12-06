@@ -4585,8 +4585,14 @@ html body *::-moz-selection {
 }
 .maintenance-track-marquee-text {
   display: inline-block;
+  width: max-content;
   min-width: 100%;
   text-align: center;
+  animation: maintenance-track-scroll 9s linear infinite;
+}
+@keyframes maintenance-track-scroll {
+  0%, 12% { transform: translateX(0); }
+  88%, 100% { transform: translateX(calc(-100% + 150px)); }
 }
 .maintenance-track-marquee-text i {
   padding: 0 .55em;

@@ -70,9 +70,10 @@ export function MaintenancePage() {
 
     const handlePlay = () => setIsPlaying(true);
     const handlePause = () => setIsPlaying(false);
-    const handleScreenTouch = () => {
-      // Any real touch/click anywhere on the maintenance page can start playback.
-      // The speaker button remains the only control for muting/unmuting.
+    const handleScreenTouch = (event: PointerEvent) => {
+      // Any real touch/click anywhere can start playback; the dedicated player button controls pause.
+      const target = event.target;
+      if (target instanceof Element && target.closest(".maintenance-play-toggle")) return;
       audio.volume = 0.75;
       audio.muted = false;
       void audioContextRef.current?.resume();
