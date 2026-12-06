@@ -283,6 +283,11 @@ html, body, .portfolio-shell, .portfolio-shell * {
   max-width: 330px;
   margin: 0;
 }
+.portrait-visual {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
 @property --portrait-runner-angle {
   syntax: "<angle>";
   inherits: false;
@@ -290,7 +295,7 @@ html, body, .portfolio-shell, .portfolio-shell * {
 }
 
 /* Soft neon bloom: wider outside the frame, with its inner edge tucked beneath the portrait. */
-.hero-portrait::before {
+.portrait-visual::before {
   content: "";
   position: absolute;
   inset: -8px;
@@ -318,7 +323,7 @@ html, body, .portfolio-shell, .portfolio-shell * {
 }
 
 /* Crisp 4px runner sits on the photo edge: half is hidden under the image, half sits outside. */
-.hero-portrait::after {
+.portrait-visual::after {
   content: "";
   position: absolute;
   inset: -2px;
@@ -357,8 +362,8 @@ html, body, .portfolio-shell, .portfolio-shell * {
   border: 1px solid #dfdfdf;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-portrait::before,
-  .hero-portrait::after { animation: none; }
+  .portrait-visual::before,
+  .portrait-visual::after { animation: none; }
 }
 .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 34%; filter: none; transition: transform .7s; }
 .portrait-frame:hover img { filter: none; transform: scale(1.025); }
@@ -3141,7 +3146,7 @@ html body *::-moz-selection {
 .cert-logout-button,
 .cert-quiet-button,
 .cert-delete-button {
-  min-height: 34px;
+  min-height: 40px;
   padding: 0 11px;
   border: 1px solid #dcdcd5;
   border-radius: 2px;
@@ -4108,7 +4113,7 @@ html body *::-moz-selection {
   margin-top: 12px;
   padding: 0 3px;
   color: #737373;
-  font: 9px/1.65 var(--mono);
+  font: 11px/1.55 var(--mono);
   letter-spacing: .015em;
   text-align: center;
 }
