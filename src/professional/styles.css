@@ -4436,11 +4436,6 @@ html body *::-moz-selection {
 .case-study-quality {
   padding-bottom: 25px;
 }
-.case-study-quality .case-study-audit-disclosure {
-  margin-top: 10px !important;
-  color: #929288 !important;
-  font-size: 9px !important;
-}
 .case-study-dialog-footer {
   display: flex;
   align-items: center;

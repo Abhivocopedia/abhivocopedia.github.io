@@ -64,7 +64,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     repositoryUrl: "https://github.com/Abhivocopedia/TrustRadar",
     qualityNote:
-      "The repository documents input boundaries, provider failure states and detection limitations. This review did not produce a fresh Lighthouse score or a full screen-reader audit; use the live audit links below for current measurements."
+      "The repository documents input boundaries, provider failure states and detection limitations. This review did not produce a fresh Lighthouse score or a full screen-reader audit, so no numeric quality result is claimed here."
   },
   VanishDrop: {
     eyebrow: "INDEPENDENT · EPHEMERAL FILE SHARING",
@@ -249,15 +249,6 @@ export function ProjectCaseStudyButton({ project }: { project: Project }) {
 
   if (!study) return null;
 
-  const mobileAuditUrl =
-    "https://pagespeed.web.dev/analysis?url=" +
-    encodeURIComponent(project.liveUrl) +
-    "&form_factor=mobile";
-  const desktopAuditUrl =
-    "https://pagespeed.web.dev/analysis?url=" +
-    encodeURIComponent(project.liveUrl) +
-    "&form_factor=desktop";
-
   return (
     <>
       <button
@@ -375,17 +366,6 @@ export function ProjectCaseStudyButton({ project }: { project: Project }) {
               <p className="case-study-section-kicker">06 / QUALITY & VERIFICATION</p>
               <h3>Measure the live experience.</h3>
               <p>{study.qualityNote}</p>
-              <p className="case-study-audit-disclosure">
-                No numeric Lighthouse, accessibility or performance score is published in this case study because a reproducible run was not captured during this review. The links open Google PageSpeed Insights for a fresh assessment of the deployed URL.
-              </p>
-              <div className="case-study-resource-links">
-                <a href={mobileAuditUrl} target="_blank" rel="noopener noreferrer">
-                  RUN MOBILE AUDIT <span aria-hidden="true">↗</span>
-                </a>
-                <a href={desktopAuditUrl} target="_blank" rel="noopener noreferrer">
-                  RUN DESKTOP AUDIT <span aria-hidden="true">↗</span>
-                </a>
-              </div>
             </section>
 
             <div className="case-study-dialog-footer">
