@@ -72,9 +72,9 @@ export function MaintenancePage() {
 
     const handlePlay = () => setIsPlaying(true);
     const handlePause = () => setIsPlaying(false);
-    const handleFirstTouch = (event: PointerEvent) => {
-      const target = event.target;
-      if (target instanceof Element && target.closest(".maintenance-music-toggle")) return;
+    const handleScreenTouch = () => {
+      // Any real touch/click anywhere on the maintenance page can start playback.
+      // The speaker button remains the only control for muting/unmuting.
       if (isMutedRef.current) return;
       audio.volume = 0.75;
       audio.muted = false;
@@ -87,7 +87,7 @@ export function MaintenancePage() {
     };
     audio.addEventListener("play", handlePlay);
     audio.addEventListener("pause", handlePause);
-    window.addEventListener("pointerdown", handleFirstTouch, { once: true });
+    window.addEventListener("pointerdown", handleScreenTouch);
     void audio.play().catch(() => {
       // Browsers may block audible autoplay until the visitor interacts with the page.
     });
@@ -96,7 +96,7 @@ export function MaintenancePage() {
       window.cancelAnimationFrame(animationFrame);
       audio.removeEventListener("play", handlePlay);
       audio.removeEventListener("pause", handlePause);
-      window.removeEventListener("pointerdown", handleFirstTouch);
+      window.removeEventListener("pointerdown", handleScreenTouch);
       source?.disconnect();
       void audioContextRef.current?.close();
       audioContextRef.current = null;
