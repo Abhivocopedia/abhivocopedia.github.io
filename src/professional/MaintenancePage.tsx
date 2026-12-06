@@ -12,16 +12,76 @@ declare global {
 
 export function MaintenancePage() {
   const musicRef = useRef<HTMLAudioElement | null>(null);
+  const visualizerBarsRef = useRef<HTMLSpanElement[]>([]);
+  const audioContextRef = useRef<AudioContext | null>(null);
   const [isMuted, setIsMuted] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const audio = musicRef.current;
     if (!audio) return;
     audio.volume = 0.75;
     audio.muted = false;
+
+    const AudioContextClass = window.AudioContext;
+    let analyser: AnalyserNode | null = null;
+    let animationFrame = 0;
+    let source: MediaElementAudioSourceNode | null = null;
+
+    if (AudioContextClass) {
+      try {
+        const context = new AudioContextClass();
+        const audioAnalyser = context.createAnalyser();
+        audioAnalyser.fftSize = 64;
+        audioAnalyser.smoothingTimeConstant = 0.78;
+        source = context.createMediaElementSource(audio);
+        source.connect(audioAnalyser);
+        audioAnalyser.connect(context.destination);
+        audioContextRef.current = context;
+        analyser = audioAnalyser;
+      } catch {
+        // The audio still works if Web Audio analysis is unavailable.
+      }
+    }
+
+    const frequencies = analyser ? new Uint8Array(analyser.frequencyBinCount) : null;
+    const draw = () => {
+      if (analyser && frequencies && !audio.paused && !audio.muted) {
+        analyser.getByteFrequencyData(frequencies);
+        visualizerBarsRef.current.forEach((bar, index) => {
+          if (!bar) return;
+          const bin = Math.min(frequencies.length - 1, Math.floor(index * frequencies.length / visualizerBarsRef.current.length));
+          const level = frequencies[bin] / 255;
+          bar.style.height = `${2 + level * 10}px`;
+          bar.style.opacity = `${0.35 + level * 0.65}`;
+        });
+      } else {
+        visualizerBarsRef.current.forEach((bar) => {
+          if (!bar) return;
+          bar.style.height = "2px";
+          bar.style.opacity = "0.28";
+        });
+      }
+      animationFrame = window.requestAnimationFrame(draw);
+    };
+    animationFrame = window.requestAnimationFrame(draw);
+
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
+    audio.addEventListener("play", handlePlay);
+    audio.addEventListener("pause", handlePause);
     void audio.play().catch(() => {
       // Browsers may block audible autoplay until the visitor interacts with the page.
     });
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      audio.removeEventListener("play", handlePlay);
+      audio.removeEventListener("pause", handlePause);
+      source?.disconnect();
+      void audioContextRef.current?.close();
+      audioContextRef.current = null;
+    };
   }, []);
 
   function toggleMusic() {
@@ -31,6 +91,7 @@ export function MaintenancePage() {
     if (audio.paused) {
       audio.muted = false;
       setIsMuted(false);
+      void audioContextRef.current?.resume();
       void audio.play().catch(() => {
         // Playback remains available through the browser's normal media controls.
       });
@@ -40,6 +101,7 @@ export function MaintenancePage() {
     const nextMuted = !audio.muted;
     audio.muted = nextMuted;
     setIsMuted(nextMuted);
+    if (!nextMuted) void audioContextRef.current?.resume();
   }
 
   function openDeveloperConnect() {
@@ -106,6 +168,19 @@ export function MaintenancePage() {
             <span className="maintenance-back-note">BACK SOON · BUILDING WITH INTENT</span>
           </div>
         </section>
+
+        <div
+          className={`maintenance-music-visualizer${isPlaying && !isMuted ? " is-active" : ""}`}
+          role="img"
+          aria-label={isPlaying && !isMuted ? "Music playing" : "Music paused"}
+        >
+          {Array.from({ length: 18 }, (_, index) => (
+            <span
+              key={index}
+              ref={(element) => { visualizerBarsRef.current[index] = element!; }}
+            />
+          ))}
+        </div>
 
         <footer className="maintenance-footer">
           <span>ABHINANDANA BHATTA</span>

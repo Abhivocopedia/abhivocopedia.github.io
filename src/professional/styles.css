@@ -4501,8 +4501,8 @@ html body *::-moz-selection {
   z-index: 10;
   right: max(22px, env(safe-area-inset-right));
   bottom: max(22px, env(safe-area-inset-bottom));
-  width: 46px;
-  height: 46px;
+  width: 35px;
+  height: 35px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -4527,8 +4527,8 @@ html body *::-moz-selection {
   outline-offset: 4px;
 }
 .maintenance-music-toggle svg {
-  width: 19px;
-  height: 19px;
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -4537,4 +4537,46 @@ html body *::-moz-selection {
 }
 @media (prefers-reduced-motion: reduce) {
   .maintenance-music-toggle { transition: none; }
+}
+
+
+/* Compact live audio visualizer — maintenance page only. */
+.maintenance-music-visualizer {
+  position: absolute;
+  right: 5px;
+  bottom: 150px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  opacity: .58;
+  pointer-events: none;
+}
+.maintenance-music-visualizer span {
+  width: 2px;
+  height: 2px;
+  display: block;
+  border-radius: 99px;
+  background: #caff28;
+  box-shadow: 0 0 5px rgba(202,255,40,.2);
+  transition: height 70ms linear, opacity 70ms linear;
+}
+.maintenance-music-visualizer.is-active {
+  opacity: .82;
+}
+@media (max-width: 650px) {
+  .maintenance-music-toggle {
+    right: max(22px, env(safe-area-inset-right));
+    bottom: max(22px, env(safe-area-inset-bottom));
+    width: 35px;
+    height: 35px;
+  }
+  .maintenance-music-visualizer {
+    right: 2px;
+    bottom: 150px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maintenance-music-visualizer span { transition: none; }
 }
