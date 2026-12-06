@@ -3,6 +3,7 @@ import { GithubActivity } from "./GithubActivity";
 import { CertificationsSection } from "./Certifications";
 import { ContactMessageForm } from "./ContactMessageForm";
 import { PrivacyPolicyButton } from "./PrivacyPolicy";
+import { PersonalityTicker } from "./PersonalityTicker";
 import { MaintenancePage } from "./MaintenancePage";
 import { getPublicAvailability, getPublicMaintenanceMode, supabaseConfigured, type PortfolioAvailability } from "./supabase";
 import {
@@ -355,6 +356,7 @@ export default function App() {
             <div className="portrait-frame">
               <img src={profile.photo} alt="Portrait of Abhinandana Bhatta" />
             </div>
+            <PersonalityTicker />
             {availability && availability.availability_status !== "hidden" && (
               <span className="portrait-availability" aria-label={"Availability: " + AVAILABILITY_LABELS[availability.availability_status]}>
                 {AVAILABILITY_LABELS[availability.availability_status]}
