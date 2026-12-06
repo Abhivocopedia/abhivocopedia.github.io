@@ -14,6 +14,7 @@ export function MaintenancePage() {
   const musicRef = useRef<HTMLAudioElement | null>(null);
   const visualizerBarsRef = useRef<HTMLSpanElement[]>([]);
   const audioContextRef = useRef<AudioContext | null>(null);
+  const isMutedRef = useRef(false);
   const [isMuted, setIsMuted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -32,8 +33,10 @@ export function MaintenancePage() {
       try {
         const context = new AudioContextClass();
         const audioAnalyser = context.createAnalyser();
-        audioAnalyser.fftSize = 64;
-        audioAnalyser.smoothingTimeConstant = 0.78;
+        audioAnalyser.fftSize = 256;
+        audioAnalyser.minDecibels = -88;
+        audioAnalyser.maxDecibels = -18;
+        audioAnalyser.smoothingTimeConstant = 0.62;
         source = context.createMediaElementSource(audio);
         source.connect(audioAnalyser);
         audioAnalyser.connect(context.destination);
@@ -50,10 +53,11 @@ export function MaintenancePage() {
         analyser.getByteFrequencyData(frequencies);
         visualizerBarsRef.current.forEach((bar, index) => {
           if (!bar) return;
-          const bin = Math.min(frequencies.length - 1, Math.floor(index * frequencies.length / visualizerBarsRef.current.length));
-          const level = frequencies[bin] / 255;
-          bar.style.height = `${2 + level * 10}px`;
-          bar.style.opacity = `${0.35 + level * 0.65}`;
+          const progress = index / Math.max(1, visualizerBarsRef.current.length - 1);
+          const bin = Math.min(frequencies.length - 1, Math.max(1, Math.floor(Math.pow(progress, 1.7) * (frequencies.length - 1))));
+          const level = Math.max(0, (frequencies[bin] - 18) / 210);
+          bar.style.height = `${3 + level * 20}px`;
+          bar.style.opacity = `${0.5 + level * 0.5}`;
         });
       } else {
         visualizerBarsRef.current.forEach((bar) => {
@@ -68,8 +72,22 @@ export function MaintenancePage() {
 
     const handlePlay = () => setIsPlaying(true);
     const handlePause = () => setIsPlaying(false);
+    const handleFirstTouch = (event: PointerEvent) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest(".maintenance-music-toggle")) return;
+      if (isMutedRef.current) return;
+      audio.volume = 0.75;
+      audio.muted = false;
+      void audioContextRef.current?.resume();
+      if (audio.paused) {
+        void audio.play().catch(() => {
+          // Some browsers still require a direct play-button gesture.
+        });
+      }
+    };
     audio.addEventListener("play", handlePlay);
     audio.addEventListener("pause", handlePause);
+    window.addEventListener("pointerdown", handleFirstTouch, { once: true });
     void audio.play().catch(() => {
       // Browsers may block audible autoplay until the visitor interacts with the page.
     });
@@ -78,6 +96,7 @@ export function MaintenancePage() {
       window.cancelAnimationFrame(animationFrame);
       audio.removeEventListener("play", handlePlay);
       audio.removeEventListener("pause", handlePause);
+      window.removeEventListener("pointerdown", handleFirstTouch);
       source?.disconnect();
       void audioContextRef.current?.close();
       audioContextRef.current = null;
@@ -90,6 +109,7 @@ export function MaintenancePage() {
 
     if (audio.paused) {
       audio.muted = false;
+      isMutedRef.current = false;
       setIsMuted(false);
       void audioContextRef.current?.resume();
       void audio.play().catch(() => {
@@ -100,6 +120,7 @@ export function MaintenancePage() {
 
     const nextMuted = !audio.muted;
     audio.muted = nextMuted;
+    isMutedRef.current = nextMuted;
     setIsMuted(nextMuted);
     if (!nextMuted) void audioContextRef.current?.resume();
   }
