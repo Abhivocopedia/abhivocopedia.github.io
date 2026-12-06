@@ -4,7 +4,7 @@ import { CertificationsSection } from "./Certifications";
 import { ContactMessageForm } from "./ContactMessageForm";
 import { PrivacyPolicyButton } from "./PrivacyPolicy";
 import { PersonalityTicker } from "./PersonalityTicker";
-import { ProjectCaseStudyButton, ProjectRecognitionSection } from "./ProjectCaseStudies";
+import { ProjectCaseStudyButton } from "./ProjectCaseStudies";
 import { MaintenancePage } from "./MaintenancePage";
 import { getPublicAvailability, getPublicMaintenanceMode, supabaseConfigured, type PortfolioAvailability } from "./supabase";
 import {
@@ -20,11 +20,10 @@ const menuItems = [
   { href: "#about", label: "About me", number: "01" },
   { href: "#engineering", label: "Engineering", number: "02" },
   { href: "#work", label: "Curiosities", number: "03" },
-  { href: "#recognition", label: "Recognition", number: "04" },
-  { href: "#capabilities", label: "Capabilities", number: "05" },
-  { href: "#certifications", label: "Certifications", number: "06" },
-  { href: "#education", label: "Education", number: "07" },
-  { href: "#contact", label: "Contact", number: "08" }
+  { href: "#capabilities", label: "Capabilities", number: "04" },
+  { href: "#certifications", label: "Certifications", number: "05" },
+  { href: "#education", label: "Education", number: "06" },
+  { href: "#contact", label: "Contact", number: "07" }
 ];
 
 const AVAILABILITY_LABELS: Record<PortfolioAvailability["availability_status"], string> = {
@@ -525,11 +524,9 @@ export default function App() {
 
 
 
-        <ProjectRecognitionSection />
-
         <section className="content-section capabilities-section" id="capabilities">
           <SectionHeading
-            number="05"
+            number="04"
             label="TOOLS & TECHNICAL FOUNDATION"
             title="My working toolkit."
             description="Technologies and security concepts reflected in my current projects and hands-on development."
@@ -561,7 +558,7 @@ export default function App() {
 
         <section className="content-section education-section" id="education">
           <SectionHeading
-            number="07"
+            number="06"
             label="ACADEMIC BACKGROUND"
             title="The learning journey."
           />
@@ -582,7 +579,7 @@ export default function App() {
 
         <section className="content-section contact-section" id="contact">
           <SectionHeading
-            number="08"
+            number="07"
             label="CONTACT"
             title="Let's connect."
             description="For engineering conversations, collaborations and opportunities to build useful things."

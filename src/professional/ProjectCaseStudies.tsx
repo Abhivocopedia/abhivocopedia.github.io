@@ -380,38 +380,3 @@ export function ProjectCaseStudyButton({ project }: { project: Project }) {
     </>
   );
 }
-
-export function ProjectRecognitionSection() {
-  return (
-    <section className="recognition-section" id="recognition" aria-labelledby="recognition-title">
-      <div className="recognition-inner">
-        <div className="recognition-label">
-          <span>04 / RECOGNITION</span>
-          <span>TEAM THEAPICALYPSE</span>
-        </div>
-        <div className="recognition-content">
-          <div className="award-mark" aria-hidden="true">✳</div>
-          <div>
-            <p className="eyebrow">DSU DEVHACK 2.0 · VULTR BEST BUILD</p>
-            <h2 id="recognition-title">Best Build.<br /><em>Built together.</em></h2>
-            <p className="recognition-description">
-              Weighnix — a smart home cylinder management system built with TheAPIcalypse. The team received the Vultr Best Build recognition at DSU DevHack 2.0.
-            </p>
-            <div className="recognition-contribution">
-              <span>MY CONTRIBUTION</span>
-              <strong>Team Lead · Hardware Development · Cloud Assistance</strong>
-            </div>
-            <div className="recognition-actions">
-              <a className="recognition-link" href="https://github.com/Abhivocopedia/Weighnix-DSUDEVHACK2.0" target="_blank" rel="noopener noreferrer">
-                EXPLORE WEIGHNIX SOURCE <span aria-hidden="true">↗</span>
-              </a>
-              <a className="recognition-link recognition-link-secondary" href="https://github.com/Abhivocopedia/Abhivocopedia#hack-marathon" target="_blank" rel="noopener noreferrer">
-                VIEW RECOGNITION RECORD <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}

@@ -64,7 +64,7 @@ html, body, .portfolio-shell, .portfolio-shell * {
 .topline-note, .eyebrow, .hero-facts span, .hero-bottomline, .section-heading-number,
 .project-number, .project-category, .project-detail > span, .skill-number,
 .education-number, .education-row time, .approach-topline, .approach-kicker,
-.recognition-label, .contact-row small, .contact-action, .back-top,
+.contact-row small, .contact-action, .back-top,
 .footer-bottom, .portrait-index {
   font-family: var(--mono); font-size: 10px; line-height: 1.5; letter-spacing: .1em;
 }
@@ -257,7 +257,7 @@ html, body, .portfolio-shell, .portfolio-shell * {
 .hero-surname { display: block; font-weight: 500; }
 .name-period { color: #a5c900; }
 .hero-statement { margin: 0; font-size: clamp(22px, 2.6vw, 33px); font-weight: 600; line-height: 1.35; letter-spacing: -.055em; }
-.hero-statement em, .approach-main h2 em, .recognition-content h2 em, .contact-intro h3 em {
+.hero-statement em, .approach-main h2 em, .contact-intro h3 em {
   font-family: var(--serif); font-size: 1.14em; font-weight: 400; letter-spacing: -.035em;
 }
 .hero-statement em { color: #777; }
@@ -632,18 +632,6 @@ html, body, .portfolio-shell, .portfolio-shell * {
 .education-main > span { display: inline-block; margin-top: 7px; color: #999; font-size: 10px; }
 .education-row time { padding-top: 4px; color: #888; text-align: right; font-size: 9px; }
 
-.recognition-section { background: #141414; color: #fff; }
-.recognition-inner { max-width: var(--page); margin: 0 auto; padding: 38px 34px 65px; }
-.recognition-label { display: flex; justify-content: space-between; padding-bottom: 23px; border-bottom: 1px solid #393939; color: #aaa; font-size: 9px; }
-.recognition-content { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 40px; align-items: start; padding: 57px 0 0; }
-.award-mark { width: 112px; height: 112px; display: grid; place-items: center; border: 1px solid #626262; border-radius: 50%; color: #d4d4d4; font-size: 50px; }
-.recognition-content .eyebrow { margin: 2px 0 17px; color: #bbb; }
-.recognition-content h2 { margin: 0; font-size: clamp(42px, 5vw, 65px); line-height: 1; letter-spacing: -.075em; }
-.recognition-content h2 em { color: #c8c8c8; }
-.recognition-description { max-width: 620px; margin: 21px 0 0; color: #aaa; font-size: 12px; line-height: 1.9; }
-.recognition-link { display: inline-flex; gap: 12px; align-items: center; margin-top: 25px; color: #fff; font: 9px var(--mono); letter-spacing: .1em; }
-.recognition-link:hover { color: var(--lime); }
-.recognition-link span { font-size: 15px; }
 
 .contact-section { padding-top: 112px; padding-bottom: 125px; }
 .contact-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; padding-left: 70px; }
@@ -747,11 +735,6 @@ html, body, .portfolio-shell, .portfolio-shell * {
   .education-row time { grid-column: 2; padding-top: 0; text-align: left; }
   .education-main h3 { font-size: 15px; }
   .education-main p { font-size: 11px; }
-  .recognition-inner { padding: 28px 21px 42px; }
-  .recognition-content { grid-template-columns: 1fr; gap: 24px; padding-top: 37px; }
-  .award-mark { width: 68px; height: 68px; font-size: 33px; }
-  .recognition-content h2 { font-size: 47px; }
-  .recognition-description { font-size: 11px; }
   .contact-layout { grid-template-columns: 1fr; gap: 31px; padding-left: 41px; }
   .contact-intro h3 { font-size: 48px; }
   .contact-row { grid-template-columns: 30px minmax(0,1fr) auto; gap: 9px; padding: 9px 10px; min-height: 61px; }
@@ -4464,34 +4447,26 @@ html body *::-moz-selection {
   outline-offset: 4px;
 }
 
-/* Recognition band — the award belongs to the team, with individual work stated separately. */
-.recognition-contribution {
   display: grid;
   gap: 7px;
   margin-top: 23px;
   padding-top: 17px;
   border-top: 1px solid rgba(255,255,255,.16);
 }
-.recognition-contribution span {
   color: #aaa;
   font: 8px/1.5 var(--mono);
   letter-spacing: .12em;
 }
-.recognition-contribution strong {
   color: #f0f0ea;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.75;
 }
-.recognition-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
   align-items: center;
 }
-.recognition-link-secondary { color: #bcbcbc; }
-.recognition-link-secondary:hover { color: var(--lime); }
-.recognition-content .recognition-link span { color: var(--lime); }
 
 @media (max-width: 700px) {
   .case-study-dialog {
@@ -4513,10 +4488,6 @@ html body *::-moz-selection {
   .case-study-resource-links { display: grid; grid-template-columns: minmax(0,1fr); }
   .case-study-resource-links a { justify-content: space-between; }
   .case-study-dialog-footer { align-items: flex-start; flex-direction: column; }
-  .recognition-content { grid-template-columns: minmax(0,1fr); gap: 21px; padding-top: 35px; }
-  .award-mark { width: 76px; height: 76px; font-size: 35px; }
-  .recognition-inner { padding: 30px 20px 46px; }
-  .recognition-actions { align-items: flex-start; flex-direction: column; gap: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project-case-open,
