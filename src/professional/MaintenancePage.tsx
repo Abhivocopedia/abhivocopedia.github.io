@@ -190,17 +190,22 @@ export function MaintenancePage() {
           </div>
         </section>
 
-        <div
-          className={`maintenance-music-visualizer${isPlaying && !isMuted ? " is-active" : ""}`}
-          role="img"
-          aria-label={isPlaying && !isMuted ? "Music playing" : "Music paused"}
-        >
-          {Array.from({ length: 18 }, (_, index) => (
-            <span
-              key={index}
-              ref={(element) => { visualizerBarsRef.current[index] = element!; }}
-            />
-          ))}
+        <div className="maintenance-now-playing">
+          <div
+            className={`maintenance-music-visualizer${isPlaying && !isMuted ? " is-active" : ""}`}
+            role="img"
+            aria-label={isPlaying && !isMuted ? "Music playing" : "Music paused"}
+          >
+            {Array.from({ length: 18 }, (_, index) => (
+              <span
+                key={index}
+                ref={(element) => { visualizerBarsRef.current[index] = element!; }}
+              />
+            ))}
+          </div>
+          <div className="maintenance-track-marquee" aria-label="Now playing: Sakura by Eshan Kesari">
+            <span className="maintenance-track-marquee-text">SAKURA <i>·</i> ESHAN KESARI</span>
+          </div>
         </div>
 
         <footer className="maintenance-footer">

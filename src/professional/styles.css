@@ -4569,6 +4569,32 @@ html body *::-moz-selection {
 .maintenance-music-visualizer.is-active {
   opacity: 1;
 }
+.maintenance-now-playing {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+.maintenance-track-marquee {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0 2px 3px;
+  color: rgba(23,23,23,.66);
+  font: 500 9px/1.5 var(--font-mono, monospace);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.maintenance-track-marquee-text {
+  display: inline-block;
+  min-width: 100%;
+  text-align: center;
+}
+.maintenance-track-marquee-text i {
+  padding: 0 .55em;
+  font-style: normal;
+  color: #171717;
+}
 @media (max-width: 650px) {
   .maintenance-music-visualizer {
     min-height: 25px;
