@@ -3900,3 +3900,196 @@ html body *::-moz-selection {
     text-align: left;
   }
 }
+
+
+/* Footer privacy policy dialog — matches the portfolio's paper, ink and lime system. */
+.footer-privacy-trigger {
+  padding: 0;
+  border: 0;
+  color: #a1a1a1;
+  background: transparent;
+  font: 8px/1.5 var(--mono);
+  letter-spacing: .1em;
+  text-align: left;
+  cursor: pointer;
+  transition: color .18s ease;
+}
+.footer-privacy-trigger:hover,
+.footer-privacy-trigger:focus-visible {
+  color: var(--lime);
+}
+.footer-privacy-trigger:focus-visible {
+  outline: 1px solid var(--lime);
+  outline-offset: 5px;
+}
+
+.privacy-dialog {
+  width: min(760px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(84dvh, 780px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #deded8;
+  border-radius: 17px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 30px 100px rgba(0,0,0,.28);
+}
+.privacy-dialog::backdrop {
+  background: rgba(8,9,6,.64);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.privacy-dialog-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(84dvh, 780px);
+}
+.privacy-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(22px, 4vw, 34px) clamp(20px, 4.5vw, 42px) 22px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 94% 6%, rgba(214,255,56,.18), transparent 28%),
+    #fff;
+}
+.privacy-dialog-heading { min-width: 0; }
+.privacy-dialog-heading .eyebrow {
+  margin: 0 0 12px;
+  color: #858585;
+}
+.privacy-dialog-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 400 clamp(34px, 6vw, 51px)/.98 var(--serif);
+  letter-spacing: -.035em;
+}
+.privacy-dialog-heading h2 span { color: #9fbd20; }
+.privacy-dialog-updated {
+  margin: 12px 0 0;
+  color: #898989;
+  font: 8px/1.5 var(--mono);
+  letter-spacing: .08em;
+}
+.privacy-dialog-close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 1px solid #deded8;
+  border-radius: 50%;
+  color: #222;
+  background: #fff;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.privacy-dialog-close:hover {
+  color: #111;
+  border-color: var(--lime);
+  background: var(--lime);
+  transform: rotate(90deg);
+}
+.privacy-dialog-close:focus-visible {
+  outline: 2px solid #a4c900;
+  outline-offset: 3px;
+}
+.privacy-dialog-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px clamp(20px, 4.5vw, 42px) 30px;
+  scrollbar-width: thin;
+  scrollbar-color: #c5d979 #f0f0eb;
+}
+.privacy-dialog-intro {
+  margin: 18px 0 8px;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.85;
+}
+.privacy-policy-section {
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+}
+.privacy-policy-section:last-of-type { border-bottom: 0; }
+.privacy-policy-section h3 {
+  margin: 0 0 8px;
+  color: #1b1b1b;
+  font: 600 12px/1.5 var(--mono);
+  letter-spacing: .025em;
+}
+.privacy-policy-section p,
+.privacy-policy-section li {
+  color: #666;
+  font-size: 11px;
+  line-height: 1.85;
+}
+.privacy-policy-section p { margin: 0; }
+.privacy-policy-section p + p { margin-top: 9px; }
+.privacy-policy-section ul {
+  display: grid;
+  gap: 7px;
+  margin: 9px 0 0;
+  padding-left: 18px;
+}
+.privacy-policy-section a {
+  color: #262626;
+  text-decoration: underline;
+  text-decoration-color: #a7c72b;
+  text-underline-offset: 3px;
+}
+.privacy-policy-section a:hover { color: #718d00; }
+.privacy-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  color: #929292;
+  font: 8px/1.6 var(--mono);
+  letter-spacing: .06em;
+}
+.privacy-dialog-footer a {
+  color: #242424;
+  text-decoration: none;
+}
+.privacy-dialog-footer a:hover { color: #718d00; }
+
+@media (max-width: 700px) {
+  .footer-privacy-trigger {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    font-size: 7px;
+  }
+  .footer-socials { grid-row: 1 / span 3; }
+  .privacy-dialog {
+    width: calc(100vw - 20px);
+    max-height: 88dvh;
+    border-radius: 14px;
+  }
+  .privacy-dialog-panel { max-height: 88dvh; }
+  .privacy-dialog-header { padding: 21px 18px 17px; }
+  .privacy-dialog-content { padding: 6px 18px 23px; }
+  .privacy-dialog-intro { font-size: 11px; }
+  .privacy-policy-section { padding: 16px 0; }
+  .privacy-dialog-footer { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 390px) {
+  .footer-privacy-trigger { grid-row: 3; }
+}
+@media print {
+  .footer-privacy-trigger,
+  .privacy-dialog { display: none !important; }
+}
