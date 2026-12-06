@@ -14,8 +14,6 @@ export function MaintenancePage() {
   const musicRef = useRef<HTMLAudioElement | null>(null);
   const visualizerBarsRef = useRef<HTMLSpanElement[]>([]);
   const audioContextRef = useRef<AudioContext | null>(null);
-  const isMutedRef = useRef(false);
-  const [isMuted, setIsMuted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
@@ -75,7 +73,6 @@ export function MaintenancePage() {
     const handleScreenTouch = () => {
       // Any real touch/click anywhere on the maintenance page can start playback.
       // The speaker button remains the only control for muting/unmuting.
-      if (isMutedRef.current) return;
       audio.volume = 0.75;
       audio.muted = false;
       void audioContextRef.current?.resume();
@@ -108,21 +105,15 @@ export function MaintenancePage() {
     if (!audio) return;
 
     if (audio.paused) {
+      audio.volume = 0.75;
       audio.muted = false;
-      isMutedRef.current = false;
-      setIsMuted(false);
       void audioContextRef.current?.resume();
       void audio.play().catch(() => {
-        // Playback remains available through the browser's normal media controls.
+        // Playback can also be started by tapping anywhere on the page.
       });
-      return;
+    } else {
+      audio.pause();
     }
-
-    const nextMuted = !audio.muted;
-    audio.muted = nextMuted;
-    isMutedRef.current = nextMuted;
-    setIsMuted(nextMuted);
-    if (!nextMuted) void audioContextRef.current?.resume();
   }
 
   function openDeveloperConnect() {
@@ -179,34 +170,48 @@ export function MaintenancePage() {
             Thanks for being patient while things get a little tune-up.
           </p>
           <div className="maintenance-actions">
-            <button
-              className="maintenance-contact-button"
-              type="button"
-              onClick={openDeveloperConnect}
-            >
-              CONTACT ABHI <span aria-hidden="true">↗</span>
-            </button>
-            <span className="maintenance-back-note">BACK SOON · BUILDING WITH INTENT</span>
+            <div className="maintenance-action-primary">
+              <button
+                className="maintenance-contact-button"
+                type="button"
+                onClick={openDeveloperConnect}
+              >
+                CONTACT ABHI <span aria-hidden="true">↗</span>
+              </button>
+              <span className="maintenance-back-note">BACK SOON · BUILDING WITH INTENT</span>
+            </div>
+            <div className="maintenance-player" aria-label="Music player">
+              <div className="maintenance-track-marquee" aria-label="Sakura by Eshan Kesari">
+                <span className="maintenance-track-marquee-text">SAKURA <i>·</i> ESHAN KESARI</span>
+              </div>
+              <div
+                className={`maintenance-music-visualizer${isPlaying ? " is-active" : ""}`}
+                role="img"
+                aria-label={isPlaying ? "Music playing" : "Music paused"}
+              >
+                {Array.from({ length: 18 }, (_, index) => (
+                  <span
+                    key={index}
+                    ref={(element) => { visualizerBarsRef.current[index] = element!; }}
+                  />
+                ))}
+              </div>
+              <button
+                className="maintenance-play-toggle"
+                type="button"
+                onClick={toggleMusic}
+                aria-label={isPlaying ? "Pause music" : "Play music"}
+                title={isPlaying ? "Pause music" : "Play music"}
+              >
+                {isPlaying ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z" /></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" /></svg>
+                )}
+              </button>
+            </div>
           </div>
         </section>
-
-        <div className="maintenance-now-playing">
-          <div
-            className={`maintenance-music-visualizer${isPlaying && !isMuted ? " is-active" : ""}`}
-            role="img"
-            aria-label={isPlaying && !isMuted ? "Music playing" : "Music paused"}
-          >
-            {Array.from({ length: 18 }, (_, index) => (
-              <span
-                key={index}
-                ref={(element) => { visualizerBarsRef.current[index] = element!; }}
-              />
-            ))}
-          </div>
-          <div className="maintenance-track-marquee" aria-label="Now playing: Sakura by Eshan Kesari">
-            <span className="maintenance-track-marquee-text">SAKURA <i>·</i> ESHAN KESARI</span>
-          </div>
-        </div>
 
         <footer className="maintenance-footer">
           <span>ABHINANDANA BHATTA</span>
@@ -215,25 +220,7 @@ export function MaintenancePage() {
         </footer>
       </div>
 
-      <button
-        className="maintenance-music-toggle"
-        type="button"
-        onClick={toggleMusic}
-        aria-label={isMuted ? "Unmute background music" : "Mute background music"}
-        title={isMuted ? "Unmute music" : "Mute music"}
-      >
-        {isMuted ? (
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-            <path d="m17 9 5 6m0-6-5 6" />
-          </svg>
-        ) : (
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-            <path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13" />
-          </svg>
-        )}
-      </button>
+
     </main>
   );
 }
