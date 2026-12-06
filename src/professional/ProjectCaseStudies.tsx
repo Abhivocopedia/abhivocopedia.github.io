@@ -24,6 +24,7 @@ type CaseStudy = {
   evidence: EvidenceLink[];
   repositoryUrl?: string;
   repositoryNote?: string;
+  repositoryVisibilityNote?: string;
   qualityNote: string;
 };
 
@@ -66,30 +67,53 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       "The repository documents input boundaries, provider failure states and detection limitations. This review did not produce a fresh Lighthouse score or a full screen-reader audit; use the live audit links below for current measurements."
   },
   VanishDrop: {
-    eyebrow: "INDEPENDENT · CONTROLLED FILE SHARING",
+    eyebrow: "INDEPENDENT · EPHEMERAL FILE SHARING",
     summary:
-      "A temporary file-sharing application designed around controlled access, expiry and download limits instead of permanent public file links.",
+      "A no-account file-sharing application where each drop is protected by an unguessable link, a configurable download allowance and a six-hour expiry window.",
     context:
-      "The product idea is to make sharing intentionally temporary. The portfolio's engineering record describes access controls around file lifetime and download count, with storage kept private rather than exposing a permanent public object URL.",
+      "VanishDrop is built around temporary access rather than permanent public file links. A sender selects files, chooses a download limit, and shares a generated URL or QR code. The receiver can download through a controlled authorization flow until the configured usage or expiry boundary is reached.",
     architecture: [
-      { title: "Browser upload", detail: "A user selects a file and creates a temporary share." },
-      { title: "Access metadata", detail: "The application stores a SHA-256 token hash and the share's access/expiry controls." },
-      { title: "Private object storage", detail: "The file remains in private storage rather than a public bucket." },
-      { title: "Controlled download", detail: "An expiring signed URL is issued after checks, while download-limit enforcement is handled atomically." }
+      { title: "Next.js + React client", detail: "The upload interface prepares ZIP archives in the browser for multi-file drops and single files larger than 1 MB." },
+      { title: "Share creation API", detail: "A Next.js route generates a 32-byte random token, stores only its SHA-256 hash, validates the upload and writes the file through the server-side Supabase client." },
+      { title: "Private Supabase Storage", detail: "Objects are stored in the non-public vanishdrop bucket under generated paths; share metadata and download limits live in PostgreSQL." },
+      { title: "Download authorization", detail: "The receiver submits the token; the server hashes it, calls the database reservation function and creates a time-limited signed download URL." },
+      { title: "Expiry + cleanup", detail: "The database migration sets a six-hour expires_at default. A Vercel Cron schedule calls the cleanup route daily to process expired share records and storage objects." }
     ],
     decisions: [
-      "Store a hash of the share token rather than treating a raw token as a database lookup value.",
-      "Keep uploaded objects private and use expiring signed URLs for access.",
-      "Enforce download ceilings atomically so concurrent requests cannot independently pass a stale count check.",
-      "Treat expiry and download limits as part of the access model, not merely as interface copy."
+      "Generate 256-bit random share tokens and persist their SHA-256 hashes rather than storing the raw bearer token in the shares table.",
+      "Keep the Storage bucket private and issue signed URLs from the server instead of exposing a public object path.",
+      "Prepare ZIP archives in the browser for multiple files and files above 1 MB, while enforcing a 500 MB aggregate upload limit in the API route.",
+      "Use PostgreSQL row locking in the reservation function to serialize competing download-limit updates; the current API/RPC contract still needs end-to-end verification against the latest migration."
     ],
     contribution:
-      "The portfolio record classifies VanishDrop as an independent project and documents the security-oriented design above. I could not locate its application source repository in the connected GitHub account during this review, so I am not attaching an unverified repository URL or claiming a source-level commit history here.",
-    evidence: [],
-    repositoryNote:
-      "Source repository not linked yet. The public live application is available; the implementation details in this case study are based on the portfolio's existing project record and have not been independently checked against source files.",
+      "The repository is private, but its commit history shows the project being built and iterated under the Abhivocopedia account. The initial implementation added the upload, download, status and receiver flows. Follow-up commits addressed the root download path, mandatory ZIP handling for large files, Vercel Cron scheduling and the final six-hour expiry setting.",
+    evidence: [
+      {
+        label: "Initial VanishDrop implementation",
+        detail: "Introduced the core Next.js application, share API routes, receiver experience, token utilities and Supabase migrations.",
+        href: "https://github.com/Abhivocopedia/vanish-drop/commit/ec58a88596fd8694781098223332dc645b3e6ccb"
+      },
+      {
+        label: "Large-file ZIP handling",
+        detail: "Updated upload flow and ZIP utilities so oversized single-file and multi-file drops are compressed before upload.",
+        href: "https://github.com/Abhivocopedia/vanish-drop/commit/438c256586c7711390f31028378a5451d4a2747b"
+      },
+      {
+        label: "Download flow correction",
+        detail: "Follow-up fix to the download API route.",
+        href: "https://github.com/Abhivocopedia/vanish-drop/commit/e1932bd2850aaa2bbb28a271739952d5c2abb3e3"
+      },
+      {
+        label: "Six-hour expiry update",
+        detail: "Changed the database expiry default from 24 hours to six hours.",
+        href: "https://github.com/Abhivocopedia/vanish-drop/commit/0bb81bdcfea95cc9fdaf6a029cc46af41e20f7d4"
+      }
+    ],
+    repositoryUrl: "https://github.com/Abhivocopedia/vanish-drop",
+    repositoryVisibilityNote:
+      "Private GitHub repository. The link opens for accounts that have been granted repository access.",
     qualityNote:
-      "A code-level accessibility, security and performance audit could not be completed without the source repository. The PageSpeed links run against the live URL and can provide current browser-based Lighthouse results."
+      "This is a source-level architecture review, not a fresh end-to-end production audit. The database reservation contract, scheduled cleanup path and live Supabase behavior still need to be validated together before making stronger guarantees about download-limit enforcement or automatic deletion."
   },
   FEELSAFE: {
     eyebrow: "INDEPENDENT · ANONYMOUS FEEDBACK",
@@ -342,6 +366,9 @@ export function ProjectCaseStudyButton({ project }: { project: Project }) {
                   OPEN LIVE APPLICATION <span aria-hidden="true">↗</span>
                 </a>
               </div>
+              {study.repositoryVisibilityNote && (
+                <p className="case-study-repository-note">{study.repositoryVisibilityNote}</p>
+              )}
             </section>
 
             <section className="case-study-section case-study-quality">

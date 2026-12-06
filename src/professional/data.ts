@@ -53,7 +53,7 @@ export const projects = [
     description:
       "A temporary file-sharing application designed around controlled access, expiry and download limits rather than permanent public links.",
     details:
-      "SHA-256 token-hash storage · private object storage · expiring signed URLs · atomic download-limit enforcement",
+      "SHA-256 token hashes · private Supabase Storage · signed download URLs · six-hour share expiry",
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "SHA-256"],
     liveUrl: "https://vanish-drop-av.vercel.app/",
     previewAddress: "vanish-drop-av.vercel.app"
