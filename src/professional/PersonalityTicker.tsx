@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const PERSONALITY_LINES = [
   "Relationship status: Single",
@@ -20,16 +20,48 @@ const PERSONALITY_LINES = [
   "Sleep schedule: segmentation fault"
 ];
 
+function createRandomOrder(previousIndex: number): number[] {
+  const order = PERSONALITY_LINES.map((_, index) => index);
+
+  // Fisher-Yates shuffle: every line appears once before the next shuffle.
+  for (let index = order.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [order[index], order[swapIndex]] = [order[swapIndex], order[index]];
+  }
+
+  // Prevent the last line of one round from repeating at the start of the next.
+  if (order.length > 1 && order[0] === previousIndex) {
+    const swapIndex = 1 + Math.floor(Math.random() * (order.length - 1));
+    [order[0], order[swapIndex]] = [order[swapIndex], order[0]];
+  }
+
+  return order;
+}
+
 export function PersonalityTicker() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(
+    () => Math.floor(Math.random() * PERSONALITY_LINES.length)
+  );
+  const activeIndexRef = useRef(activeIndex);
+  const randomOrderRef = useRef<number[]>([]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
+    randomOrderRef.current = createRandomOrder(activeIndexRef.current);
+
     const intervalId = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % PERSONALITY_LINES.length);
+      if (randomOrderRef.current.length === 0) {
+        randomOrderRef.current = createRandomOrder(activeIndexRef.current);
+      }
+
+      const nextIndex = randomOrderRef.current.shift();
+      if (nextIndex === undefined) return;
+
+      activeIndexRef.current = nextIndex;
+      setActiveIndex(nextIndex);
     }, 2000);
 
     return () => window.clearInterval(intervalId);
