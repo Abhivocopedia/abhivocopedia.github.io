@@ -4093,3 +4093,43 @@ html body *::-moz-selection {
   .footer-privacy-trigger,
   .privacy-dialog { display: none !important; }
 }
+
+
+/* Small rotating personality note, tucked directly beneath the hero portrait. */
+.personality-ticker {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  margin-top: 12px;
+  padding: 0 3px;
+  color: #737373;
+  font: 9px/1.65 var(--mono);
+  letter-spacing: .015em;
+  text-align: center;
+}
+.personality-ticker-dot {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 3px rgba(214,255,56,.16);
+}
+.personality-ticker-line {
+  display: inline-block;
+  min-width: 0;
+  animation: personality-ticker-fade .38s ease both;
+}
+@keyframes personality-ticker-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .personality-ticker-line { animation: none; }
+}
