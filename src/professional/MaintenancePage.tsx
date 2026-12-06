@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "./data";
 
 declare global {
@@ -11,6 +11,37 @@ declare global {
 }
 
 export function MaintenancePage() {
+  const musicRef = useRef<HTMLAudioElement | null>(null);
+  const [isMuted, setIsMuted] = useState(false);
+
+  useEffect(() => {
+    const audio = musicRef.current;
+    if (!audio) return;
+    audio.volume = 0.75;
+    audio.muted = false;
+    void audio.play().catch(() => {
+      // Browsers may block audible autoplay until the visitor interacts with the page.
+    });
+  }, []);
+
+  function toggleMusic() {
+    const audio = musicRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      audio.muted = false;
+      setIsMuted(false);
+      void audio.play().catch(() => {
+        // Playback remains available through the browser's normal media controls.
+      });
+      return;
+    }
+
+    const nextMuted = !audio.muted;
+    audio.muted = nextMuted;
+    setIsMuted(nextMuted);
+  }
+
   function openDeveloperConnect() {
     // The portfolio embeds the real Developer Connect card in its contact section.
     // Maintenance mode uses the same Vercel component in its modal (non-inline) mode.
@@ -43,6 +74,7 @@ export function MaintenancePage() {
 
   return (
     <main className="maintenance-page">
+      <audio ref={musicRef} src="/music.mp3" loop preload="auto" />
       <img className="maintenance-photo" src={profile.photo} alt="" aria-hidden="true" />
       <div className="maintenance-wash" aria-hidden="true" />
       <div className="maintenance-orbit" aria-hidden="true" />
@@ -82,6 +114,25 @@ export function MaintenancePage() {
         </footer>
       </div>
 
+      <button
+        className="maintenance-music-toggle"
+        type="button"
+        onClick={toggleMusic}
+        aria-label={isMuted ? "Unmute background music" : "Mute background music"}
+        title={isMuted ? "Unmute music" : "Mute music"}
+      >
+        {isMuted ? (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            <path d="m17 9 5 6m0-6-5 6" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13" />
+          </svg>
+        )}
+      </button>
     </main>
   );
 }
