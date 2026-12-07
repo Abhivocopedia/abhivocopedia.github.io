@@ -6,6 +6,8 @@ import { PrivacyPolicyButton } from "./PrivacyPolicy";
 import { PersonalityTicker } from "./PersonalityTicker";
 import { ProjectCaseStudyButton } from "./ProjectCaseStudies";
 import { MaintenancePage } from "./MaintenancePage";
+
+type CookieChoice = "all" | "essential";
 import { getPublicAvailability, getPublicMaintenanceMode, supabaseConfigured, type PortfolioAvailability } from "./supabase";
 import {
   education,
@@ -48,6 +50,15 @@ launchPortfolio(engineer);`;
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [cookieChoice, setCookieChoice] = useState<CookieChoice | null>(() => {
+    try {
+      const saved = window.localStorage.getItem("portfolio:cookie-choice");
+      return saved === "all" || saved === "essential" ? saved : null;
+    } catch {
+      return null;
+    }
+  });
+  const [cookieNoticeVisible, setCookieNoticeVisible] = useState(false);
   const [hasPublishedCertificates, setHasPublishedCertificates] = useState(false);
   const [availability, setAvailability] = useState<PortfolioAvailability | null>(null);
   const [maintenanceStatus, setMaintenanceStatus] = useState<"checking" | "active" | "inactive">(
@@ -58,6 +69,54 @@ export default function App() {
   const [dobVisible, setDobVisible] = useState(false);
   const dobRevealTimer = useRef<number | null>(null);
   const year = new Date().getFullYear();
+
+
+  useEffect(() => {
+    if (cookieChoice !== null) return;
+
+    const projectsSection = document.getElementById("work");
+    if (!projectsSection || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setCookieNoticeVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.18 });
+
+    observer.observe(projectsSection);
+    return () => observer.disconnect();
+  }, [cookieChoice]);
+
+  useEffect(() => {
+    if (cookieChoice !== "all") return;
+
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[data-source="abhivocopedia"][src="https://developer-connect-steel.vercel.app/developer-connect.js"]'
+    );
+    if (existing) return;
+
+    const script = document.createElement("script");
+    script.src = "https://developer-connect-steel.vercel.app/developer-connect.js";
+    script.async = true;
+    script.dataset.source = "abhivocopedia";
+    script.dataset.inlineSelector = "#developer-contact-card";
+    document.head.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+  }, [cookieChoice]);
+
+  const saveCookieChoice = (choice: CookieChoice) => {
+    try {
+      window.localStorage.setItem("portfolio:cookie-choice", choice);
+    } catch {
+      // The preference still applies for this visit if browser storage is unavailable.
+    }
+    setCookieChoice(choice);
+    setCookieNoticeVisible(false);
+  };
 
   const handleCertificateAvailabilityChange = useCallback((available: boolean) => {
     setHasPublishedCertificates(available);
@@ -595,6 +654,32 @@ export default function App() {
         </section>
         <GithubActivity />
       </main>
+
+
+      {cookieNoticeVisible && cookieChoice === null && (
+        <aside className="cookie-consent" aria-label="Cookie and privacy choices">
+          <div className="cookie-consent-topline">
+            <span className="cookie-consent-mark" aria-hidden="true">◈</span>
+            <span>YOUR PRIVACY · YOUR CALL</span>
+          </div>
+          <h2>A little data, on your terms<span>.</span></h2>
+          <p>
+            This portfolio does not set advertising or analytics cookies.
+            Essential browser storage remembers your choice. The optional
+            Developer Connect card loads only if you allow external services;
+            that provider may use its own storage.
+          </p>
+          <div className="cookie-consent-actions">
+            <button type="button" className="cookie-consent-accept" onClick={() => saveCookieChoice("all")}>
+              ACCEPT ALL
+            </button>
+            <button type="button" className="cookie-consent-essential" onClick={() => saveCookieChoice("essential")}>
+              ESSENTIAL ONLY
+            </button>
+          </div>
+          <span className="cookie-consent-footnote">CHANGE OF MIND? CLEAR THIS SITE'S STORAGE TO SEE THIS AGAIN.</span>
+        </aside>
+      )}
 
       <footer className="site-footer">
         <div className="footer-top">
