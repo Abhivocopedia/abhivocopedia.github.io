@@ -650,27 +650,23 @@ export default function App() {
 
 
       {cookieNoticeVisible && cookieChoice === null && (
-        <aside className="cookie-consent" aria-label="Cookie and privacy choices">
-          <div className="cookie-consent-topline">
-            <span className="cookie-consent-mark" aria-hidden="true">◈</span>
-            <span>YOUR PRIVACY · YOUR CALL</span>
+        <aside className="cookie-consent" aria-label="Cookie preferences">
+          <div className="cookie-consent-heading">
+            <span className="cookie-consent-mark" aria-hidden="true">🍪</span>
+            <div>
+              <span className="cookie-consent-topline">COOKIE PREFERENCES</span>
+              <h2>Your choice, your call<span>.</span></h2>
+            </div>
           </div>
-          <h2>A little data, on your terms<span>.</span></h2>
-          <p>
-            This portfolio does not set advertising or analytics cookies.
-            Essential browser storage remembers your choice. The optional
-            Developer Connect card loads only if you allow external services;
-            that provider may use its own storage.
-          </p>
+          <p>Allow optional embeds, or keep things essential.</p>
           <div className="cookie-consent-actions">
             <button type="button" className="cookie-consent-accept" onClick={() => saveCookieChoice("all")}>
-              ACCEPT ALL
+              ALLOW ALL
             </button>
             <button type="button" className="cookie-consent-essential" onClick={() => saveCookieChoice("essential")}>
               ESSENTIAL ONLY
             </button>
           </div>
-          <span className="cookie-consent-footnote">CHANGE OF MIND? CLEAR THIS SITE'S STORAGE TO SEE THIS AGAIN.</span>
         </aside>
       )}
 
