@@ -75,17 +75,40 @@ export default function App() {
     if (cookieChoice !== null) return;
 
     const projectsSection = document.getElementById("work");
-    if (!projectsSection || !("IntersectionObserver" in window)) return;
+    if (!projectsSection) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
+    let hasTriggered = false;
+    const checkProjectsVisibility = () => {
+      if (hasTriggered) return;
+      const bounds = projectsSection.getBoundingClientRect();
+      if (bounds.top < window.innerHeight * 0.9 && bounds.bottom > 0) {
+        hasTriggered = true;
         setCookieNoticeVisible(true);
-        observer.disconnect();
+        observer?.disconnect();
+        window.removeEventListener("scroll", checkProjectsVisibility);
       }
-    }, { threshold: 0.18 });
+    };
 
-    observer.observe(projectsSection);
-    return () => observer.disconnect();
+    let observer: IntersectionObserver | undefined;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          hasTriggered = true;
+          setCookieNoticeVisible(true);
+          observer?.disconnect();
+          window.removeEventListener("scroll", checkProjectsVisibility);
+        }
+      }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
+      observer.observe(projectsSection);
+    }
+
+    window.addEventListener("scroll", checkProjectsVisibility, { passive: true });
+    checkProjectsVisibility();
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("scroll", checkProjectsVisibility);
+    };
   }, [cookieChoice]);
 
   useEffect(() => {
