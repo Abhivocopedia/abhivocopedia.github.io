@@ -74,41 +74,11 @@ export default function App() {
   useEffect(() => {
     if (cookieChoice !== null) return;
 
-    const projectsSection = document.getElementById("work");
-    if (!projectsSection) return;
+    const timer = window.setTimeout(() => {
+      setCookieNoticeVisible(true);
+    }, 5000);
 
-    let hasTriggered = false;
-    const checkProjectsVisibility = () => {
-      if (hasTriggered) return;
-      const bounds = projectsSection.getBoundingClientRect();
-      if (bounds.top < window.innerHeight * 0.9 && bounds.bottom > 0) {
-        hasTriggered = true;
-        setCookieNoticeVisible(true);
-        observer?.disconnect();
-        window.removeEventListener("scroll", checkProjectsVisibility);
-      }
-    };
-
-    let observer: IntersectionObserver | undefined;
-    if ("IntersectionObserver" in window) {
-      observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          hasTriggered = true;
-          setCookieNoticeVisible(true);
-          observer?.disconnect();
-          window.removeEventListener("scroll", checkProjectsVisibility);
-        }
-      }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
-      observer.observe(projectsSection);
-    }
-
-    window.addEventListener("scroll", checkProjectsVisibility, { passive: true });
-    checkProjectsVisibility();
-
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("scroll", checkProjectsVisibility);
-    };
+    return () => window.clearTimeout(timer);
   }, [cookieChoice]);
 
   useEffect(() => {
