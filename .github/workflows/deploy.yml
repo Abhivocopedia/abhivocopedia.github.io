@@ -2,6 +2,8 @@ name: Deploy Professional Portfolio to GitHub Pages
 # Main owns deployment permissions; professional-master owns the website source.
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
