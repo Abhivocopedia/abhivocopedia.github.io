@@ -196,7 +196,7 @@ export function CertificationsSection({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    VIEW CERTIFICATE <span aria-hidden="true">↗</span>
+                    VIEW CERTIFICATE <span aria-hidden="true"></span>
                   </a>
                 )}
                 {verificationUrl && (
@@ -205,7 +205,7 @@ export function CertificationsSection({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    VERIFY <span aria-hidden="true">↗</span>
+                    VERIFY <span aria-hidden="true"></span>
                   </a>
                 )}
               </div>
@@ -597,7 +597,7 @@ export function CertificationManager() {
             <h1>Certification Manager<span>.</span></h1>
           </div>
           <div className="portfolio-admin-nav">
-            <a className="cert-quiet-button" href="/admin/portfolio">PORTFOLIO INBOX & STATUS ↗</a>
+            <a className="cert-quiet-button" href="/admin/portfolio">PORTFOLIO INBOX & STATUS </a>
             <button className="cert-logout-button" onClick={handleLogout}>SIGN OUT</button>
           </div>
         </header>

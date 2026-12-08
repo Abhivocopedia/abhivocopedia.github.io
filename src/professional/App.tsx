@@ -326,7 +326,7 @@ export default function App() {
                 <a key={item.href} href={item.href} onClick={closeMenu}>
                   <span>{item.number}</span>
                   <strong>{item.label}</strong>
-                  <b aria-hidden="true">↗</b>
+                  <b aria-hidden="true"></b>
                 </a>
               ))}
             </nav>
@@ -342,7 +342,7 @@ export default function App() {
             </a>
             <div className="side-menu-bottom">
               <span>DAVANGERE, INDIA</span>
-              <a href={"mailto:" + profile.email}>LET'S TALK ↗</a>
+              <a href={"mailto:" + profile.email}>LET'S TALK </a>
             </div>
           </aside>
         </>
@@ -380,10 +380,10 @@ export default function App() {
 
                 <div className="hero-actions">
                   <a className="button button-dark" href="#work">
-                    FOLLOW THE THREAD <span aria-hidden="true">↘</span>
+                    FOLLOW THE THREAD <span aria-hidden="true"></span>
                   </a>
                   <a className="text-link" href="#contact">
-                    GET IN TOUCH <span aria-hidden="true">↗</span>
+                    GET IN TOUCH <span aria-hidden="true"></span>
                   </a>
                 </div>
 
@@ -541,7 +541,7 @@ export default function App() {
                   </div>
                   <div className="project-card-actions">
                     <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                      Open live application <span aria-hidden="true">↗</span>
+                      Open live application <span aria-hidden="true"></span>
                     </a>
                     <ProjectCaseStudyButton project={project} />
                     <span className="project-card-action-note">LIVE DEPLOYMENT</span>
@@ -567,7 +567,7 @@ export default function App() {
               rel="noopener noreferrer"
             >
               <span>EXPLORE ABHIUNSCRIPTED</span>
-              <b aria-hidden="true">↗</b>
+              <b aria-hidden="true"></b>
             </a>
             <span className="unscripted-bridge-index" aria-hidden="true">AB / ELSEWHERE</span>
           </div>

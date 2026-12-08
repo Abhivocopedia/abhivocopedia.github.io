@@ -94,7 +94,7 @@ export function ContactMessageForm() {
       </label>
       <div className="portfolio-message-submit-row">
         <button className="button button-dark" type="submit" disabled={sending}>
-          {sending ? "SENDING…" : "SEND MESSAGE"} <span aria-hidden="true">↗</span>
+          {sending ? "SENDING…" : "SEND MESSAGE"} <span aria-hidden="true"></span>
         </button>
         <span>PRIVATE MESSAGE · NOT PUBLICLY DISPLAYED</span>
       </div>

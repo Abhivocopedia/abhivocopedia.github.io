@@ -247,8 +247,8 @@ export function PortfolioAdmin() {
             <p className="cert-admin-intro">Your public status and private message inbox.</p>
           </div>
           <div className="portfolio-admin-nav">
-            <a className="cert-quiet-button" href="/admin/certifications">CERTIFICATES ↗</a>
-            <a className="cert-quiet-button" href="/">VIEW PORTFOLIO ↗</a>
+            <a className="cert-quiet-button" href="/admin/certifications">CERTIFICATES </a>
+            <a className="cert-quiet-button" href="/">VIEW PORTFOLIO </a>
             <button className="cert-logout-button" onClick={handleLogout}>SIGN OUT</button>
           </div>
         </header>
@@ -309,7 +309,7 @@ export function PortfolioAdmin() {
                   </div>
                   <p className="portfolio-inbox-message-body">{message.message}</p>
                   <div className="portfolio-inbox-actions">
-                    <a className="cert-quiet-button" href={"mailto:" + encodeURIComponent(message.email) + "?subject=" + encodeURIComponent("Re: your message from my portfolio")}>REPLY BY EMAIL ↗</a>
+                    <a className="cert-quiet-button" href={"mailto:" + encodeURIComponent(message.email) + "?subject=" + encodeURIComponent("Re: your message from my portfolio")}>REPLY BY EMAIL </a>
                     {message.status !== "read" && (
                       <button className="cert-quiet-button" onClick={() => void changeMessageStatus(message.id, "read")} disabled={updatingMessage === message.id}>MARK READ</button>
                     )}

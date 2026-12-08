@@ -258,7 +258,7 @@ export function ProjectCaseStudyButton({ project }: { project: Project }) {
         aria-haspopup="dialog"
         aria-label={"Know more about " + project.title}
       >
-        KNOW MORE <span aria-hidden="true">↗</span>
+        KNOW MORE <span aria-hidden="true"></span>
       </button>
 
       <dialog
@@ -331,7 +331,7 @@ export function ProjectCaseStudyButton({ project }: { project: Project }) {
                         <strong>{item.label}</strong>
                         <small>{item.detail}</small>
                       </span>
-                      <b aria-hidden="true">↗</b>
+                      <b aria-hidden="true"></b>
                     </a>
                   ))}
                 </div>
@@ -348,13 +348,13 @@ export function ProjectCaseStudyButton({ project }: { project: Project }) {
               <div className="case-study-resource-links">
                 {study.repositoryUrl ? (
                   <a href={study.repositoryUrl} target="_blank" rel="noopener noreferrer">
-                    VIEW SOURCE ON GITHUB <span aria-hidden="true">↗</span>
+                    VIEW SOURCE ON GITHUB <span aria-hidden="true"></span>
                   </a>
                 ) : (
                   <span className="case-study-source-pending">{study.repositoryNote}</span>
                 )}
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                  OPEN LIVE APPLICATION <span aria-hidden="true">↗</span>
+                  OPEN LIVE APPLICATION <span aria-hidden="true"></span>
                 </a>
               </div>
               {study.repositoryVisibilityNote && (

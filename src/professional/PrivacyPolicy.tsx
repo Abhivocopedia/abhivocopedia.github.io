@@ -147,7 +147,7 @@ export function PrivacyPolicyButton() {
 
             <div className="privacy-dialog-footer">
               <span>ABHIVOCOPEDIA · PRIVACY</span>
-              <a href="mailto:abhivocopedia@gmail.com">CONTACT ABOUT PRIVACY ↗</a>
+              <a href="mailto:abhivocopedia@gmail.com">CONTACT ABOUT PRIVACY </a>
             </div>
           </div>
         </div>

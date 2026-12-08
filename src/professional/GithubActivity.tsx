@@ -146,7 +146,7 @@ export function GithubActivity() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            VIEW PROFILE <span aria-hidden="true">↗</span>
+            VIEW PROFILE <span aria-hidden="true"></span>
           </a>
         </header>
 

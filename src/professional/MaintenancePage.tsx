@@ -177,7 +177,7 @@ export function MaintenancePage() {
                 type="button"
                 onClick={openDeveloperConnect}
               >
-                CONTACT ABHI <span aria-hidden="true">↗</span>
+                CONTACT ABHI <span aria-hidden="true"></span>
               </button>
               <span className="maintenance-back-note">BACK SOON · BUILDING WITH INTENT</span>
             </div>
