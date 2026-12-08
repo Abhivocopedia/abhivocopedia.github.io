@@ -268,53 +268,6 @@ export default function App() {
     };
   }, [menuOpen]);
 
-  // Editorial scroll choreography: reveal content in sequence and give the portrait its own depth layer.
-  useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
-
-    const revealTargets = document.querySelectorAll<HTMLElement>(
-      ".hero-copy, .hero-portrait, .hero-bottomline, .section-heading, .profile-lead-column, .profile-copy, .project-card, .unscripted-bridge-copy, .unscripted-bridge-link, .skill-card, .learning-panel, .education-row, .contact-layout, .github-activity-heading, .github-activity-grid"
-    );
-
-    revealTargets.forEach((element) => element.classList.add("scroll-reveal"));
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-in-view");
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
-
-    revealTargets.forEach((element) => observer.observe(element));
-
-    let frame = 0;
-    const updatePortraitDepth = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        const portrait = document.querySelector<HTMLElement>(".hero-portrait");
-        if (portrait) {
-          const bounds = portrait.getBoundingClientRect();
-          const progress = Math.max(-1, Math.min(1, (bounds.top - window.innerHeight * 0.18) / window.innerHeight));
-          portrait.style.setProperty("--portrait-depth", `${Math.round(progress * -34)}px`);
-        }
-        frame = 0;
-      });
-    };
-
-    updatePortraitDepth();
-    window.addEventListener("scroll", updatePortraitDepth, { passive: true });
-    window.addEventListener("resize", updatePortraitDepth);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", updatePortraitDepth);
-      window.removeEventListener("resize", updatePortraitDepth);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
   const closeMenu = () => setMenuOpen(false);
 
   if (maintenanceStatus === "checking") {
